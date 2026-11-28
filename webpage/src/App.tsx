@@ -1,37 +1,48 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Headphones, Menu, MessageCircle, ScanLine, Users, X, ZoomIn } from 'lucide-react'
 import type { ReactNode } from 'react'
-
 const asset = (file: string) => `${import.meta.env.BASE_URL}images/${file}`
 const sourceUrl = 'https://github.com/TheoStoe/Co-STAR'
-
+const devpostUrl = 'https://devpost.com/software/rats?ref_content=user-portfolio&ref_feature=in_progress'
+const team = [
+  { name: 'Simon Graeber', linkedin: 'https://www.linkedin.com/in/simongraeber/' },
+  { name: 'Theo Stoecker', linkedin: 'https://www.linkedin.com/in/theodor-stoecker/' },
+  { name: 'Ron Autenrieb', linkedin: 'https://www.linkedin.com/in/ron-autenrieb-4a4a16152/' },
+  { name: 'Anna Friedenberger', linkedin: 'https://www.linkedin.com/in/anna-friedenberger/' },
+]
 const screens = [
   {
     name: 'Your progress',
     image: 'overview.webp',
     alt: 'Co-Star Overview screen with a practice heatmap, last score, category improvements, and recent sessions.',
-    label: 'A LITTLE BETTER, EVERY TIME',
     title: <>See how far<br />you’ve come.</>,
     description: 'One conversation is a start. A habit is where things change. Keep your practice, your feedback, and your next step in one place.',
     features: ['Practice history and daily activity', 'Scores across history and communication', 'Two-week and six-month progress views'],
     note: 'Your next conversation starts here.',
   },
   {
-    name: 'The patient’s role',
-    image: 'role-brief.webp',
-    alt: 'Co-Star patient role briefing for Thomas, 58, including his symptoms, background, and guidance on how to act.',
-    label: 'STEP INTO SOMEONE ELSE’S SHOES',
+    name: 'Painted personas',
+    image: 'personas.webp',
+    alt: 'Co-Star persona picker with six fictional patients, each shown in a framed Renaissance-style painted portrait.',
     title: <>A person.<br />Not just a case.</>,
-    description: 'Get to know the patient you’re playing: their story, their symptoms, and how they might respond. Bring a little more humanity to the role.',
-    features: ['A clear patient story and background', 'Personality and acting guidance', 'Optional answer cues through AirPods'],
-    note: 'Prepared enough to stay present.',
+    description: 'Choose a patient, then get to know their story, symptoms, and personality. Each painted portrait is a reminder to see the person behind the case.',
+    features: ['Six selectable patient personas', 'A story and acting guidance for each role', 'Your choice remembered for next time'],
+    note: 'See the person behind the symptoms.',
+  },
+  {
+    name: 'Your role',
+    image: 'role-brief.webp',
+    alt: 'Co-Star patient role brief for Claudia Seidl, showing her symptoms, background, acting guidance, and Ready button.',
+    title: <>Know the story.<br />Play the person.</>,
+    description: 'The patient reads the case before starting: symptoms, medical history, and how to respond. The doctor takes the history through conversation, without seeing the patient’s brief.',
+    features: ['Symptoms and background for the patient role', 'Guidance on how the patient speaks and feels', 'Optional live audio cues through AirPods'],
+    note: 'Read your brief, tap Ready, and begin together.',
   },
   {
     name: 'Practise together',
     image: 'pairing.webp',
     alt: 'Co-Star pairing screen showing a QR code and a six-digit code for a partner to join the practice session.',
-    label: 'TWO ROLES. ONE CONVERSATION.',
     title: <>Find your<br />practice partner.</>,
     description: 'One of you plays the doctor, the other the patient. Connect your phones with a scan or a code, then give the conversation your full attention.',
     features: ['QR code or six-digit pairing', 'A different view for each role', 'Live cues for the patient, without breaking character'],
@@ -41,29 +52,26 @@ const screens = [
     name: 'Meaningful feedback',
     image: 'feedback.webp',
     alt: 'Co-Star Feedback screen showing a session score, strengths, advice for next time, and communication categories.',
-    label: 'REFLECT. THEN TRY AGAIN.',
     title: <>Know what worked.<br />Know what’s next.</>,
     description: 'Finish with a shared debrief and feedback on both history taking and communication. Take one clear improvement into your next conversation.',
     features: ['History-taking checklist and communication scores', 'Strengths and a concrete next step', 'Session transcript to revisit the conversation'],
     note: 'Progress you can put into practice.',
   },
 ]
-
-function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
+function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const reducedMotion = useReducedMotion()
   return (
     <motion.div
       className={className}
-      initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
   )
 }
-
 function Brand({ footer = false }: { footer?: boolean }) {
   return (
     <a href="#top" className={`brand ${footer ? 'brand-footer' : ''}`} aria-label="Co-Star home">
@@ -72,7 +80,6 @@ function Brand({ footer = false }: { footer?: boolean }) {
     </a>
   )
 }
-
 function Phone({ image, alt, className = '', eager = false }: { image: string; alt: string; className?: string; eager?: boolean }) {
   return (
     <div className={`phone ${className}`}>
@@ -81,11 +88,37 @@ function Phone({ image, alt, className = '', eager = false }: { image: string; a
     </div>
   )
 }
-
+function TeamSection() {
+  return (
+    <section className="team-section container section-space" id="team" aria-labelledby="team-title">
+      <Reveal className="team-heading">
+        <div><h2 id="team-title">The people behind<br /><em>the practice.</em></h2></div>
+        <p>Four teammates. One shared idea: help future doctors<br className="desktop-break" /> practise the human side of medicine.</p>
+      </Reveal>
+      <figure className="team-figure">
+        <Reveal className="team-photo">
+          <img src={asset('team.webp')} width="1844" height="1240" loading="lazy" alt="The Co-Star team at hackaTUM 2026. From left to right: Simon Graeber, Theo Stoecker, Ron Autenrieb, and Anna Friedenberger." />
+        </Reveal>
+        <figcaption>
+          <p className="team-order">From left to right</p>
+          <div className="team-grid">
+            {team.map((member, index) => (
+              <Reveal key={member.linkedin} delay={index * 0.07} className="team-member">
+                <a href={member.linkedin} target="_blank" rel="noreferrer" aria-label={`${member.name} on LinkedIn (opens in a new tab)`}>
+                  <h3>{member.name}</h3>
+                  <span className="team-link-label">LinkedIn <ArrowUpRight size={13} /></span>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+  )
+}
 function ScreenshotViewer({ index, onClose, onChange }: { index: number | null; onClose: () => void; onChange: (next: number) => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const closeButton = useRef<HTMLButtonElement>(null)
-
   useEffect(() => {
     const element = dialog.current
     if (!element) return
@@ -96,18 +129,15 @@ function ScreenshotViewer({ index, onClose, onChange }: { index: number | null; 
       element.close()
     }
   }, [index])
-
   useEffect(() => {
     if (index === null) return
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => { document.body.style.overflow = previousOverflow }
   }, [index])
-
   const navigate = (direction: number) => {
     if (index !== null) onChange((index + direction + screens.length) % screens.length)
   }
-
   return (
     <dialog
       ref={dialog}
@@ -131,13 +161,12 @@ function ScreenshotViewer({ index, onClose, onChange }: { index: number | null; 
             <img src={asset(screens[index].image)} alt={screens[index].alt} width="804" height="1748" />
             <button className="icon-button viewer-next" onClick={() => navigate(1)} aria-label="Next screenshot"><ChevronRight /></button>
           </div>
-          <p className="viewer-counter">{String(index + 1).padStart(2, '0')} / 04 <span>Actual iPhone app · Demo case</span></p>
+          <p className="viewer-counter">{String(index + 1).padStart(2, '0')} / {String(screens.length).padStart(2, '0')} <span>Actual iPhone app · Demo case</span></p>
         </div>
       )}
     </dialog>
   )
 }
-
 export default function App() {
   const [mobileMenu, setMobileMenu] = useState(false)
   const [activeScreen, setActiveScreen] = useState(0)
@@ -145,7 +174,6 @@ export default function App() {
   const reducedMotion = useReducedMotion()
   const screen = screens[activeScreen]
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
-
   useEffect(() => {
     if (!mobileMenu) return
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -154,14 +182,16 @@ export default function App() {
     window.addEventListener('keydown', closeOnEscape)
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [mobileMenu])
-
+  const heroItem = {
+    hidden: reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 },
+    visible: { opacity: 1, y: 0, transition: { duration: reducedMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] as const } },
+  }
   function selectTab(index: number) {
     setActiveScreen(index)
     tabs.current[index]?.focus()
   }
-
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <a href="#main" className="skip-link">Skip to content</a>
       <header className="site-header" id="top">
         <div className="container nav-inner">
@@ -169,9 +199,9 @@ export default function App() {
           <nav className="desktop-nav" aria-label="Main navigation">
             <a href="#how-it-works">How it works</a>
             <a href="#inside-app">Inside the app</a>
-            <a href={sourceUrl} target="_blank" rel="noreferrer">The project <ArrowUpRight size={15} /></a>
+            <a href="#team">The team</a>
           </nav>
-          <a className="nav-cta" href="#inside-app">Meet Co-Star <ArrowRight size={16} /></a>
+          <a className="nav-cta" href={devpostUrl} target="_blank" rel="noreferrer">View on Devpost <ArrowUpRight size={16} /></a>
           <button className="menu-toggle icon-button" aria-label={mobileMenu ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileMenu} aria-controls="mobile-navigation" onClick={() => setMobileMenu(!mobileMenu)}>
             {mobileMenu ? <X size={23} /> : <Menu size={23} />}
           </button>
@@ -180,68 +210,58 @@ export default function App() {
           <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
             <a href="#how-it-works" onClick={() => setMobileMenu(false)}>How it works <ArrowDown size={16} /></a>
             <a href="#inside-app" onClick={() => setMobileMenu(false)}>Inside the app <ArrowDown size={16} /></a>
-            <a href={sourceUrl} target="_blank" rel="noreferrer" onClick={() => setMobileMenu(false)}>The project <ArrowUpRight size={16} /></a>
+            <a href="#team" onClick={() => setMobileMenu(false)}>The team <ArrowDown size={16} /></a>
           </nav>
         )}
       </header>
-
       <main id="main">
         <section className="hero container" aria-labelledby="hero-title">
-          <Reveal className="hero-copy">
-            <p className="eyebrow"><span className="little-star" aria-hidden="true">✦</span> THE ART OF THE PATIENT CONVERSATION</p>
-            <h1 id="hero-title">Good medicine<br />starts with<br /><em>a conversation.</em></h1>
-            <p className="hero-description">Practise the human side of medicine.<br className="desktop-break" /> With a partner or an AI patient, turn what you know into conversations that care.</p>
-            <div className="hero-actions">
+          <motion.div className="hero-copy" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reducedMotion ? 0 : 0.09 } } }}>
+            <motion.h1 variants={heroItem} id="hero-title">Good medicine<br />starts with<br /><em>a conversation.</em></motion.h1>
+            <motion.p variants={heroItem} className="hero-description">Practise the human side of medicine.<br className="desktop-break" /> With a partner or an AI patient, turn what you know into conversations that care.</motion.p>
+            <motion.div variants={heroItem} className="hero-actions">
               <a className="button button-primary" href="#inside-app">Explore the app <ArrowRight size={18} /></a>
               <a className="text-link" href="#how-it-works">How it works <ArrowDown size={15} /></a>
-            </div>
-            <div className="hero-footnote"><span className="tiny-line" /> Made for medical students. Built around people.</div>
-          </Reveal>
-          <Reveal className="hero-art">
-            <div className="art-label"><span>Co-Star / iOS</span><span>HUMAN FIRST.</span></div>
+            </motion.div>
+            <motion.a variants={heroItem} className="hero-footnote" href={devpostUrl} target="_blank" rel="noreferrer"><span className="tiny-line" /> Developed for hackaTUM 2026 <ArrowUpRight size={12} /></motion.a>
+          </motion.div>
+          <Reveal className="hero-art" delay={0.12}>
             <img className="hero-hands" src={asset('hands.webp')} alt="" width="1401" height="1048" fetchPriority="high" />
             <div className="hero-art-wash" />
-            <button className="hero-phone-button" onClick={() => setViewer(0)} aria-label="Enlarge Co-Star Overview screenshot">
-              <Phone image="overview.webp" alt={screens[0].alt} eager />
+            <button className="hero-phone-button" onClick={() => setViewer(2)} aria-label="Enlarge patient role brief screenshot">
+              <Phone image="role-brief.webp" alt={screens[2].alt} eager />
             </button>
             <div className="art-signature">A little practice.<br /><em>A more human doctor.</em></div>
-            <span className="art-index" aria-hidden="true">01 — THE CONNECTION</span>
           </Reveal>
         </section>
-
         <div className="container principles" aria-label="Practice your way">
           <div><Users size={19} strokeWidth={1.4} /><span>Learn <strong>together</strong></span></div>
-          <span className="principle-divider" />
           <div><MessageCircle size={19} strokeWidth={1.4} /><span>Practise with an <strong>AI patient</strong></span></div>
-          <span className="principle-divider" />
           <div><Headphones size={19} strokeWidth={1.4} /><span>Stay present with <strong>live cues</strong></span></div>
         </div>
-
         <section className="workflow container section-space" id="how-it-works" aria-labelledby="workflow-title">
           <Reveal className="section-heading">
-            <p className="eyebrow">01 / THE PRACTICE</p>
-            <h2 id="workflow-title">Less rehearsing.<br /><em>More understanding.</em></h2>
-            <p>Knowing the right questions is one thing.<br className="desktop-break" /> Making someone feel heard takes practice.</p>
+            <h2 id="workflow-title">How practice<br /><em>works.</em></h2>
+            <p>Choose a case, take a role, and practise a medical conversation. Then reflect on what went well and what to try next.</p>
           </Reveal>
           <div className="workflow-steps">
             {[
-              { number: '01', icon: <ScanLine size={22} strokeWidth={1.5} />, title: 'Step into your role.', copy: 'Pair up as doctor and patient with a quick scan. Read your case, understand your role, and get ready to listen.' },
-              { number: '02', icon: <MessageCircle size={22} strokeWidth={1.5} />, title: 'Have the conversation.', copy: 'Take a history in your own words. The patient gets quiet cues when needed. Flying solo? Talk to the AI patient.' },
-              { number: '03', icon: <ArrowUpRight size={23} strokeWidth={1.5} />, title: 'Make the next one better.', copy: 'Debrief together. See what you covered, how you communicated, and one thing to take into your next session.' },
-            ].map((step) => (
-              <Reveal className="workflow-step" key={step.number}>
-                <div className="step-top"><span>{step.number}</span>{step.icon}</div>
+              { number: '01', icon: <ScanLine size={22} strokeWidth={1.5} />, title: 'Choose a patient. Take a role.', copy: 'Pick a patient persona. One student plays the patient and reads the case brief; the other joins as the doctor using a QR code or six-digit code. On your own, choose an AI patient.' },
+              { number: '02', icon: <MessageCircle size={22} strokeWidth={1.5} />, title: 'Ask, listen, and respond.', copy: 'The doctor asks about symptoms and medical history. The patient answers in character, with optional live AirPods cues. In solo practice, the AI patient responds to your questions.' },
+              { number: '03', icon: <ArrowUpRight size={23} strokeWidth={1.5} />, title: 'Debrief. See your feedback.', copy: 'After the conversation, reflect together. Review your history-taking and communication scores, strengths, and advice for next time. Your overview tracks progress across sessions.' },
+            ].map((step, index) => (
+              <Reveal className="workflow-step" key={step.number} delay={index * 0.07}>
+                <div className="step-top" aria-hidden="true">{step.icon}</div>
                 <h3>{step.title}</h3>
                 <p>{step.copy}</p>
               </Reveal>
             ))}
           </div>
         </section>
-
         <section className="app-section section-space" id="inside-app" aria-labelledby="app-title">
           <div className="container">
             <Reveal className="app-section-heading">
-              <div><p className="eyebrow">02 / A CLOSER LOOK</p><h2 id="app-title">A companion for<br /><em>every conversation.</em></h2></div>
+              <div><h2 id="app-title">A companion for<br /><em>every conversation.</em></h2></div>
               <p>A clear role. A little guidance.<br />A moment to reflect. That’s Co-Star.</p>
             </Reveal>
             <div className="screen-tabs" role="tablist" aria-label="Explore app screens">
@@ -263,7 +283,8 @@ export default function App() {
                     if (event.key === 'End') { event.preventDefault(); selectTab(screens.length - 1) }
                   }}
                 >
-                  <span>{String(index + 1).padStart(2, '0')}</span>{item.name}
+                  {item.name}
+                  {activeScreen === index && <motion.span className="active-tab-line" layoutId="active-tab-line" transition={{ duration: reducedMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }} />}
                 </button>
               ))}
             </div>
@@ -274,11 +295,10 @@ export default function App() {
                   className="screen-panel-inner"
                   initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: reducedMotion ? 0 : 0.2 }}
+                  exit={{ opacity: 0, transition: { duration: reducedMotion ? 0 : 0.1 } }}
+                  transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="screen-description">
-                    <p className="eyebrow">{screen.label}</p>
                     <h3>{screen.title}</h3>
                     <p className="screen-copy">{screen.description}</p>
                     <ul>{screen.features.map((feature) => <li key={feature}><Check size={16} strokeWidth={1.7} /><span>{feature}</span></li>)}</ul>
@@ -290,32 +310,50 @@ export default function App() {
                       <Phone image={screen.image} alt={screen.alt} />
                       <span className="stage-enlarge"><ZoomIn size={15} /> View screenshot</span>
                     </button>
-                    <span className="stage-caption">ACTUAL APP / DEMO CASE</span>
                   </div>
                 </motion.div>
               </AnimatePresence>
             </div>
           </div>
         </section>
-
+        <section className="project-section container" id="project" aria-labelledby="project-title">
+          <Reveal className="project-mark">
+            <img src={asset('logo.svg')} alt="" width="64" height="64" loading="lazy" />
+            <p>hackaTUM <span>2026</span></p>
+            <span className="project-location">A project about human connection.</span>
+          </Reveal>
+          <Reveal className="project-copy" delay={0.08}>
+            <h2 id="project-title">Built at<br /><em>hackaTUM 2026.</em></h2>
+            <p>We developed Co-Star for hackaTUM 2026 to explore a simple idea: medical students need space to practise conversations, not just memorise answers.</p>
+            <a href={devpostUrl} target="_blank" rel="noreferrer" className="button button-primary">See our project on Devpost <ArrowUpRight size={18} /></a>
+          </Reveal>
+        </section>
+        <TeamSection />
         <section className="closing-section container" aria-labelledby="closing-title">
           <Reveal className="closing-inner">
-            <img src={asset('logo.svg')} alt="" width="72" height="72" loading="lazy" />
-            <p className="eyebrow">THE SCIENCE OF MEDICINE. THE ART OF CONNECTION.</p>
             <h2 id="closing-title">Human <em>first.</em></h2>
-            <p>Because behind every case is a person.<br />And behind every good doctor is a lot of practice.</p>
-            <a className="button button-primary" href={sourceUrl} target="_blank" rel="noreferrer">Explore the project <ArrowUpRight size={18} /></a>
-            <span className="prototype-note">An iOS prototype, made at hackaTUM 2026.</span>
+            <p>Behind every case is a person.<br />Behind every good doctor is a lot of practice.</p>
+            <a className="text-link" href="#inside-app">Take another look <ArrowRight size={16} /></a>
           </Reveal>
         </section>
       </main>
-
       <footer className="site-footer container">
         <Brand footer />
         <span>Practise medicine. Connect with people.</span>
-        <a href={sourceUrl} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a>
+        <div className="footer-links"><a href={devpostUrl} target="_blank" rel="noreferrer">Devpost <ArrowUpRight size={14} /></a><a href={sourceUrl} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} /></a></div>
       </footer>
+      <div className="container imprint-container">
+        <details className="imprint" id="imprint">
+          <summary>Imprint</summary>
+          <address>
+            <span>Simon Graeber</span>
+            <span>Mitthenheimer Str. 6</span>
+            <span>85764 Oberschleißheim, Germany</span>
+            <a href="mailto:80-read-crewel@icloud.com">80-read-crewel@icloud.com</a>
+          </address>
+        </details>
+      </div>
       <ScreenshotViewer index={viewer} onClose={() => setViewer(null)} onChange={setViewer} />
-    </>
+    </MotionConfig>
   )
 }
