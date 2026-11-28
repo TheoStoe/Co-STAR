@@ -126,3 +126,26 @@ def test_finished_session_belongs_to_both_devices(env):
     [as_doctor] = store.finished_sessions("doc")
     assert as_patient["role"] == "patient" and as_doctor["role"] == "doctor"
     assert store.finished_sessions("someone-else") == []
+
+
+def test_simultaneous_first_requests_initialize_database_once(env, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    workers = 12
+    connected = Barrier(workers)
+    connect = store.sqlite3.connect
+    initializations = []
+
+    def simultaneous_connect(*args, **kwargs):
+        connection = connect(*args, **kwargs)
+        connection.set_trace_callback(
+            lambda sql: initializations.append(sql) if sql == "PRAGMA journal_mode=WAL" else None)
+        connected.wait(timeout=10)
+        return connection
+
+    monkeypatch.setattr(store.sqlite3, "connect", simultaneous_connect)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(lambda _: store.finished_sessions("phone-a"), range(workers)))
+    assert results == [[] for _ in range(workers)]
+    assert len(initializations) == 1

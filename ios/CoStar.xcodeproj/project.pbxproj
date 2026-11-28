@@ -30,6 +30,7 @@
 		491E7FA887FD0D4D59DFF61B /* TagFlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0785FA6A112EE77527E9230D /* TagFlowLayout.swift */; };
 		4D0CA08CFF56CDCF9919DC18 /* PracticeSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDAA1B9EFA3AF9EF4F2F534 /* PracticeSession.swift */; };
 		4ED5AA7BD1891EDE4480CC5F /* PrimaryActionStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E996F7916AFC049B1978C02 /* PrimaryActionStyle.swift */; };
+		5075562A82C5217F1E3E1967 /* Logo.icon in Resources */ = {isa = PBXBuildFile; fileRef = E159AECF6B41283B0A56660D /* Logo.icon */; };
 		512DC6E4B3757C50D520650B /* Role.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BBF9D2A09FBD0574997F5F3 /* Role.swift */; };
 		520CD6FAA5E3145C737746B2 /* SessionSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8EA50F20CC43F963987AF65 /* SessionSummary.swift */; };
 		55C833ED7CD29960509F0768 /* OverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA18048A43728CC49DE0D9E /* OverviewView.swift */; };
@@ -150,6 +151,7 @@
 		DAD62A3E9A13641FF2C4F05F /* DoctorFittingScroll.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoctorFittingScroll.swift; sourceTree = "<group>"; };
 		DCB91CD32C82E1E277666AE3 /* DoctorLiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoctorLiveView.swift; sourceTree = "<group>"; };
 		E0C7487BF4DCD693EA0658CD /* MicrophoneUnavailableNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrophoneUnavailableNote.swift; sourceTree = "<group>"; };
+		E159AECF6B41283B0A56660D /* Logo.icon */ = {isa = PBXFileReference; path = Logo.icon; sourceTree = "<group>"; };
 		E2D601CD8DD348E599E9FC6D /* FeedbackPatientCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackPatientCard.swift; sourceTree = "<group>"; };
 		F3BC08F8107BA33D0BBCB831 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		FBC1CE79B48FF726864CB18B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -232,6 +234,7 @@
 			isa = PBXGroup;
 			children = (
 				FBC1CE79B48FF726864CB18B /* Assets.xcassets */,
+				E159AECF6B41283B0A56660D /* Logo.icon */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -409,6 +412,7 @@
 				};
 			};
 			buildConfigurationList = 8B7197942A4880F95D0BA936 /* Build configuration list for PBXProject "CoStar" */;
+			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -418,7 +422,6 @@
 			mainGroup = EA3FF5D505E036C3D117A911;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = D68CD69F368CD47F7BEAF23B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -434,6 +437,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				85F6781A1BDFC402CC93DE88 /* Assets.xcassets in Resources */,
+				5075562A82C5217F1E3E1967 /* Logo.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -532,7 +536,7 @@
 		1B58E06A45F8F9803B99812E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Logo;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
@@ -592,7 +596,7 @@
 		8B155EA5D930252015FE7A23 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Logo;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
@@ -669,7 +673,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -734,7 +738,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

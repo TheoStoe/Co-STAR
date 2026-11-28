@@ -2,6 +2,7 @@
 import json
 import secrets
 import sqlite3
+from threading import Lock
 from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -58,6 +59,7 @@ CREATE TABLE IF NOT EXISTS feedback (
 """
 
 _ready: set[str] = set()  # database files whose schema exists in this process
+_schema_lock = Lock()
 
 
 @dataclass
@@ -84,10 +86,17 @@ def _db() -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path, timeout=5)
     conn.row_factory = sqlite3.Row
-    if str(path) not in _ready:
-        conn.execute("PRAGMA journal_mode=WAL")
-        conn.executescript(SCHEMA)
-        _ready.add(str(path))
+    try:
+        # Overview and sessions arrive together on first launch. Only one connection may
+        # switch journal mode and create the schema; other requests wait until it is ready.
+        with _schema_lock:
+            if str(path) not in _ready:
+                conn.execute("PRAGMA journal_mode=WAL")
+                conn.executescript(SCHEMA)
+                _ready.add(str(path))
+    except Exception:
+        conn.close()
+        raise
     return conn
 
 

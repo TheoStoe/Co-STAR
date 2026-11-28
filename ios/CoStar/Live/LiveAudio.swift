@@ -47,8 +47,15 @@ final class LiveAudio {
             let format = input.outputFormat(forBus: 0)
             guard format.channelCount > 0, format.sampleRate > 0,
                   let chunker = MicrophoneChunker(inputFormat: format, gate: gate, send: send) else { return false }
-            try input.installAudioTap(onBus: 0, bufferSize: AVAudioFrameCount(format.sampleRate / 10), format: format) { buffer, _ in
-                chunker.process(AVAudioPCMBuffer(copying: buffer))
+            if #available(iOS 27.0, *) {
+                try input.installAudioTap(onBus: 0, bufferSize: AVAudioFrameCount(format.sampleRate / 10), format: format) { buffer, _ in
+                    chunker.process(AVAudioPCMBuffer(copying: buffer))
+                }
+            } else {
+                input.installTap(onBus: 0, bufferSize: AVAudioFrameCount(format.sampleRate / 10), format: format) { buffer, _ in
+                    // Conversion finishes on the audio thread while this buffer remains valid.
+                    chunker.process(buffer)
+                }
             }
             isMicrophoneRunning = true
             try startEngine()
@@ -79,7 +86,11 @@ final class LiveAudio {
         guard playbackFormat?.sampleRate != sampleRate,
               let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1) else { return }
         if playbackFormat == nil { engine.attach(player) }
-        try engine.connectNode(player, to: engine.mainMixerNode, format: format)
+        if #available(iOS 27.0, *) {
+            try engine.connectNode(player, to: engine.mainMixerNode, format: format)
+        } else {
+            engine.connect(player, to: engine.mainMixerNode, format: format)
+        }
         playbackFormat = format
     }
 
@@ -97,7 +108,13 @@ final class LiveAudio {
             }
         }
         player.scheduleBuffer(buffer)
-        if !player.isPlaying { try? player.playAudio() }
+        if !player.isPlaying {
+            if #available(iOS 27.0, *) {
+                try? player.playAudio()
+            } else {
+                player.play()
+            }
+        }
     }
 
     /// Drops everything scheduled at once (the doctor started to speak).

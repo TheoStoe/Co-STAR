@@ -8,16 +8,23 @@ struct PatientLiveView: View {
     @State private var tab: LiveTab = .pain
     @State private var isConfirmingEnd = false
 
+    private var tabPicker: some View {
+        Picker("View", selection: $tab) {
+            ForEach(LiveTab.allCases) { tab in
+                Text(tab.title).tag(tab)
+            }
+        }
+    }
+
     var body: some View {
         let patientCase = session.patientCase
         ScrollView {
             VStack(spacing: 16) {
-                Picker("View", selection: $tab) {
-                    ForEach(LiveTab.allCases) { tab in
-                        Text(tab.title).tag(tab)
-                    }
+                if #available(iOS 27.0, *) {
+                    tabPicker.pickerStyle(.tabs)
+                } else {
+                    tabPicker.pickerStyle(.segmented)
                 }
-                .pickerStyle(.tabs)
 
                 switch tab {
                 case .pain: PainTab(patientCase: patientCase)

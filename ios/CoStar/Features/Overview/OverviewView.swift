@@ -9,6 +9,7 @@ struct OverviewView: View {
     @State private var loadFailed = false
     @State private var period: PeriodKind = .sixMonths
     @State private var showsProfile = false
+    @State private var scrollOffset: CGFloat = 0
 
     var body: some View {
         Group {
@@ -28,7 +29,35 @@ struct OverviewView: View {
                 ProgressView()
             }
         }
+        .background {
+            GeometryReader { geometry in
+                ZStack(alignment: .top) {
+                    Color(.systemBackground)
+                    Image("HandImage")
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: geometry.size.width, height: min(geometry.size.width, 420))
+                        .clipped()
+                        .mask {
+                            LinearGradient(
+                                stops: [
+                                    .init(color: .black.opacity(0.85), location: 0),
+                                    .init(color: .black.opacity(0.65), location: 0.35),
+                                    .init(color: .black.opacity(0.15), location: 0.75),
+                                    .init(color: .clear, location: 1)
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        }
+                        .offset(y: -scrollOffset)
+                }
+                .ignoresSafeArea()
+            }
+            .accessibilityHidden(true)
+        }
         .navigationTitle("Overview")
+        .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Profile", systemImage: "person.crop.circle") {
@@ -46,18 +75,26 @@ struct OverviewView: View {
         List {
             OverviewProgressSummary(overview: content.overview, period: $period)
                 .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear)
             ListSectionLabel(title: "Sessions") {
                 // A route, not navigationDestination(isPresented:), which swallowed the rows' value links.
                 Button("See All") { router.push(.allSessions) }
                     .font(.subheadline)
                     .buttonStyle(.borderless)
             }
+            .listRowBackground(Color.clear)
             ForEach(content.sessions.prefix(3)) { session in
                 OverviewSessionLink(session: session)
+                    .listRowBackground(Color.clear)
             }
         }
-        // Content sits directly on the white page; rows keep hairline separators.
         .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .onScrollGeometryChange(for: CGFloat.self) { geometry in
+            geometry.contentOffset.y + geometry.contentInsets.top
+        } action: { _, offset in
+            scrollOffset = offset
+        }
         .safeAreaBar(edge: .bottom) {
             OverviewStartBar(patientCase: content.patientCase)
         }
