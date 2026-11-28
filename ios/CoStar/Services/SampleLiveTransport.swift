@@ -2,7 +2,7 @@ import Foundation
 import Synchronization
 
 /// Plays the backend's side of the WebSocket offline: the partner joins after a delay, phase requests are
-/// answered at once, the doctor phone sees the (simulated) patient phone start, and the patient phone gets cues while live.
+/// answered at once, the patient phone sees the (simulated) doctor phone start, and gets cues while live.
 final class SampleLiveTransport: LiveTransport {
     private struct State {
         var continuation: AsyncStream<TransportEvent>.Continuation?
@@ -29,15 +29,10 @@ final class SampleLiveTransport: LiveTransport {
                     sendState()
                 }
                 guard !Task.isCancelled else { return }
-                guard role == .patient else {
-                    // The simulated patient phone (the recording phone) starts the role-play shortly after joining.
-                    try? await Task.sleep(for: service.pairingDelay)
-                    update(to: .live)
-                    return
-                }
-                while state.withLock({ $0.phase }) < .live, !Task.isCancelled {
-                    try? await Task.sleep(for: service.pairingDelay)
-                }
+                // The doctor phone sends start_live itself; the patient phone sees the simulated doctor start shortly after joining.
+                guard role == .patient else { return }
+                try? await Task.sleep(for: service.pairingDelay)
+                update(to: .live)
                 var id = 0
                 for await cue in service.liveCues(for: SampleData.thomas.id) {
                     id += 1

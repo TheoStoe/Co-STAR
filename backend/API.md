@@ -8,11 +8,9 @@ The iOS app and the backend are built against this file. Change it first, then t
 - Keys come from `backend/.env` (same names as `prototype/.env.example`).
 - No accounts. Every phone sends its own random id: header `X-Device-ID` on REST, query `device` on the WebSocket.
 - JSON keys are camelCase and match the Swift models in `ios/CoStar/Models` field by field.
-- Partner session: the patient's phone is the only microphone, in the role-play and in the debrief. It hears both students.
-  The doctor's phone never records. The patient's phone records with its built-in microphone, never the AirPods microphone,
-  so the AirPods stay in high quality for the cues.
-- AI session: there is no patient phone, so the doctor's phone records.
-- "Recording phone" below means: the patient phone in a partner session, the doctor phone in an AI session.
+- The doctor's phone is the only microphone, in every session, in the role-play and in the debrief. It lies between the two students and hears both.
+- The patient's phone never records. It stays with the patient, shows the cues and plays them over the AirPods.
+- "Recording phone" below always means the doctor phone.
 
 ## 2. Session life
 

@@ -2,9 +2,9 @@
 
 Builds speech with macOS `say` + ffmpeg in backend/test_audio/, connects like the phones and streams it in real time.
 
-  .venv/bin/python tests/voice_e2e.py partner   doctor + patient phone (the patient phone records), two-voice role-play
+  .venv/bin/python tests/voice_e2e.py partner   doctor + patient phone (the doctor phone records), two-voice role-play
   .venv/bin/python tests/voice_e2e.py ai        doctor phone alone against the AI patient: replies, barge-in, latency
-  .venv/bin/python tests/voice_e2e.py debrief   a short debrief recorded by the patient phone: topics get ticked
+  .venv/bin/python tests/voice_e2e.py debrief   a short debrief recorded by the doctor phone: topics get ticked
 
 Turns and cues are read back from the store (same database as the server), latency rows from logs/latency.jsonl.
 """
@@ -276,10 +276,10 @@ async def partner(base: str, http: httpx.AsyncClient) -> bool:
     await wait_for(lambda: pat.of("state"), 5)
     tasks.append(asyncio.create_task(doc.run(ws_url(base, sid, ddev, "doctor"))))
     await wait_for(lambda: doc.of("state"), 5)
-    await pat.send({"type": "start_live"})  # partner session: the patient phone records
+    await doc.send({"type": "start_live"})  # the doctor phone is the only microphone
     await wait_for(lambda: any(s["phase"] == "live" for s in doc.of("state")), 5)
-    doc_noise = asyncio.create_task(stream(doc, bytes(range(256)) * 40))  # the doctor phone's frames must be ignored
-    await stream(pat, pcm + b"\x00" * int(TAIL_S * RATE_IN * 2))
+    noise = asyncio.create_task(stream(pat, bytes(range(256)) * 40))  # the patient phone's frames must be ignored
+    await stream(doc, pcm + b"\x00" * int(TAIL_S * RATE_IN * 2))
     await asyncio.sleep(3)  # last latency rows
     await doc.send({"type": "end_live"})  # any phone may end
     await wait_for(lambda: any(s["phase"] == "debrief" for s in pat.of("state")), 5)
@@ -449,14 +449,14 @@ async def debrief(base: str, http: httpx.AsyncClient) -> bool:
     tasks = [asyncio.create_task(pat.run(ws_url(base, sid, pdev, "patient"))),
              asyncio.create_task(doc.run(ws_url(base, sid, ddev, "doctor")))]
     await wait_for(lambda: pat.of("state") and doc.of("state"), 5)
-    await pat.send({"type": "start_live"})
+    await doc.send({"type": "start_live"})
     await wait_for(lambda: any(s["phase"] == "live" for s in doc.of("state")), 5)
     await doc.send({"type": "end_live"})
     await wait_for(lambda: any(s["phase"] == "debrief" for s in pat.of("state")), 5)
     ticked_after: list[set] = []
-    await stream(pat, b"\x00\x00" * int(LEAD_S * RATE_IN))
+    await stream(doc, b"\x00\x00" * int(LEAD_S * RATE_IN))
     for pcm in pcms:
-        await stream(pat, pcm + b"\x00\x00" * int(2.5 * RATE_IN))  # time for EndOfTurn and the check
+        await stream(doc, pcm + b"\x00\x00" * int(2.5 * RATE_IN))  # time for EndOfTurn and the check
         ticked_after.append({m["id"] for m in doc.of("topic")})
     await asyncio.sleep(1.5)
     await pat.send({"type": "end_debrief"})

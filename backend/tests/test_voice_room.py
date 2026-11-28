@@ -55,18 +55,18 @@ def test_full_phase_flow():
         await room.join("patient", p)
         await room.join("doctor", d)
 
-        await room.on_text("doctor", {"type": "start_live"})  # partner session: the patient phone records
-        assert room.phase == "waiting" and d.json("error")
-        await room.on_text("patient", {"type": "start_live"})
+        await room.on_text("patient", {"type": "start_live"})  # the doctor phone is the only microphone
+        assert room.phase == "waiting" and p.json("error")
+        await room.on_text("doctor", {"type": "start_live"})
         await settle()
         assert room.phase == "live" and store.phases == [("s1", "live")]
         assert p.json("state")[-1]["phase"] == "live" and d.json("state")[-1]["phase"] == "live"
         live = FakePipeline.made[0]
         assert live.started
 
-        await room.on_audio("doctor", b"d" * 2560)  # frames from the other phone are ignored
-        await room.on_audio("patient", b"p" * 2560)
-        assert live.frames == [b"p" * 2560]
+        await room.on_audio("patient", b"p" * 2560)  # frames from the patient phone are ignored
+        await room.on_audio("doctor", b"d" * 2560)
+        assert live.frames == [b"d" * 2560]
 
         await room.on_text("patient", {"type": "playback_started", "audioId": 3})
         assert live.played == [{"type": "playback_started", "audioId": 3}]
@@ -78,8 +78,8 @@ def test_full_phase_flow():
         assert live.closed
         listener = FakePipeline.made[1]
         assert listener.started
-        await room.on_audio("doctor", b"y" * 2560)
-        await room.on_audio("patient", b"x" * 2560)
+        await room.on_audio("patient", b"y" * 2560)
+        await room.on_audio("doctor", b"x" * 2560)
         assert listener.frames == [b"x" * 2560]
 
         await room.on_text("patient", {"type": "topic", "id": "missed", "isDone": True})
@@ -111,18 +111,18 @@ def test_end_live_before_live_changes_nothing():
 def test_reconnect_replaces_old_socket_and_recorder_leave_pauses():
     async def main():
         room, *_ = make_room()
-        p1, p2, d = FakeWS(), FakeWS(), FakeWS()
-        await room.join("doctor", d)
-        await room.join("patient", p1)
-        await room.on_text("patient", {"type": "start_live"})
-        await room.join("patient", p2)
-        assert p1.closed_code == 4001
-        await room.leave("patient", p1)  # the old socket's loop ends later: must not remove the new one
-        assert room.has("patient")
-        assert p2.json("state")[-1]["phase"] == "live"
-        await room.leave("doctor", d)
-        assert not FakePipeline.made[0].paused  # the doctor phone does not record
-        await room.leave("patient", p2)
+        d1, d2, p = FakeWS(), FakeWS(), FakeWS()
+        await room.join("patient", p)
+        await room.join("doctor", d1)
+        await room.on_text("doctor", {"type": "start_live"})
+        await room.join("doctor", d2)
+        assert d1.closed_code == 4001
+        await room.leave("doctor", d1)  # the old socket's loop ends later: must not remove the new one
+        assert room.has("doctor")
+        assert d2.json("state")[-1]["phase"] == "live"
+        await room.leave("patient", p)
+        assert not FakePipeline.made[0].paused  # the patient phone does not record
+        await room.leave("doctor", d2)
         assert FakePipeline.made[0].paused
     asyncio.run(main())
 
@@ -141,7 +141,7 @@ def test_ai_session_doctor_records():
 def test_live_seconds_counts_from_start_live():
     async def main():
         room, store, _ = make_room()
-        await room.on_text("patient", {"type": "start_live"})
+        await room.on_text("doctor", {"type": "start_live"})
         store.sessions["s1"].live_started_at = "2026-01-01T10:00:00+00:00"
         room.live_started = 1767261600.0
         assert room.live_seconds(1767261600.0 + 75.0) == 75.0
@@ -184,14 +184,14 @@ def test_ws_rejects_unknown_session_role_and_device(client):
 
 def test_ws_state_and_start_live(client):
     # TestClient runs every socket in its own event loop (the server has one), so this drives one phone only;
-    # two phones and routing are covered by the Room tests above.
-    with client.websocket_connect("/v1/sessions/s1/ws?device=dev-p&role=patient") as patient:
-        assert patient.receive_json() == {"type": "state", "phase": "waiting", "peerJoined": False, "liveSeconds": 0}
-        patient.send_json({"type": "start_live"})
-        assert patient.receive_json()["phase"] == "live"
-        patient.send_bytes(b"\x00" * 2560)
-        patient.send_json({"type": "end_live"})
-        assert patient.receive_json()["phase"] == "debrief"
+    # two phones and routing are covered by the Room tests above. The patient phone is not connected: still recorded.
+    with client.websocket_connect("/v1/sessions/s1/ws?device=dev-d&role=doctor") as doctor:
+        assert doctor.receive_json() == {"type": "state", "phase": "waiting", "peerJoined": False, "liveSeconds": 0}
+        doctor.send_json({"type": "start_live"})
+        assert doctor.receive_json()["phase"] == "live"
+        doctor.send_bytes(b"\x00" * 2560)
+        doctor.send_json({"type": "end_live"})
+        assert doctor.receive_json()["phase"] == "debrief"
     room = ws_module.rooms["s1"]
     assert FakePipeline.made[0].frames == [b"\x00" * 2560]
     assert room.phase == "debrief"

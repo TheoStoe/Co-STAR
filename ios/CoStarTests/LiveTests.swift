@@ -147,27 +147,29 @@ struct LiveConnectionTests {
         #expect(transport.sent == [.startLive, .startLive])
     }
 
-    @Test(arguments: [(Role.patient, PartnerKind.partner, true), (.doctor, .partner, false), (.doctor, .ai, true)])
+    @Test(arguments: [(Role.patient, PartnerKind.partner, false), (.doctor, .partner, true), (.doctor, .ai, true)])
     func recordingPhoneFollowsAPI(role: Role, partner: PartnerKind, records: Bool) {
         let (live, _) = connection(role: role, partner: partner)
         #expect(live.isRecordingPhone == records)
     }
 
-    @Test func onlyTheRecordingPhoneStartsTheRolePlay() async {
+    @Test(arguments: [PartnerKind.partner, .ai])
+    func onlyTheDoctorPhoneStartsTheRolePlay(partner: PartnerKind) async {
+        let (doctor, doctorTransport) = connection(role: .doctor, partner: partner)
+        await doctor.startRolePlay()
+        #expect(doctorTransport.sent == [.startLive])
         let (patient, patientTransport) = connection(role: .patient, partner: .partner)
         await patient.startRolePlay()
-        #expect(patientTransport.sent == [.startLive])
-        let (doctor, doctorTransport) = connection(role: .doctor, partner: .partner)
-        await doctor.startRolePlay()
-        #expect(doctorTransport.sent.isEmpty)
+        #expect(patientTransport.sent.isEmpty)
     }
 
     @MainActor
-    @Test func doctorPhoneWithPartnerHasNoAudio() async throws {
-        let session = PracticeSession(role: .doctor, partner: .partner, patientCase: SampleData.thomas)
-        try await session.join(code: SampleData.pairingCode, using: SampleCoStarService())
+    @Test func patientPhoneNeverAsksForTheMicrophone() async throws {
+        let session = PracticeSession(role: .patient, partner: .partner, patientCase: SampleData.thomas)
+        try await session.create(using: SampleCoStarService())
+        await session.live?.startRolePlay()
         await session.live?.startMicrophone()
-        // No audio object means no microphone prompt; the flag stays false because nothing was attempted.
+        // Nothing was attempted, so there is no prompt and no "microphone off" state.
         #expect(session.live?.isMicrophoneUnavailable == false)
         session.disconnect()
     }

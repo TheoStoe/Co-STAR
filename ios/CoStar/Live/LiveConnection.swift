@@ -61,8 +61,8 @@ final class LiveConnection {
         audio = nil
     }
 
-    /// The phone that records and starts the role-play: the patient phone with a partner, the doctor phone with the AI patient.
-    var isRecordingPhone: Bool { role == .patient || partner == .ai }
+    /// The phone that records and starts the role-play: always the doctor phone (API.md §1).
+    var isRecordingPhone: Bool { role == .doctor }
 
     // MARK: Sending
 
@@ -75,7 +75,7 @@ final class LiveConnection {
         transport.send(.topic(id: id, isDone: isDone))
     }
 
-    /// Recording phone, when its live screen appears: starts the role-play, then the microphone. The other phone follows the phase.
+    /// Doctor phone, when its live screen appears: starts the role-play, then the microphone. The patient phone follows the phase.
     func startRolePlay() async {
         guard isRecordingPhone else { return }
         startLive()

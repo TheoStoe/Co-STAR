@@ -1,6 +1,5 @@
 // Owned by: Patient agent. Inputs: none (AppRouter, PracticeSession and coStarService from the environment). Back button hidden by RootView.
 import SwiftUI
-import UIKit
 
 struct PatientLiveView: View {
     @Environment(AppRouter.self) private var router
@@ -47,18 +46,10 @@ struct PatientLiveView: View {
         .safeAreaBar(edge: .bottom) {
             VStack(spacing: 12) {
                 CueCard(cue: session.live?.cue, isConnected: session.live?.isConnected ?? true)
-                if session.live?.isMicrophoneUnavailable == true {
-                    MicrophoneUnavailableNote()
-                }
                 ElapsedTimeLine(seconds: session.elapsedSeconds)
             }
             .padding(.horizontal)
         }
-        // In a partner session this phone records: it starts the role-play and the microphone.
-        .task { await session.live?.startRolePlay() }
-        // Keeps the recording phone awake during the conversation.
-        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
-        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         // A phone that reconnects takes the server's clock.
         .onChange(of: session.live?.liveSeconds) { _, seconds in
             if let seconds { session.elapsedSeconds = seconds }
@@ -70,7 +61,7 @@ struct PatientLiveView: View {
             while true {
                 deadline += .seconds(1)
                 do { try await clock.sleep(until: deadline) } catch { return }
-                // The clock runs with the role-play phase, not with this screen.
+                // The doctor phone starts the role-play; until then the clock stays at 00:00.
                 if session.live.map({ $0.phase == .live }) ?? true {
                     session.elapsedSeconds += 1
                 }

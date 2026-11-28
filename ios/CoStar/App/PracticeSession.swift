@@ -52,15 +52,14 @@ final class PracticeSession {
         id = start.sessionID
         patientCase = start.patientCase
         pairingCode = start.code
-        // The doctor phone of a partner session has no audio at all, so it never asks for the microphone.
-        let audio: LiveAudio? = switch (role, partner) {
-        case (.patient, _): LiveAudio(mode: .patient)
-        case (.doctor, .ai): LiveAudio(mode: .doctorWithAI)
-        case (.doctor, .partner): nil
+        let audioMode: LiveAudio.Mode = switch (role, partner) {
+        case (.patient, _): .patient
+        case (.doctor, .partner): .doctorWithPartner
+        case (.doctor, .ai): .doctorWithAI
         }
         let live = LiveConnection(role: role, partner: partner,
                                   transport: service.liveTransport(for: start.sessionID, role: role),
-                                  audio: audio)
+                                  audio: LiveAudio(mode: audioMode))
         live.whispersCues = whispersCues
         live.connect()
         self.live = live

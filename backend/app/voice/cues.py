@@ -1,4 +1,4 @@
-"""Live partner session: patient phone mic (hears both students) -> Flux -> catalog classifier (per question sentence) or cue LLM -> cue + audio to the patient phone.
+"""Live partner session: doctor phone mic (hears both students) -> Flux -> catalog classifier (per question sentence) or cue LLM -> cue + audio to the patient phone.
 
 Ported from prototype/server.py; the tuned logic (thresholds, cancel on revision, duplicate guard, tts lock) is unchanged.
 """

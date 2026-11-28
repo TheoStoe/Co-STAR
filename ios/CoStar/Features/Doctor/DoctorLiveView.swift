@@ -45,19 +45,16 @@ struct DoctorLiveView: View {
         .safeAreaBar(edge: .bottom) {
             GlassEffectContainer {
                 HStack(spacing: 14) {
-                    // With a partner the patient's phone records, so this phone has nothing to mute.
-                    if session.partner == .ai {
-                        Toggle(isOn: isMuted) {
-                            Label("Mute", systemImage: isMuted.wrappedValue ? "mic.slash.fill" : "mic.fill")
-                        }
-                        .toggleStyle(.button)
-                        .labelStyle(.iconOnly)
-                        .contentTransition(.symbolEffect(.replace))
-                        .buttonStyle(.glass)
-                        .buttonBorderShape(.circle)
-                        .accessibilityLabel("Mute Microphone")
-                        .accessibilityValue(isMuted.wrappedValue ? "Muted" : "Not muted")
+                    Toggle(isOn: isMuted) {
+                        Label("Mute", systemImage: isMuted.wrappedValue ? "mic.slash.fill" : "mic.fill")
                     }
+                    .toggleStyle(.button)
+                    .labelStyle(.iconOnly)
+                    .contentTransition(.symbolEffect(.replace))
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.circle)
+                    .accessibilityLabel("Mute Microphone")
+                    .accessibilityValue(isMuted.wrappedValue ? "Muted" : "Not muted")
 
                     Button(role: .destructive) {
                         isConfirmingEnd = true
@@ -83,7 +80,7 @@ struct DoctorLiveView: View {
             }
             .padding(.horizontal)
         }
-        // With the AI patient this phone starts the role-play and records; with a partner the patient's phone does.
+        // This phone is the only microphone: it starts the role-play and records.
         .task { await session.live?.startRolePlay() }
         // A phone that reconnects takes the server's clock.
         .onChange(of: session.live?.liveSeconds) { _, seconds in
@@ -94,7 +91,7 @@ struct DoctorLiveView: View {
             let clock = ContinuousClock()
             while true {
                 do { try await clock.sleep(for: .seconds(1)) } catch { return }
-                // The clock starts with the role-play, which the patient's phone may start a moment later.
+                // The clock runs with the role-play phase, which this screen starts.
                 if session.live.map({ $0.phase == .live }) ?? true {
                     session.elapsedSeconds += 1
                 }

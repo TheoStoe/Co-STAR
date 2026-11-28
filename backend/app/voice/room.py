@@ -43,7 +43,7 @@ class Room:
         self.store = store
         self.scoring = scoring
         self.phase = row.phase
-        self.recorder = "patient" if self.mode == "partner" else "doctor"  # the only phone whose mic is used
+        self.recorder = "doctor"  # API.md: the doctor phone is the only microphone in every session
         self.live_started = _ts(row.live_started_at)
         self.live_ended = _ts(row.live_ended_at)
         self.phones: dict[str, Phone] = {}

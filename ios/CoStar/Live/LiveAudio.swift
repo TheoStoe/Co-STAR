@@ -1,12 +1,13 @@
 import AVFoundation
 import Synchronization
 
-/// Audio of the recording phone (API.md §1). In a partner session the patient phone records with its built-in microphone
-/// and plays cues to AirPods; in an AI session the doctor phone records with echo cancellation and plays the patient's voice.
+/// Audio of one live session (API.md §1). The doctor phone is the only microphone (with echo cancellation and the
+/// patient's voice in an AI session); the patient phone never records and only plays cues, so AirPods stay in full quality.
 @MainActor
 final class LiveAudio {
     enum Mode {
         case patient
+        case doctorWithPartner
         case doctorWithAI
     }
 
@@ -30,6 +31,7 @@ final class LiveAudio {
 
     /// Asks for access and starts streaming 16 kHz frames to `send`. False when access is denied or there is no input.
     func startMicrophone(send: @escaping @Sendable (Data) -> Void) async -> Bool {
+        guard mode != .patient else { return false }
         guard !isMicrophoneRunning else { return true }
         guard await AVAudioApplication.requestRecordPermission() else { return false }
         do {
@@ -38,9 +40,9 @@ final class LiveAudio {
             if mode == .doctorWithAI {
                 // Echo cancellation, so the AI patient's voice from the speaker is not sent back as the doctor.
                 try? engine.inputNode.setVoiceProcessingEnabled(true)
+                // Connected before the engine starts; changing the graph of a running engine with an input tap is fragile.
+                try connectPlayer(sampleRate: 24_000)
             }
-            // Connected before the engine starts; changing the graph of a running engine with an input tap is fragile.
-            try connectPlayer(sampleRate: 24_000)
             let input = engine.inputNode
             let format = input.outputFormat(forBus: 0)
             guard format.channelCount > 0, format.sampleRate > 0,
@@ -61,6 +63,7 @@ final class LiveAudio {
 
     /// Prepares the player for 16-bit mono PCM at `sampleRate`.
     func beginPlayback(sampleRate: Double) {
+        guard mode != .doctorWithPartner else { return }
         do {
             try connectPlayer(sampleRate: sampleRate)
             if !engine.isRunning {
@@ -119,12 +122,13 @@ final class LiveAudio {
         let session = AVAudioSession.sharedInstance()
         switch mode {
         case .patient:
-            // A2DP only (no HFP): AirPods stay in high-quality playback, and the built-in microphone records.
-            try session.setCategory(.playAndRecord, mode: .default, options: [.allowBluetoothA2DP])
+            // Playback only: this phone never records, so connected AirPods play cues in full quality.
+            try session.setCategory(.playback, mode: .spokenAudio)
             try session.setActive(true)
-            if let builtIn = session.availableInputs?.first(where: { $0.portType == .builtInMic }) {
-                try session.setPreferredInput(builtIn)
-            }
+        case .doctorWithPartner:
+            // Recording only, with the phone's own microphone between the two students.
+            try session.setCategory(.record, mode: .default)
+            try session.setActive(true)
         case .doctorWithAI:
             try session.setCategory(.playAndRecord, mode: .voiceChat, options: [.defaultToSpeaker])
             try session.setActive(true)
