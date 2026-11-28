@@ -4,6 +4,14 @@ import SwiftUI
 struct RoleBriefView: View {
     @Environment(AppRouter.self) private var router
     @Environment(PracticeSession.self) private var session
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @State private var listWidth: CGFloat = 0
+
+    /// On iPad the rows form a centered readable column; the list itself stays full width so the bar's scroll edge effect spans the screen.
+    private var sideMargin: CGFloat? {
+        guard horizontalSizeClass == .regular, listWidth > LayoutWidth.readable else { return nil }
+        return (listWidth - LayoutWidth.readable) / 2
+    }
 
     var body: some View {
         @Bindable var session = session
@@ -22,6 +30,8 @@ struct RoleBriefView: View {
         }
         // One white page with hairline rows, like the other session screens.
         .listStyle(.plain)
+        .contentMargins(.horizontal, sideMargin, for: .scrollContent)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { listWidth = $0 }
         .navigationTitle("Your Role")
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
@@ -45,6 +55,8 @@ struct RoleBriefView: View {
             .primaryActionStyle()
             .buttonBorderShape(.capsule)
             .controlSize(.large)
+            // No 800 pt wide button on iPad; a no-op on iPhone.
+            .readableWidth(520)
             .padding(.horizontal)
         }
     }

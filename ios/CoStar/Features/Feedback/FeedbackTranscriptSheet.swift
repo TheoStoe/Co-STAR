@@ -59,6 +59,8 @@ private struct FeedbackTranscriptRow: View {
                 .background(isDoctor ? AnyShapeStyle(.fill.secondary) : AnyShapeStyle(.fill.tertiary),
                             in: .rect(cornerRadius: 18, style: .continuous))
         }
+        // Keeps bubble lines readable in the wider iPad sheet; iPhone rows are narrower than this anyway.
+        .frame(maxWidth: 520, alignment: isDoctor ? .trailing : .leading)
         .padding(isDoctor ? .leading : .trailing, 48)
         .frame(maxWidth: .infinity, alignment: isDoctor ? .trailing : .leading)
         .padding(.vertical, 2)

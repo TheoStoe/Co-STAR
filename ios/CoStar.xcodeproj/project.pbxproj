@@ -20,6 +20,7 @@
 		25D5029E916AE93AA1B19549 /* PatientCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51299BC7476516A8B2FC04AB /* PatientCase.swift */; };
 		27865EE063F7142E37A465A1 /* ElapsedTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5548807BCCD7BFF9B3E205DF /* ElapsedTime.swift */; };
 		353BD80C4917D822331E95DD /* RoleBriefView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2A23F413C0B138005CD0C90 /* RoleBriefView.swift */; };
+		3E97EDD5DA4DB8FADC3F7591 /* ReadableWidth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C7D5D94492EAF5FBC94DED2 /* ReadableWidth.swift */; };
 		3F0F3DA8E48C33C8E88BAE60 /* DebriefTopic.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8F945C08A65736250878467 /* DebriefTopic.swift */; };
 		3FE87E7CBDAD7F3B11A775D7 /* CaseIntroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6519A57377B4D40C398F5610 /* CaseIntroView.swift */; };
 		4070EC9796677BE59F518AD9 /* CoStarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1364A7986D5EC9164517B2F2 /* CoStarApp.swift */; };
@@ -120,6 +121,7 @@
 		67C2D827FAE28C8F704423D8 /* OverviewSessionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewSessionRow.swift; sourceTree = "<group>"; };
 		690267CFCAADFE1E4BC6F9B2 /* CoStarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoStarService.swift; sourceTree = "<group>"; };
 		6BDAA1B9EFA3AF9EF4F2F534 /* PracticeSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSession.swift; sourceTree = "<group>"; };
+		6C7D5D94492EAF5FBC94DED2 /* ReadableWidth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadableWidth.swift; sourceTree = "<group>"; };
 		6FA10A8963846EEE18A65609 /* FeedbackScoringInfoSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackScoringInfoSheet.swift; sourceTree = "<group>"; };
 		7B0BD49E02C22C1D7D23E6FA /* LiveAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveAudio.swift; sourceTree = "<group>"; };
 		7EA18048A43728CC49DE0D9E /* OverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewView.swift; sourceTree = "<group>"; };
@@ -155,7 +157,7 @@
 		DAD62A3E9A13641FF2C4F05F /* DoctorFittingScroll.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoctorFittingScroll.swift; sourceTree = "<group>"; };
 		DCB91CD32C82E1E277666AE3 /* DoctorLiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoctorLiveView.swift; sourceTree = "<group>"; };
 		E0C7487BF4DCD693EA0658CD /* MicrophoneUnavailableNote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicrophoneUnavailableNote.swift; sourceTree = "<group>"; };
-		E159AECF6B41283B0A56660D /* Logo.icon */ = {isa = PBXFileReference; path = Logo.icon; sourceTree = "<group>"; };
+		E159AECF6B41283B0A56660D /* Logo.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Logo.icon; sourceTree = "<group>"; };
 		E2D601CD8DD348E599E9FC6D /* FeedbackPatientCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackPatientCard.swift; sourceTree = "<group>"; };
 		F3BC08F8107BA33D0BBCB831 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		FBC1CE79B48FF726864CB18B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -282,6 +284,7 @@
 				CDDC1C67071747AC2CC960BF /* PatientPortraitView.swift */,
 				3E996F7916AFC049B1978C02 /* PrimaryActionStyle.swift */,
 				33B30B8B1E238E902C22DD4D /* PulsingRings.swift */,
+				6C7D5D94492EAF5FBC94DED2 /* ReadableWidth.swift */,
 			);
 			path = DesignSystem;
 			sourceTree = "<group>";
@@ -418,7 +421,6 @@
 				};
 			};
 			buildConfigurationList = 8B7197942A4880F95D0BA936 /* Build configuration list for PBXProject "CoStar" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -428,6 +430,7 @@
 			mainGroup = EA3FF5D505E036C3D117A911;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
+			productRefGroup = D68CD69F368CD47F7BEAF23B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -502,6 +505,7 @@
 				4ED5AA7BD1891EDE4480CC5F /* PrimaryActionStyle.swift in Sources */,
 				9896C6261DE4B7B3D24309A6 /* PulsingRings.swift in Sources */,
 				D7AA0C2AA2FB20DF9315A829 /* QRCameraView.swift in Sources */,
+				3E97EDD5DA4DB8FADC3F7591 /* ReadableWidth.swift in Sources */,
 				88EFBA56FB7DA7319272567F /* RemoteCoStarService.swift in Sources */,
 				512DC6E4B3757C50D520650B /* Role.swift in Sources */,
 				353BD80C4917D822331E95DD /* RoleBriefView.swift in Sources */,
@@ -554,7 +558,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Co-Star";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -614,7 +619,8 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Co-Star";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -694,7 +700,7 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -758,7 +764,7 @@
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};

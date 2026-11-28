@@ -14,7 +14,7 @@ from app.voice.cues import write_row
 from app.voice.stt import Flux
 from app.voice.tts import Owner, Tts
 
-AI_VOICE = setting("AI_PATIENT_VOICE", "aura-2-orion-en")  # a calm male voice for Thomas
+AI_VOICE = setting("AI_PATIENT_VOICE", "aura-2-orion-en")  # a calm male voice for Thomas; a case can set its own
 AI_SPEED = setting("AI_PATIENT_SPEED", "1.0")  # normal pace: this is a conversation, not a cue
 MAX_TOKENS = 150
 BARGE_IN_WORDS = 2  # a one-word "okay" or "mhm" while the patient talks is a backchannel, not a new question
@@ -137,7 +137,7 @@ class AiPatient:
         self.room = room
         self.case = room.case
         self.flux: Flux | None = None
-        self.tts = Tts(AI_VOICE, AI_SPEED, self.error)
+        self.tts = Tts(self.case.voice or AI_VOICE, self.case.voice_speed or AI_SPEED, self.error)
         self.tasks: set[asyncio.Task] = set()
         self.closed = False
         self.llm = anthropic.AsyncAnthropic(api_key=key("ANTHROPIC_API_KEY") or None)

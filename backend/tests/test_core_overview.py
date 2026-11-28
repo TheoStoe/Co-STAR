@@ -30,8 +30,11 @@ def test_demo_session_list_equals_sample_data(env):
     rows = overview.session_summaries("new-phone", today=DESIGN_TODAY)
     assert [(r["id"], r["points"], r["dateLabel"], r["subtitle"], r["isSubtitleHighlighted"]) for r in rows] == [
         ("session-thomas-today", 21, "Today", "Chest tightness", False),
-        ("session-maria-tue", 19, "Partner · Tue", "Partner missed: sudden onset", True),
-        ("session-klaus-nov20", 18, "Nov 20", "Back pain", False),
+        ("session-emily-nov26", 20, "Thu", "Flank pain", False),
+        ("session-claudia-nov24", 19, "Partner · Tue", "Partner missed: past clots", True),
+        ("session-daniel-nov20", 18, "Nov 20", "Abdominal pain", False),
+        ("session-ryan-nov17", 17, "Nov 17", "Burning chest pain", False),
+        ("session-margaret-nov12", 15, "Nov 12", "Sudden headache", False),
     ]
 
 
@@ -48,10 +51,11 @@ def test_demo_off_gives_empty_overview(env, monkeypatch):
 def test_real_sessions_come_first_and_set_last_score(env):
     s = finished_partner_session(patient="pat", doctor="doc")  # history 7 (2 of 3), communication 16
     rows = overview.session_summaries("doc")
-    assert rows[0] == {"id": s.id, "patientName": "Thomas", "patientAge": 58, "role": "doctor",
+    assert rows[0] == {"id": s.id, "patientName": "Thomas", "patientAge": 58,
+                       "portraitPath": None, "role": "doctor",
                        "subtitle": "Chest tightness", "isSubtitleHighlighted": False, "points": 23,
                        "dateLabel": "Today"}
-    assert len(rows) == 4
+    assert len(rows) == 7
     patient_row = overview.session_summaries("pat")[0]
     assert patient_row["dateLabel"] == "Partner · Today"
     assert (patient_row["subtitle"], patient_row["isSubtitleHighlighted"]) == ("Partner missed: smoking", True)

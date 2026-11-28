@@ -34,7 +34,7 @@ struct DoctorLiveView: View {
                     .padding(.bottom, 8)
             }
             .padding(.horizontal)
-            .frame(maxWidth: .infinity)
+            .readableWidth()
         }
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
@@ -78,6 +78,8 @@ struct DoctorLiveView: View {
                 }
                 .controlSize(.extraLarge)
             }
+            // Keeps the End button from stretching across the iPad; a no-op on iPhone.
+            .readableWidth(520)
             .padding(.horizontal)
         }
         // This phone is the only microphone: it starts the role-play and records.
