@@ -9,8 +9,9 @@ Design: https://claude.ai/code/artifact/91b66f1a-870a-4b89-9ea7-644411892971 (ar
 ## Repo layout
 
 ```
-backend/        Placeholder for the future backend (no code yet)
+backend/        Python API: pairing, live voice, debrief and scoring
 docs/           Design artboards and HIG notes
+webpage/        Co-Star landing page (React, TypeScript, Vite); see webpage/README.md
 ios/
   project.yml   XcodeGen spec (source of truth for the Xcode project)
   CoStar/       App: App/, Models/, Services/, DesignSystem/, Features/<Screen>/, Resources/
