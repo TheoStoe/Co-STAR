@@ -7,7 +7,8 @@ protocol CoStarService: Sendable {
     /// The case to practise next.
     func practiceCase() async throws -> PatientCase
     func practiceCases() async throws -> [PatientCase]
-    func portraitURL(for patientCase: PatientCase) -> URL?
+    /// `path` is a case's or session's `portraitPath`.
+    func portraitURL(path: String?) -> URL?
     /// Throws `.timedOut` if scoring takes too long.
     func feedback(for sessionID: SessionID) async throws -> Feedback
     func debriefTopics(for sessionID: SessionID) async throws -> [DebriefTopic]
@@ -63,5 +64,5 @@ extension CoStarService {
         [try await practiceCase()]
     }
 
-    func portraitURL(for patientCase: PatientCase) -> URL? { nil }
+    func portraitURL(path: String?) -> URL? { nil }
 }

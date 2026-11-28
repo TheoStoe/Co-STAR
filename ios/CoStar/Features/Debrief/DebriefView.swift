@@ -14,6 +14,8 @@ struct DebriefView: View {
                 DebriefRoleBadges()
                 topicSection
             }
+            // One centred column on iPad; a no-op at iPhone widths.
+            .readableWidth()
             .padding(.horizontal)
             .padding(.top, 8)
         }

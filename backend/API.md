@@ -54,7 +54,7 @@ DebriefTopic  {id,name,category,isDone}
 Feedback      {sessionID,patientCase:PatientCase,checklist[{name,status,finding|null,studentAnswer|null,tip|null}],
                communication[{category,score,good,bad,quote|null}],summary,strength,nextTime,
                changeSinceLast,sources[{area,basis}],transcript[{id,speaker,seconds,text}]}
-SessionSummary{id,patientName,patientAge,role,subtitle,isSubtitleHighlighted,points,dateLabel}
+SessionSummary{id,patientName,patientAge,portraitPath|null,role,subtitle,isSubtitleHighlighted,points,dateLabel}
 Overview      {lastScore,maxScore,streakDays,periods[{kind,deltas[{category,from,to,max}]}],
                dailyPractice[{date:"YYYY-MM-DD",sessions}]}
 ```

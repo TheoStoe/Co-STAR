@@ -7,6 +7,7 @@ struct PairShowCodeView: View {
     @Environment(\.coStarService) private var service
 
     @State private var loadFailed = false
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     private var status: PairingStatus {
         session.live?.peerJoined == true ? .joined : .waiting
@@ -21,7 +22,8 @@ struct PairShowCodeView: View {
                     .accessibilityAddTraits(.isHeader)
 
                 if let code = session.pairingCode {
-                    PairingQRCode(code: code)
+                    // Larger on iPad, which the partner scans from further away; still fits landscape height.
+                    PairingQRCode(code: code, side: horizontalSizeClass == .regular ? 300 : 200)
                     PairingCodeText(code: code)
                 } else if loadFailed {
                     ContentUnavailableView {
@@ -44,6 +46,7 @@ struct PairShowCodeView: View {
             }
             .frame(maxWidth: .infinity)
             .padding()
+            .readableWidth()
         }
         .scrollBounceBehavior(.basedOnSize)
         .navigationTitle(session.patientCase.title)
@@ -59,6 +62,8 @@ struct PairShowCodeView: View {
             .buttonBorderShape(.capsule)
             .controlSize(.large)
             .disabled(status != .joined)
+            // No 800 pt wide button on iPad; a no-op on iPhone.
+            .readableWidth(520)
             .padding(.horizontal)
         }
         .sensoryFeedback(.success, trigger: status) { _, newValue in newValue == .joined }

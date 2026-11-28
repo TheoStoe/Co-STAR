@@ -11,25 +11,18 @@ struct OverviewSessionLink: View {
     }
 }
 
-private struct OverviewSessionRow: View {
+struct OverviewSessionRow: View {
     let session: SessionSummary
 
-    @ScaledMetric(relativeTo: .body) private var iconSize = 38
+    @ScaledMetric(relativeTo: .body) private var portraitWidth = 40
 
     var body: some View {
         HStack(spacing: 12) {
-            roleIcon
+            PatientPortraitView(portraitPath: session.portraitPath, initials: session.initials, name: session.patientName,
+                                width: portraitWidth, height: portraitWidth * 1.25, cornerRadius: 10)
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    Text(session.title)
-                        .font(.headline)
-                    Text(session.role.displayName)
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 2)
-                        .background(.fill.tertiary, in: .capsule)
-                }
+                Text(session.title)
+                    .font(.headline)
                 Text(session.subtitle)
                     .font(.subheadline)
                     .foregroundStyle(session.isSubtitleHighlighted ? .primary : .secondary)
@@ -48,28 +41,26 @@ private struct OverviewSessionRow: View {
         .accessibilityLabel("\(session.title), played as \(session.role.displayName)")
         .accessibilityValue("\(session.subtitle), \(session.points) points, \(session.dateLabel)")
     }
-
-    /// Doctor sessions get a filled circle, patient sessions a soft one.
-    private var roleIcon: some View {
-        let isDoctor = session.role == .doctor
-        return Image(systemName: isDoctor ? "stethoscope" : "person")
-            .font(.body.weight(.semibold))
-            .foregroundStyle(isDoctor ? AnyShapeStyle(.background) : AnyShapeStyle(.primary))
-            .frame(width: iconSize, height: iconSize)
-            .background(isDoctor ? AnyShapeStyle(.primary) : AnyShapeStyle(.fill.tertiary), in: .circle)
-    }
 }
 
 /// "See All": every past session.
+/// Doctor sessions by default; the toggle adds the sessions played as patient in their own section.
 struct OverviewAllSessionsView: View {
     @Environment(\.coStarService) private var service
     @State private var sessions: [SessionSummary]?
+    @State private var showsPatientSessions = false
 
     var body: some View {
-        List(sessions ?? []) { session in
-            OverviewSessionLink(session: session)
+        List {
+            Toggle("Show sessions as patient", isOn: $showsPatientSessions)
+            section("As doctor", role: .doctor)
+            if showsPatientSessions {
+                section("As patient", role: .patient)
+            }
         }
         .listStyle(.plain)
+        // Rows stay readable on iPad instead of spreading points and dates to the far edge.
+        .readableWidth()
         .overlay {
             if sessions == nil {
                 ProgressView()
@@ -79,6 +70,18 @@ struct OverviewAllSessionsView: View {
         }
         .navigationTitle("Sessions")
         .task { sessions = (try? await service.sessions()) ?? [] }
+    }
+
+    @ViewBuilder
+    private func section(_ title: String, role: Role) -> some View {
+        let rows = (sessions ?? []).filter { $0.role == role }
+        if !rows.isEmpty {
+            Section(title) {
+                ForEach(rows) { session in
+                    OverviewSessionLink(session: session)
+                }
+            }
+        }
     }
 }
 

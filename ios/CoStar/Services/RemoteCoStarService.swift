@@ -47,8 +47,8 @@ struct RemoteCoStarService: CoStarService {
         try await get("v1/cases")
     }
 
-    func portraitURL(for patientCase: PatientCase) -> URL? {
-        guard let path = patientCase.portraitPath else { return nil }
+    func portraitURL(path: String?) -> URL? {
+        guard let path else { return nil }
         return URL(string: path, relativeTo: baseURL)?.absoluteURL
     }
 

@@ -2,7 +2,9 @@ import SwiftUI
 
 /// A framed head-and-shoulders crop; the original full-body painting stays intact on the backend.
 struct PatientPortraitView: View {
-    let patientCase: PatientCase
+    let portraitPath: String?
+    let initials: String
+    let name: String
     var width: CGFloat = 120
     var height: CGFloat = 150
     var cornerRadius: CGFloat = 18
@@ -12,7 +14,7 @@ struct PatientPortraitView: View {
     private var innerRadius: CGFloat { max(4, cornerRadius - 4) }
 
     var body: some View {
-        AsyncImage(url: service.portraitURL(for: patientCase)) { phase in
+        AsyncImage(url: service.portraitURL(path: portraitPath)) { phase in
             if let image = phase.image {
                 GeometryReader { geometry in
                     // All source paintings share a centered standing composition. Enlarge the
@@ -28,7 +30,7 @@ struct PatientPortraitView: View {
             } else {
                 ZStack {
                     Color(red: 0.96, green: 0.94, blue: 0.90)
-                    Text(patientCase.initials)
+                    Text(initials)
                         .font(.title2.weight(.medium))
                         .foregroundStyle(.secondary)
                 }
@@ -55,7 +57,14 @@ struct PatientPortraitView: View {
                 .strokeBorder(Color(red: 0.59, green: 0.54, blue: 0.48).opacity(0.35), lineWidth: 0.75)
         }
         .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
-        .accessibilityLabel("Painted portrait of \(patientCase.name)")
+        .accessibilityLabel("Painted portrait of \(name)")
         .accessibilityAddTraits(.isImage)
+    }
+}
+
+extension PatientPortraitView {
+    init(patientCase: PatientCase, width: CGFloat = 120, height: CGFloat = 150, cornerRadius: CGFloat = 18) {
+        self.init(portraitPath: patientCase.portraitPath, initials: patientCase.initials, name: patientCase.name,
+                  width: width, height: height, cornerRadius: cornerRadius)
     }
 }

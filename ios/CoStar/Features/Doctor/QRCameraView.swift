@@ -29,6 +29,31 @@ struct QRCameraView: UIViewRepresentable {
     final class PreviewView: UIView {
         override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
         var previewLayer: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+
+        private var rotationCoordinator: AVCaptureDevice.RotationCoordinator?
+        private var rotationObservation: NSKeyValueObservation?
+
+        /// Keeps the video upright when the iPad rotates; the iPhone is portrait-only, so the angle never changes there.
+        func followRotation(of device: AVCaptureDevice) {
+            let coordinator = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: previewLayer)
+            rotationCoordinator = coordinator
+            rotationObservation = coordinator.observe(\.videoRotationAngleForHorizonLevelPreview, options: [.initial, .new]) { @Sendable [weak self] _, _ in
+                Task { @MainActor in self?.applyRotation() }
+            }
+        }
+
+        // The coordinator reports 0 until the layer is in a window, so apply again once it is.
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            applyRotation()
+        }
+
+        private func applyRotation() {
+            guard let angle = rotationCoordinator?.videoRotationAngleForHorizonLevelPreview,
+                  let connection = previewLayer.connection,
+                  connection.isVideoRotationAngleSupported(angle) else { return }
+            connection.videoRotationAngle = angle
+        }
     }
 
     @MainActor
@@ -53,6 +78,7 @@ struct QRCameraView: UIViewRepresentable {
             output.setMetadataObjectsDelegate(self, queue: .main)
             output.metadataObjectTypes = [.qr]
             view.previewLayer.session = session
+            view.followRotation(of: device)
             capture.run()
         }
 

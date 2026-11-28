@@ -39,7 +39,7 @@ struct JoinScanView: View {
             }
             .padding(.horizontal)
             .padding(.bottom)
-            .frame(maxWidth: .infinity)
+            .readableWidth()
         }
         .navigationTitle("Join a Partner")
         .toolbarTitleDisplayMode(.inline)
@@ -53,6 +53,8 @@ struct JoinScanView: View {
             .primaryActionStyle()
             .controlSize(.large)
             .disabled(!isConnected)
+            // No 800 pt wide button on iPad; a no-op on iPhone.
+            .readableWidth(520)
             .padding(.horizontal)
         }
         .alert("Enter Code", isPresented: $isEnteringCode) {

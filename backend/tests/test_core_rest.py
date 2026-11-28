@@ -100,7 +100,8 @@ def test_transcript_fills_missing_roles_by_alternation():
 
 def test_sessions_and_overview(client):
     rows = client.get("/v1/sessions", headers=h("doc")).json()
-    assert [r["id"] for r in rows] == ["session-thomas-today", "session-maria-tue", "session-klaus-nov20"]
+    assert [r["id"] for r in rows] == ["session-thomas-today", "session-emily-nov26", "session-claudia-nov24", "session-daniel-nov20",
+                                     "session-ryan-nov17", "session-margaret-nov12"]
     o = client.get("/v1/overview", headers=h("doc")).json()
     assert o["maxScore"] == 30 and [p["kind"] for p in o["periods"]] == ["twoWeeks", "sixMonths"]
     assert client.get("/v1/overview").status_code == 422

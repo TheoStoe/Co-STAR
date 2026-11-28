@@ -9,6 +9,11 @@ struct PatientLiveView: View {
     @State private var isConfirmingEnd = false
     /// Pain tab parts the doctor has asked about; they stay lit for the rest of the session.
     @State private var askedAreas: Set<PainArea> = []
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    /// True when the screen is wide enough for Pain and Profile side by side (iPad landscape, 13-inch portrait).
+    @State private var hasRoomForColumns = false
+
+    private var showsColumns: Bool { horizontalSizeClass == .regular && hasRoomForColumns }
 
     private var tabPicker: some View {
         Picker("View", selection: $tab) {
@@ -20,29 +25,47 @@ struct PatientLiveView: View {
 
     var body: some View {
         let patientCase = session.patientCase
+        let painTab = PainTab(
+            patientCase: patientCase,
+            askedAreas: askedAreas,
+            currentAreas: session.live?.cue.map { PainArea.areas(of: $0, in: patientCase) } ?? []
+        )
         ScrollView {
-            VStack(spacing: 16) {
-                if #available(iOS 27.0, *) {
-                    tabPicker.pickerStyle(.tabs)
-                } else {
-                    tabPicker.pickerStyle(.segmented)
+            if showsColumns {
+                // Everything at once, so the patient never has to switch tabs during the role-play.
+                HStack(alignment: .top, spacing: 24) {
+                    VStack(spacing: 16) {
+                        PatientPortraitView(patientCase: patientCase, width: 160, height: 200)
+                        painTab
+                    }
+                    ProfileTab(patientCase: patientCase, showsPortrait: false)
                 }
+                .padding(.horizontal)
+                .padding(.bottom)
+                .readableWidth(LayoutWidth.wide)
+            } else {
+                VStack(spacing: 16) {
+                    if #available(iOS 27.0, *) {
+                        tabPicker.pickerStyle(.tabs)
+                    } else {
+                        tabPicker.pickerStyle(.segmented)
+                    }
 
-                switch tab {
-                case .pain: PainTab(
-                    patientCase: patientCase,
-                    askedAreas: askedAreas,
-                    currentAreas: session.live?.cue.map { PainArea.areas(of: $0, in: patientCase) } ?? []
-                )
-                case .profile: ProfileTab(patientCase: patientCase)
+                    switch tab {
+                    case .pain: painTab
+                    case .profile: ProfileTab(patientCase: patientCase)
+                    }
                 }
+                .padding(.horizontal)
+                .padding(.bottom)
+                .readableWidth()
             }
-            .padding(.horizontal)
-            .padding(.bottom)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .onGeometryChange(for: Bool.self) { $0.size.width >= 1000 } action: { hasRoomForColumns = $0 }
         .navigationTitle(patientCase.name)
-        .toolbarTitleDisplayMode(.large)
+        // On iPad a large title would sit at the window edge, away from the centered column; inline also leaves landscape room for both columns.
+        .toolbarTitleDisplayMode(horizontalSizeClass == .regular ? .inline : .large)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("End", role: .destructive) {
@@ -62,6 +85,7 @@ struct PatientLiveView: View {
                 ElapsedTimeLine(seconds: session.elapsedSeconds)
             }
             .padding(.horizontal)
+            .readableWidth()
         }
         .onChange(of: session.live?.cue) { _, cue in
             guard let cue else { return }
@@ -181,11 +205,15 @@ private struct PainTab: View {
 /// How to play the patient: the one-word stance, tag chips and the acting cues with their traits.
 private struct ProfileTab: View {
     let patientCase: PatientCase
+    /// Off in the two-column layout, where the portrait sits above the Pain column.
+    var showsPortrait = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            PatientPortraitView(patientCase: patientCase, width: 160, height: 200)
-                .frame(maxWidth: .infinity)
+            if showsPortrait {
+                PatientPortraitView(patientCase: patientCase, width: 160, height: 200)
+                    .frame(maxWidth: .infinity)
+            }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text("Play as")

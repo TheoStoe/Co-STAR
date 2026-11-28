@@ -34,11 +34,9 @@ struct RemoteServiceHTTPTests {
 
     @Test func portraitUsesConfiguredBackendOrigin() throws {
         let service = RemoteCoStarService(baseURL: URL(string: "http://192.168.1.20:8100")!, deviceID: "phone")
-        var patientCase = SampleData.thomas
-        patientCase.portraitPath = "/static/personas/thomas-58-chest-tightness.jpg"
-        #expect(service.portraitURL(for: patientCase)?.absoluteString ==
+        #expect(service.portraitURL(path: "/static/personas/thomas-58-chest-tightness.jpg")?.absoluteString ==
                 "http://192.168.1.20:8100/static/personas/thomas-58-chest-tightness.jpg")
-        #expect(service.portraitURL(for: SampleData.thomas) == nil)
+        #expect(service.portraitURL(path: nil) == nil)
     }
 
     @Test func feedbackPollsWhileScoring() async throws {

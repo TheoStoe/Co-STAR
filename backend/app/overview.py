@@ -153,16 +153,29 @@ DEMO_TRANSCRIPT = [{"id": i, "speaker": speaker, "seconds": seconds, "text": tex
     (23, "doctor", 92, "Okay. Thank you, that's all for now."),
 ]]
 
-DEMO_SESSIONS = [  # newest first; Maria and Klaus have no feedback in the design, only their category scores here
+
+def _demo_row(session_id, case_id, name, age, role, subtitle, highlighted, day, *points) -> dict:
+    return {"id": session_id, "patientName": name, "patientAge": age, "role": role,
+            "portraitPath": f"/static/personas/{case_id}-home-palette.jpg",
+            "subtitle": subtitle, "isSubtitleHighlighted": highlighted, "date": day,
+            "scores": dict(zip(CATEGORIES, points))}
+
+
+DEMO_SESSIONS = [  # newest first; only Thomas has feedback, the others are invented rows with category scores
     {"id": "session-thomas-today", "patientName": "Thomas", "patientAge": 58, "role": "doctor",
+     "portraitPath": "/static/personas/thomas-58-chest-tightness-home-palette.jpg",
      "subtitle": "Chest tightness", "isSubtitleHighlighted": False, "date": date(2026, 11, 28),
      "scores": scores(DEMO_FEEDBACK)},
-    {"id": "session-maria-tue", "patientName": "Maria", "patientAge": 34, "role": "patient",
-     "subtitle": "Partner missed: sudden onset", "isSubtitleHighlighted": True, "date": date(2026, 11, 24),
-     "scores": {"history": 7, "empathy": 3, "structure": 3, "verbal": 3, "nonVerbal": 3}},
-    {"id": "session-klaus-nov20", "patientName": "Klaus", "patientAge": 67, "role": "doctor",
-     "subtitle": "Back pain", "isSubtitleHighlighted": False, "date": date(2026, 11, 20),
-     "scores": {"history": 6, "empathy": 2, "structure": 4, "verbal": 3, "nonVerbal": 3}},
+    _demo_row("session-emily-nov26", "s3-flank-pain-emily", "Emily Clarke", 19, "doctor",
+              "Flank pain", False, date(2026, 11, 26), 7, 4, 3, 3, 3),
+    _demo_row("session-claudia-nov24", "s2-breathlessness-claudia", "Claudia Seidl", 37, "patient",
+              "Partner missed: past clots", True, date(2026, 11, 24), 7, 3, 3, 3, 3),
+    _demo_row("session-daniel-nov20", "s4-abdominal-pain-daniel", "Daniel Shaw", 33, "doctor",
+              "Abdominal pain", False, date(2026, 11, 20), 6, 2, 4, 3, 3),
+    _demo_row("session-ryan-nov17", "s1-chest-pain-ryan", "Ryan Doyle", 20, "doctor",
+              "Burning chest pain", False, date(2026, 11, 17), 5, 3, 3, 3, 3),
+    _demo_row("session-margaret-nov12", "s5-headache-margaret", "Margaret Hayes", 63, "doctor",
+              "Sudden headache", False, date(2026, 11, 12), 5, 2, 3, 3, 2),
 ]
 
 
@@ -210,7 +223,7 @@ def sessions(device: str) -> list[dict]:
         subtitle, highlighted = _subtitle(role, feedback, case)
         session_scores = scores(feedback)
         out.append({"id": session.id, "patientName": case.get("name", "Patient"), "patientAge": case.get("age", 0),
-                    "role": role, "subtitle": subtitle, "isSubtitleHighlighted": highlighted,
+                    "portraitPath": case.get("portraitPath"), "role": role, "subtitle": subtitle, "isSubtitleHighlighted": highlighted,
                     "date": datetime.fromisoformat(session.finished_at).astimezone().date(),
                     "scores": session_scores, "demo": False})
     if config.demo_history():
@@ -231,8 +244,8 @@ def date_label(day: date, role: str, today: date) -> str:
 
 def session_summaries(device: str, today: date | None = None) -> list[dict]:
     today = today or date.today()
-    return [{"id": s["id"], "patientName": s["patientName"], "patientAge": s["patientAge"], "role": s["role"],
-             "subtitle": s["subtitle"], "isSubtitleHighlighted": s["isSubtitleHighlighted"],
+    return [{"id": s["id"], "patientName": s["patientName"], "patientAge": s["patientAge"],
+             "portraitPath": s.get("portraitPath"), "role": s["role"], "subtitle": s["subtitle"], "isSubtitleHighlighted": s["isSubtitleHighlighted"],
              "points": sum(s["scores"].values()), "dateLabel": date_label(s["date"], s["role"], today)}
             for s in sessions(device)]
 
