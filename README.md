@@ -28,6 +28,8 @@ open CoStar.xcodeproj
 ```
 
 Start the backend first (`backend/.venv/bin/python -m app`, see `backend/README.md`); it listens on port 8100.
-Choose the `CoStar` scheme and an iPhone simulator, then Run (⌘R) or Test (⌘U). The Simulator reaches the backend at `http://localhost:8100`. Re-run `xcodegen generate` after adding or removing files.
+Choose the `CoStar` scheme and an iPhone simulator, then Run (⌘R) or Test (⌘U). The app connects to `https://co-star.tech` by default. To use your local backend, set the launch argument `-backendURL http://localhost:8100`. Re-run `xcodegen generate` after adding or removing files.
 
 On a real iPhone, point the app at your Mac's address on the same Wi-Fi with the launch argument `-backendURL http://192.168.x.y:8100` (Edit Scheme › Run › Arguments). A pairing session needs two phones; the AI patient needs one.
+
+Deployment and server operations: [deploy/README.md](deploy/README.md). The webpage is live at https://co-star.tech; the API uses the same HTTPS origin.

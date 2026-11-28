@@ -2,7 +2,7 @@ import Foundation
 
 /// `CoStarService` over the backend's REST API and WebSocket (backend/API.md §3, §4).
 struct RemoteCoStarService: CoStarService {
-    static let defaultBaseURL = URL(string: "http://localhost:8100")!
+    static let defaultBaseURL = URL(string: "https://co-star.tech")!
 
     let baseURL: URL
     /// This phone's random id; the backend has no accounts.

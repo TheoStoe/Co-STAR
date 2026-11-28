@@ -1,0 +1,28 @@
+[Unit]
+Description=Co-Star FastAPI backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=costar
+Group=costar
+WorkingDirectory=/opt/costar/current/backend
+EnvironmentFile=/etc/costar/backend.env
+Environment=COSTAR_HOST=127.0.0.1
+Environment=COSTAR_PORT=8100
+Environment=COSTAR_DB=/var/lib/costar/costar.db
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/costar/venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8100 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/costar
+
+[Install]
+WantedBy=multi-user.target

@@ -124,6 +124,16 @@ struct RemoteDecodingTests {
         #expect(url.absoluteString == "ws://192.168.1.5:8100/v1/sessions/s1/ws?device=dev-1&role=patient")
     }
 
+    @Test func defaultsToRemoteHTTPSBackend() throws {
+        let suite = "RemoteDecodingTests.remote-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let service = RemoteCoStarService(defaults: defaults)
+        #expect(service.baseURL.absoluteString == "https://co-star.tech")
+        #expect(service.webSocketURL(for: "s1", role: .doctor).scheme == "wss")
+        #expect(service.portraitURL(path: "/static/personas/thomas.webp")?.absoluteString == "https://co-star.tech/static/personas/thomas.webp")
+    }
+
     @Test func storesOneDeviceID() throws {
         let defaults = try #require(UserDefaults(suiteName: "RemoteDecodingTests"))
         defaults.removePersistentDomain(forName: "RemoteDecodingTests")
