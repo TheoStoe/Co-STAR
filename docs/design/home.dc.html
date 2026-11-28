@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#000000}a:hover{color:#3A3A3C}
+.lg{background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(244,244,246,.62));-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 0 0 .5px rgba(0,0,0,.10),0 6px 18px rgba(0,0,0,.08)}
+.lgk{background:linear-gradient(160deg,rgba(48,48,52,.97),rgba(0,0,0,.95));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 22px rgba(0,0,0,.22)}
+.sc{scrollbar-width:none}.sc::-webkit-scrollbar{display:none}
+.lbl{font-size:13px;font-weight:600;letter-spacing:.4px;color:#6E6E73;padding-bottom:4px}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 52px 20px 34px; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <h1 style="margin: 0; font-size: 34px; line-height: 41px; font-weight: 700">Overview</h1>
+    <div style="display: flex; gap: 10px">
+    <button class="lg" aria-label="Profile" style="width: 44px; height: 44px; border-radius: 22px; border: 0; display: flex; align-items: center; justify-content: center; color: #000000; padding: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+    </button>
+    </div>
+  </div>
+
+  <div class="sc" style="margin: 0 -20px; padding-left: 20px; padding-right: 20px; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding-top: 20px">
+
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 12px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; color: #6E6E73">Last score</span>
+        <div style="display: flex; align-items: baseline; gap: 6px">
+          <span style="font-size: 48px; line-height: 48px; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums">21</span>
+          <span style="font-size: 18px; font-weight: 600; color: #6E6E73">of 30 points</span>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 5px; padding-bottom: 6px; font-size: 22px; font-weight: 700">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-label="Up"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>{{ delta }}
+      </div>
+    </div>
+    <div style="flex: none; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <div role="tablist" aria-label="Period" style="display: flex; height: 30px; box-sizing: border-box; border-radius: 15px; padding: 2px; background: rgba(118,118,128,.12)">
+          <button role="tab" aria-selected="{{ isShort }}" onClick="{{ showShort }}" style="border: 0; border-radius: 13px; padding: 0 12px; font-family: inherit; font-size: 13px; font-weight: 600; color: #000000; cursor: pointer; background: {{ shortBg }}; box-shadow: {{ shortSh }}">2 weeks</button>
+          <button role="tab" aria-selected="{{ isLong }}" onClick="{{ showLong }}" style="border: 0; border-radius: 13px; padding: 0 12px; font-family: inherit; font-size: 13px; font-weight: 600; color: #000000; cursor: pointer; background: {{ longBg }}; box-shadow: {{ longSh }}">6 months</button>
+        </div>
+        <span style="font-size: 13px; font-weight: 600">6-day streak</span>
+      </div>
+      <sc-if value="{{ isLong }}" hint-placeholder-val="{{ true }}">
+      <svg width="347" height="108" viewBox="0 0 347 108" role="img" aria-label="Practice sessions per day, last 25 weeks, 140 sessions; darker means more sessions" style="display: block"><text x="56" y="9" font-size="10" fill="#8E8E93">Jul</text><text x="112" y="9" font-size="10" fill="#8E8E93">Aug</text><text x="182" y="9" font-size="10" fill="#8E8E93">Sep</text><text x="238" y="9" font-size="10" fill="#8E8E93">Oct</text><text x="294" y="9" font-size="10" fill="#8E8E93">Nov</text><rect x="0" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 8: 0 sessions</title></rect><rect x="0" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 9: 0 sessions</title></rect><rect x="0" y="41" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 10: 0 sessions</title></rect><rect x="0" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 11: 0 sessions</title></rect><rect x="0" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 12: 0 sessions</title></rect><rect x="0" y="83" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 13: 0 sessions</title></rect><rect x="0" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 14: 0 sessions</title></rect><rect x="14" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 15: 0 sessions</title></rect><rect x="14" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 16: 0 sessions</title></rect><rect x="14" y="41" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 17: 0 sessions</title></rect><rect x="14" y="55" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Jun 18: 1 session</title></rect><rect x="14" y="69" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Jun 19: 2 sessions</title></rect><rect x="14" y="83" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 20: 0 sessions</title></rect><rect x="14" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 21: 0 sessions</title></rect><rect x="28" y="13" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Jun 22: 2 sessions</title></rect><rect x="28" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 23: 0 sessions</title></rect><rect x="28" y="41" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 24: 0 sessions</title></rect><rect x="28" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 25: 0 sessions</title></rect><rect x="28" y="69" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Jun 26: 1 session</title></rect><rect x="28" y="83" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 27: 0 sessions</title></rect><rect x="28" y="97" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Jun 28: 1 session</title></rect><rect x="42" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 29: 0 sessions</title></rect><rect x="42" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jun 30: 0 sessions</title></rect><rect x="42" y="41" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Jul 1: 2 sessions</title></rect><rect x="42" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 2: 0 sessions</title></rect><rect x="42" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 3: 0 sessions</title></rect><rect x="42" y="83" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 4: 0 sessions</title></rect><rect x="42" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 5: 0 sessions</title></rect><rect x="56" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 6: 0 sessions</title></rect><rect x="56" y="27" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Jul 7: 1 session</title></rect><rect x="56" y="41" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 8: 0 sessions</title></rect><rect x="56" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 9: 0 sessions</title></rect><rect x="56" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 10: 0 sessions</title></rect><rect x="56" y="83" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 11: 0 sessions</title></rect><rect x="56" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 12: 0 sessions</title></rect><rect x="70" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 13: 0 sessions</title></rect><rect x="70" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 14: 0 sessions</title></rect><rect x="70" y="41" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Jul 15: 1 session</title></rect><rect x="70" y="55" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Jul 16: 2 sessions</title></rect><rect x="70" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 17: 0 sessions</title></rect><rect x="70" y="83" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 18: 0 sessions</title></rect><rect x="70" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 19: 0 sessions</title></rect><rect x="84" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 20: 0 sessions</title></rect><rect x="84" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 21: 0 sessions</title></rect><rect x="84" y="41" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 22: 0 sessions</title></rect><rect x="84" y="55" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Jul 23: 1 session</title></rect><rect x="84" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 24: 0 sessions</title></rect><rect x="84" y="83" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Jul 25: 2 sessions</title></rect><rect x="84" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 26: 0 sessions</title></rect><rect x="98" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 27: 0 sessions</title></rect><rect x="98" y="27" width="11" height="11" rx="2.5" fill="#3A3A3C"><title>Jul 28: 3 sessions</title></rect><rect x="98" y="41" width="11" height="11" rx="2.5" fill="#3A3A3C"><title>Jul 29: 3 sessions</title></rect><rect x="98" y="55" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Jul 30: 1 session</title></rect><rect x="98" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Jul 31: 0 sessions</title></rect><rect x="98" y="83" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Aug 1: 2 sessions</title></rect><rect x="98" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 2: 0 sessions</title></rect><rect x="112" y="13" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Aug 3: 1 session</title></rect><rect x="112" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 4: 0 sessions</title></rect><rect x="112" y="41" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Aug 5: 2 sessions</title></rect><rect x="112" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 6: 0 sessions</title></rect><rect x="112" y="69" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Aug 7: 2 sessions</title></rect><rect x="112" y="83" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Aug 8: 2 sessions</title></rect><rect x="112" y="97" width="11" height="11" rx="2.5" fill="#3A3A3C"><title>Aug 9: 3 sessions</title></rect><rect x="126" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 10: 0 sessions</title></rect><rect x="126" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 11: 0 sessions</title></rect><rect x="126" y="41" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 12: 0 sessions</title></rect><rect x="126" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 13: 0 sessions</title></rect><rect x="126" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 14: 0 sessions</title></rect><rect x="126" y="83" width="11" height="11" rx="2.5" fill="#000000"><title>Aug 15: 4 sessions</title></rect><rect x="126" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 16: 0 sessions</title></rect><rect x="140" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 17: 0 sessions</title></rect><rect x="140" y="27" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Aug 18: 1 session</title></rect><rect x="140" y="41" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Aug 19: 2 sessions</title></rect><rect x="140" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 20: 0 sessions</title></rect><rect x="140" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 21: 0 sessions</title></rect><rect x="140" y="83" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 22: 0 sessions</title></rect><rect x="140" y="97" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Aug 23: 1 session</title></rect><rect x="154" y="13" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Aug 24: 1 session</title></rect><rect x="154" y="27" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Aug 25: 2 sessions</title></rect><rect x="154" y="41" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Aug 26: 1 session</title></rect><rect x="154" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 27: 0 sessions</title></rect><rect x="154" y="69" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Aug 28: 1 session</title></rect><rect x="154" y="83" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Aug 29: 0 sessions</title></rect><rect x="154" y="97" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Aug 30: 2 sessions</title></rect><rect x="168" y="13" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Aug 31: 2 sessions</title></rect><rect x="168" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 1: 0 sessions</title></rect><rect x="168" y="41" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 2: 0 sessions</title></rect><rect x="168" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 3: 0 sessions</title></rect><rect x="168" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 4: 0 sessions</title></rect><rect x="168" y="83" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 5: 0 sessions</title></rect><rect x="168" y="97" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Sep 6: 1 session</title></rect><rect x="182" y="13" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Sep 7: 1 session</title></rect><rect x="182" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 8: 0 sessions</title></rect><rect x="182" y="41" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Sep 9: 1 session</title></rect><rect x="182" y="55" width="11" height="11" rx="2.5" fill="#3A3A3C"><title>Sep 10: 3 sessions</title></rect><rect x="182" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 11: 0 sessions</title></rect><rect x="182" y="83" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Sep 12: 2 sessions</title></rect><rect x="182" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 13: 0 sessions</title></rect><rect x="196" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 14: 0 sessions</title></rect><rect x="196" y="27" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Sep 15: 1 session</title></rect><rect x="196" y="41" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Sep 16: 2 sessions</title></rect><rect x="196" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 17: 0 sessions</title></rect><rect x="196" y="69" width="11" height="11" rx="2.5" fill="#3A3A3C"><title>Sep 18: 3 sessions</title></rect><rect x="196" y="83" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Sep 19: 2 sessions</title></rect><rect x="196" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 20: 0 sessions</title></rect><rect x="210" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 21: 0 sessions</title></rect><rect x="210" y="27" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Sep 22: 1 session</title></rect><rect x="210" y="41" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 23: 0 sessions</title></rect><rect x="210" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 24: 0 sessions</title></rect><rect x="210" y="69" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Sep 25: 2 sessions</title></rect><rect x="210" y="83" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 26: 0 sessions</title></rect><rect x="210" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 27: 0 sessions</title></rect><rect x="224" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 28: 0 sessions</title></rect><rect x="224" y="27" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Sep 29: 1 session</title></rect><rect x="224" y="41" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Sep 30: 0 sessions</title></rect><rect x="224" y="55" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Oct 1: 2 sessions</title></rect><rect x="224" y="69" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Oct 2: 1 session</title></rect><rect x="224" y="83" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Oct 3: 1 session</title></rect><rect x="224" y="97" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Oct 4: 2 sessions</title></rect><rect x="238" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 5: 0 sessions</title></rect><rect x="238" y="27" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Oct 6: 1 session</title></rect><rect x="238" y="41" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 7: 0 sessions</title></rect><rect x="238" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 8: 0 sessions</title></rect><rect x="238" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 9: 0 sessions</title></rect><rect x="238" y="83" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 10: 0 sessions</title></rect><rect x="238" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 11: 0 sessions</title></rect><rect x="252" y="13" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Oct 12: 1 session</title></rect><rect x="252" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 13: 0 sessions</title></rect><rect x="252" y="41" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Oct 14: 1 session</title></rect><rect x="252" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 15: 0 sessions</title></rect><rect x="252" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 16: 0 sessions</title></rect><rect x="252" y="83" width="11" height="11" rx="2.5" fill="#3A3A3C"><title>Oct 17: 3 sessions</title></rect><rect x="252" y="97" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Oct 18: 1 session</title></rect><rect x="266" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 19: 0 sessions</title></rect><rect x="266" y="27" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Oct 20: 1 session</title></rect><rect x="266" y="41" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Oct 21: 2 sessions</title></rect><rect x="266" y="55" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Oct 22: 1 session</title></rect><rect x="266" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 23: 0 sessions</title></rect><rect x="266" y="83" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 24: 0 sessions</title></rect><rect x="266" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 25: 0 sessions</title></rect><rect x="280" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 26: 0 sessions</title></rect><rect x="280" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 27: 0 sessions</title></rect><rect x="280" y="41" width="11" height="11" rx="2.5" fill="#3A3A3C"><title>Oct 28: 3 sessions</title></rect><rect x="280" y="55" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Oct 29: 1 session</title></rect><rect x="280" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Oct 30: 0 sessions</title></rect><rect x="280" y="83" width="11" height="11" rx="2.5" fill="#000000"><title>Oct 31: 4 sessions</title></rect><rect x="280" y="97" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Nov 1: 2 sessions</title></rect><rect x="294" y="13" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Nov 2: 2 sessions</title></rect><rect x="294" y="27" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Nov 3: 0 sessions</title></rect><rect x="294" y="41" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Nov 4: 1 session</title></rect><rect x="294" y="55" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Nov 5: 0 sessions</title></rect><rect x="294" y="69" width="11" height="11" rx="2.5" fill="#3A3A3C"><title>Nov 6: 3 sessions</title></rect><rect x="294" y="83" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Nov 7: 1 session</title></rect><rect x="294" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Nov 8: 0 sessions</title></rect><rect x="308" y="13" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Nov 9: 0 sessions</title></rect><rect x="308" y="27" width="11" height="11" rx="2.5" fill="#3A3A3C"><title>Nov 10: 3 sessions</title></rect><rect x="308" y="41" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Nov 11: 0 sessions</title></rect><rect x="308" y="55" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Nov 12: 2 sessions</title></rect><rect x="308" y="69" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Nov 13: 0 sessions</title></rect><rect x="308" y="83" width="11" height="11" rx="2.5" fill="#000000"><title>Nov 14: 4 sessions</title></rect><rect x="308" y="97" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Nov 15: 1 session</title></rect><rect x="322" y="13" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Nov 16: 2 sessions</title></rect><rect x="322" y="27" width="11" height="11" rx="2.5" fill="#3A3A3C"><title>Nov 17: 3 sessions</title></rect><rect x="322" y="41" width="11" height="11" rx="2.5" fill="#000000"><title>Nov 18: 4 sessions</title></rect><rect x="322" y="55" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Nov 19: 2 sessions</title></rect><rect x="322" y="69" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Nov 20: 1 session</title></rect><rect x="322" y="83" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Nov 21: 1 session</title></rect><rect x="322" y="97" width="11" height="11" rx="2.5" fill="#EBEBEF"><title>Nov 22: 0 sessions</title></rect><rect x="336" y="13" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Nov 23: 1 session</title></rect><rect x="336" y="27" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Nov 24: 1 session</title></rect><rect x="336" y="41" width="11" height="11" rx="2.5" fill="#8E8E93"><title>Nov 25: 2 sessions</title></rect><rect x="336" y="55" width="11" height="11" rx="2.5" fill="#C7C7CC"><title>Nov 26: 1 session</title></rect><rect x="336" y="69" width="11" height="11" rx="2.5" fill="#3A3A3C"><title>Nov 27: 3 sessions</title></rect><rect x="336" y="83" width="11" height="11" rx="2.5" fill="#3A3A3C"><title>Nov 28: 3 sessions</title></rect></svg>
+      </sc-if>
+      <sc-if value="{{ isShort }}" hint-placeholder-val="{{ false }}">
+        <div role="img" aria-label="Practice sessions per day, last 2 weeks; darker means more sessions" style="display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; gap: 6px; font-size: 10px; color: #8E8E93"><span style="flex: 1; text-align: center">M</span><span style="flex: 1; text-align: center">T</span><span style="flex: 1; text-align: center">W</span><span style="flex: 1; text-align: center">T</span><span style="flex: 1; text-align: center">F</span><span style="flex: 1; text-align: center">S</span><span style="flex: 1; text-align: center">S</span></div>
+          <div style="display: flex; gap: 6px"><span title="Nov 16: 2 sessions" style="flex: 1; height: 38px; border-radius: 10px; background: #8E8E93"></span><span title="Nov 17: 3 sessions" style="flex: 1; height: 38px; border-radius: 10px; background: #3A3A3C"></span><span title="Nov 18: 4 sessions" style="flex: 1; height: 38px; border-radius: 10px; background: #000000"></span><span title="Nov 19: 2 sessions" style="flex: 1; height: 38px; border-radius: 10px; background: #8E8E93"></span><span title="Nov 20: 1 session" style="flex: 1; height: 38px; border-radius: 10px; background: #C7C7CC"></span><span title="Nov 21: 1 session" style="flex: 1; height: 38px; border-radius: 10px; background: #C7C7CC"></span><span title="Nov 22: 0 sessions" style="flex: 1; height: 38px; border-radius: 10px; background: #EBEBEF"></span></div><div style="display: flex; gap: 6px"><span title="Nov 23: 1 session" style="flex: 1; height: 38px; border-radius: 10px; background: #C7C7CC"></span><span title="Nov 24: 1 session" style="flex: 1; height: 38px; border-radius: 10px; background: #C7C7CC"></span><span title="Nov 25: 2 sessions" style="flex: 1; height: 38px; border-radius: 10px; background: #8E8E93"></span><span title="Nov 26: 1 session" style="flex: 1; height: 38px; border-radius: 10px; background: #C7C7CC"></span><span title="Nov 27: 3 sessions" style="flex: 1; height: 38px; border-radius: 10px; background: #3A3A3C"></span><span title="Nov 28: 3 sessions" style="flex: 1; height: 38px; border-radius: 10px; background: #3A3A3C"></span><span aria-hidden="true" style="flex: 1; height: 38px; border-radius: 10px; box-shadow: inset 0 0 0 1px #E5E5EA"></span></div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="flex: none; padding-top: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+          <span class="lg" title="{{ c.range }}" style="height: 36px; border-radius: 18px; padding: 0 14px; display: flex; align-items: center; gap: 6px; font-size: 15px">
+            <span>{{ c.name }}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="{{ c.color }}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-label="{{ c.dir }}"><path d="{{ c.icon }}"></path></svg>
+            <span style="font-weight: 700; font-variant-numeric: tabular-nums">{{ c.d }}</span>
+          </span>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="flex: none; padding: 18px 0 4px">
+      <div class="lbl" style="display: flex; justify-content: space-between"><span>SESSIONS</span><span style="color: #000000">See all</span></div>
+      <a href="feedback.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 0.5px solid #E5E5EA; color: #000000; text-decoration: none">
+        <span role="img" aria-label="Played as doctor" style="width: 38px; height: 38px; flex: none; border-radius: 19px; background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 008 0V3"></path><path d="M10 13v2a5 5 0 0010 0v-2"></path><circle cx="20" cy="11" r="2"></circle></svg></span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; gap: 6px">
+            <span style="font-size: 17px; font-weight: 600">Thomas, 58</span>
+            <span style="height: 20px; border-radius: 10px; padding: 0 8px; background: #F2F2F4; display: flex; align-items: center; font-size: 12px; font-weight: 600; color: #3A3A3C">Doctor</span>
+          </div>
+          <span style="font-size: 15px; color: #6E6E73">Chest tightness</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none">
+          <span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">21<span style="color: #8E8E93; font-weight: 500"> pts</span></span>
+          <span style="font-size: 13px; color: #8E8E93">Today</span>
+        </div>
+      </a>
+      <a href="feedback.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 0.5px solid #E5E5EA; color: #000000; text-decoration: none">
+        <span role="img" aria-label="Played as patient" style="width: 38px; height: 38px; flex: none; border-radius: 19px; background: #F2F2F4; color: #000000; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; gap: 6px">
+            <span style="font-size: 17px; font-weight: 600">Maria, 34</span>
+            <span style="height: 20px; border-radius: 10px; padding: 0 8px; background: #F2F2F4; display: flex; align-items: center; font-size: 12px; font-weight: 600; color: #3A3A3C">Patient</span>
+          </div>
+          <span style="font-size: 15px; color: #000000">Partner missed: sudden onset</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none">
+          <span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">19<span style="color: #8E8E93; font-weight: 500"> pts</span></span>
+          <span style="font-size: 13px; color: #8E8E93">Partner · Tue</span>
+        </div>
+      </a>
+      <a href="feedback.dc.html" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 0.5px solid #E5E5EA; color: #000000; text-decoration: none">
+        <span role="img" aria-label="Played as doctor" style="width: 38px; height: 38px; flex: none; border-radius: 19px; background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 008 0V3"></path><path d="M10 13v2a5 5 0 0010 0v-2"></path><circle cx="20" cy="11" r="2"></circle></svg></span>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <div style="display: flex; align-items: center; gap: 6px">
+            <span style="font-size: 17px; font-weight: 600">Klaus, 67</span>
+            <span style="height: 20px; border-radius: 10px; padding: 0 8px; background: #F2F2F4; display: flex; align-items: center; font-size: 12px; font-weight: 600; color: #3A3A3C">Doctor</span>
+          </div>
+          <span style="font-size: 15px; color: #6E6E73">Back pain</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none">
+          <span style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums">18<span style="color: #8E8E93; font-weight: 500"> pts</span></span>
+          <span style="font-size: 13px; color: #8E8E93">Nov 20</span>
+        </div>
+      </a>
+      <div style="height: 0.5px; background: #E5E5EA"></div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 12px; padding-top: 12px">
+    <a href="Main.dc.html" class="lg" style="flex: 1; display: flex; gap: 8px; height: 56px; border-radius: 28px; align-items: center; justify-content: center; color: #000000; font-size: 17px; font-weight: 600; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Patient</a>
+    <button class="lgk" onClick="{{ openSheet }}" style="flex: 1; display: flex; gap: 8px; height: 56px; border: 0; border-radius: 28px; align-items: center; justify-content: center; color: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 008 0V3"></path><path d="M10 13v2a5 5 0 0010 0v-2"></path><circle cx="20" cy="11" r="2"></circle></svg>Doctor</button>
+  </div>
+  <sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeSheet }}" style="position: absolute; inset: 0; background: rgba(0,0,0,.28)"></div>
+    <div role="dialog" aria-label="Start as doctor" class="lg" style="position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 40px; padding: 8px 16px 20px; background: rgba(250,250,252,.96)">
+      <div style="width: 36px; height: 5px; border-radius: 3px; background: #C7C7CC; margin: 0 auto 14px"></div>
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px 16px">
+        <span style="width: 32px"></span>
+        <span style="font-size: 17px; font-weight: 600">Start as doctor</span>
+        <button onClick="{{ closeSheet }}" aria-label="Close" style="width: 32px; height: 32px; border: 0; border-radius: 16px; background: rgba(118,118,128,.12); display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6E6E73" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div style="border-radius: 26px; background: #FFFFFF; overflow: hidden; box-shadow: 0 0 0 .5px rgba(0,0,0,.06)">
+        <a href="s-case.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; color: #000000; text-decoration: none">
+          <span style="width: 36px; height: 36px; border-radius: 10px; background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></span>
+          <span style="flex: 1; font-size: 17px; font-weight: 600">AI patient</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </a>
+        <div style="height: 0.5px; background: #E5E5EA; margin-left: 66px"></div>
+        <a href="s-join.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; color: #000000; text-decoration: none">
+          <span style="width: 36px; height: 36px; border-radius: 10px; background: #F2F2F4; color: #000000; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"></path><path d="M9 9h2v2H9zM13 13h2v2h-2z"></path></svg></span>
+          <span style="flex: 1; font-size: 17px; font-weight: 600">Partner · scan code</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// Score changes per period: [category, from, to, max]. Each list sums to the badge next to the score.
+const PERIODS = {
+  short: [["History", 6, 7, 10], ["Empathy", 1, 3, 5], ["Structure", 3, 4, 5], ["Verbal", 3, 4, 5], ["Non-verbal", 3, 3, 5]],
+  long:  [["History", 5, 7, 10], ["Empathy", 1, 3, 5], ["Structure", 3, 4, 5], ["Verbal", 3, 4, 5], ["Non-verbal", 2, 3, 5]]
+};
+const OPEN_SHEET = false; // true = board showing the "Start as doctor" sheet
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const open = !!st.sheet;
+    const period = st.period || "long";
+    const p = PERIODS[period];
+    const ON = "#FFFFFF", SH = "0 1px 3px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04)";
+    return {
+      isShort: period === "short", isLong: period === "long",
+      shortBg: period === "short" ? ON : "transparent", shortSh: period === "short" ? SH : "none",
+      longBg: period === "long" ? ON : "transparent", longSh: period === "long" ? SH : "none",
+      showShort: () => this.setState({ period: "short" }),
+      showLong: () => this.setState({ period: "long" }),
+      delta: "+" + p.reduce((n, c) => n + (c[2] - c[1]), 0),
+      chips: p.map(([name, from, to, max]) => ({
+        name: name, range: from + " → " + to + " of " + max,
+        d: to - from > 0 ? "+" + (to - from) : "0",
+        dir: to - from > 0 ? "Up" : "No change",
+        color: to - from > 0 ? "#34C759" : "#AEAEB2",
+        icon: to - from > 0 ? "M12 19V5M6 11l6-6 6 6" : "M5 12h14"
+      })),
+      sheet: OPEN_SHEET || open,
+      openSheet: () => this.setState({ sheet: true }),
+      closeSheet: () => this.setState({ sheet: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

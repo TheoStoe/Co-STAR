@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live, patient view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#000000}a:hover{color:#3A3A3C}
+.lg{background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(242,242,246,.6));-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(0,0,0,.03),0 0 0 .5px rgba(0,0,0,.10),0 8px 24px rgba(0,0,0,.08)}
+.seg{display:flex;height:40px;box-sizing:border-box;border-radius:20px;padding:3px}
+.seg button{flex:1;border:0;border-radius:17px;font-family:inherit;font-size:15px;font-weight:600;color:#000000;cursor:pointer;padding:0;transition:background .2s}
+@keyframes heat{0%,100%{transform:scale(.88);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+@keyframes halo{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,.28),0 14px 34px rgba(0,0,0,.28)}50%{box-shadow:0 0 0 10px rgba(0,0,0,0),0 14px 34px rgba(0,0,0,.28)}}
+@keyframes sweep{0%{transform:translateX(-120%)}60%,100%{transform:translateX(220%)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 52px 20px 34px; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+
+  <div style="display: flex; justify-content: space-between; align-items: center; height: 44px">
+    <div style="font-size: 28px; line-height: 32px; font-weight: 700">Thomas</div>
+    <a href="debrief.dc.html" class="lg" style="height: 44px; border-radius: 22px; display: flex; align-items: center; padding: 0 20px; color: #000000; font-size: 16px; font-weight: 600; text-decoration: none">End</a>
+  </div>
+
+  <div class="seg lg" role="tablist" aria-label="View" style="margin-top: 14px">
+    <button role="tab" aria-selected="{{ isPain }}" onClick="{{ showPain }}" style="background: {{ painBg }}; box-shadow: {{ painSh }}">Pain</button>
+    <button role="tab" aria-selected="{{ isProfile }}" onClick="{{ showProfile }}" style="background: {{ profBg }}; box-shadow: {{ profSh }}">Profile</button>
+  </div>
+
+  <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 14px 0">
+    <sc-if value="{{ isPain }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <div class="lg" style="border-radius: 32px; padding: 10px 14px; display: flex">
+    <svg width="132" height="330" viewBox="0 0 200 500" role="img" aria-label="Pain in the centre of the chest">
+      <defs>
+        <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F3F3F5"></stop>
+          <stop offset="1" stop-color="#E4E4E9"></stop>
+        </linearGradient>
+        <radialGradient id="heat" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#FF3B30" stop-opacity="0.9"></stop>
+          <stop offset="0.45" stop-color="#FF3B30" stop-opacity="0.35"></stop>
+          <stop offset="1" stop-color="#FF3B30" stop-opacity="0"></stop>
+        </radialGradient>
+        <clipPath id="body">
+          <path d="M100 11 C112 11 122 22 122 38 C122 52 115 63 108 66 L109 80 C118 86 138 90 150 96 C160 101 164 112 164 124 C165 150 168 178 168 200 C169 225 172 250 172 266 C174 280 173 296 166 302 C160 306 155 300 155 290 C155 276 154 250 152 228 C150 200 148 165 140 140 C140 168 132 190 131 210 C131 228 140 240 141 258 C142 304 136 344 132 380 C134 412 130 452 124 476 C127 484 131 490 128 493 L108 493 C106 485 107 476 108 467 C110 440 108 404 108 380 C108 344 106 304 101 275 L99 275 C94 304 92 344 92 380 C92 404 90 440 92 467 C93 476 94 485 92 493 L72 493 C69 490 73 484 76 476 C70 452 66 412 68 380 C64 344 58 304 59 258 C60 240 69 228 69 210 C68 190 60 168 60 140 C52 165 50 200 48 228 C46 250 45 276 45 290 C45 300 40 306 34 302 C27 296 26 280 28 266 C28 250 31 225 32 200 C32 178 35 150 36 124 C36 112 40 101 50 96 C62 90 82 86 91 80 L92 66 C85 63 78 52 78 38 C78 22 88 11 100 11 Z"></path>
+        </clipPath>
+      </defs>
+      <ellipse cx="100" cy="494" rx="46" ry="5" fill="rgba(0,0,0,0.06)"></ellipse>
+      <path d="M100 11 C112 11 122 22 122 38 C122 52 115 63 108 66 L109 80 C118 86 138 90 150 96 C160 101 164 112 164 124 C165 150 168 178 168 200 C169 225 172 250 172 266 C174 280 173 296 166 302 C160 306 155 300 155 290 C155 276 154 250 152 228 C150 200 148 165 140 140 C140 168 132 190 131 210 C131 228 140 240 141 258 C142 304 136 344 132 380 C134 412 130 452 124 476 C127 484 131 490 128 493 L108 493 C106 485 107 476 108 467 C110 440 108 404 108 380 C108 344 106 304 101 275 L99 275 C94 304 92 344 92 380 C92 404 90 440 92 467 C93 476 94 485 92 493 L72 493 C69 490 73 484 76 476 C70 452 66 412 68 380 C64 344 58 304 59 258 C60 240 69 228 69 210 C68 190 60 168 60 140 C52 165 50 200 48 228 C46 250 45 276 45 290 C45 300 40 306 34 302 C27 296 26 280 28 266 C28 250 31 225 32 200 C32 178 35 150 36 124 C36 112 40 101 50 96 C62 90 82 86 91 80 L92 66 C85 63 78 52 78 38 C78 22 88 11 100 11 Z" fill="url(#skin)"></path>
+      <g clip-path="url(#body)">
+        <circle cx="100" cy="138" r="36" fill="url(#heat)" style="transform-box: fill-box; transform-origin: center; animation: heat 2.4s ease-in-out infinite"></circle>
+      </g>
+      <circle cx="100" cy="138" r="4.5" fill="#FF3B30" stroke="#FFFFFF" stroke-width="2"></circle>
+    </svg>
+        </div>
+        <div style="flex: 1; align-self: stretch; display: flex; flex-direction: column; gap: 10px">
+        <div class="lg" style="flex: 1; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 4px">
+          <span style="font-size: 15px; color: #6E6E73">Since</span>
+          <span style="font-size: 30px; line-height: 34px; font-weight: 700; color: #000000">2 weeks</span>
+        </div>
+        <div class="lg" style="flex: 1; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 4px">
+          <span style="font-size: 15px; color: #6E6E73">Pain</span>
+          <span style="font-size: 30px; line-height: 34px; font-weight: 700; color: #000000">7/10</span>
+        </div>
+        <div class="lg" style="flex: 1; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: center; gap: 4px">
+          <span style="font-size: 15px; color: #6E6E73">Trigger</span>
+          <span style="font-size: 30px; line-height: 34px; font-weight: 700; color: #000000">Stairs</span>
+        </div>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div class="lg" style="border-radius: 26px; padding: 18px 20px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 13px; color: #6E6E73">Play as</span>
+          <span style="font-size: 34px; line-height: 38px; font-weight: 800; letter-spacing: -0.5px">Downplays</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span class="lg" style="border-radius: 18px; padding: 9px 14px; font-size: 16px; font-weight: 600">Smoker</span>
+          <span class="lg" style="border-radius: 18px; padding: 9px 14px; font-size: 16px; font-weight: 600">High BP</span>
+          <span class="lg" style="border-radius: 18px; padding: 9px 14px; font-size: 16px; font-weight: 600">Forgets tablets</span>
+          <span class="lg" style="border-radius: 18px; padding: 9px 14px; font-size: 16px; font-weight: 600">Wife made him come</span>
+        </div>
+        <div class="lg" style="border-radius: 24px; padding: 12px 18px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; font-weight: 600; letter-spacing: .4px; color: #6E6E73">HOW TO ACT</span>
+          <sc-for list="{{ big5 }}" as="b" hint-placeholder-count="5">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
+              <span style="font-size: 16px; font-weight: 600">{{ b.act }}</span>
+              <span style="font-size: 12px; color: #8E8E93">{{ b.name }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div role="status" aria-live="polite" style="position: relative; overflow: hidden; border-radius: 30px; padding: 18px 22px 22px; background: linear-gradient(160deg, rgba(48,48,52,.97), rgba(0,0,0,.95)); box-shadow: inset 0 1px 0 rgba(255,255,255,.28); animation: halo 2s ease-out infinite; color: #FFFFFF">
+    <span style="position: absolute; top: 0; bottom: 0; left: 0; width: 45%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.16), rgba(255,255,255,0)); animation: sweep 3.2s ease-in-out infinite; pointer-events: none"></span>
+    <div style="display: flex; align-items: center; gap: 8px; padding-bottom: 8px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"></path><rect x="3" y="14" width="4" height="7" rx="2"></rect><rect x="17" y="14" width="4" height="7" rx="2"></rect></svg>
+      <span style="font-size: 15px; font-weight: 600; color: rgba(255,255,255,.7)">{{ topic }}</span>
+    </div>
+    <div style="font-size: 40px; line-height: 44px; font-weight: 800; letter-spacing: -0.8px">{{ cue }}</div>
+  </div>
+
+  <div style="display: flex; justify-content: center; align-items: center; gap: 10px; padding-top: 14px">
+    <span style="width: 8px; height: 8px; border-radius: 4px; background: #FF3B30; animation: blink 1.6s ease-in-out infinite"></span>
+    <span style="font-size: 34px; line-height: 40px; font-weight: 600; font-variant-numeric: tabular-nums">{{ time }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// Live cues whispered via AirPods: answer keywords only, never sentences (max 5 words).
+const CUES = [
+  { topic: "Smoking", kw: "A few times a week" },
+  { topic: "Medication", kw: "Sometimes forget" },
+  { topic: "Breathless?", kw: "Only on stairs" },
+  { topic: "Why now?", kw: "Wife insisted" }
+];
+const BIG5 = [
+  { act: "Short, vague answers", name: "Openness", v: 2, w: "Low" },
+  { act: "Unsure about tablets", name: "Conscientiousness", v: 2, w: "Low" },
+  { act: "Chatty about work", name: "Extraversion", v: 3, w: "Medium" },
+  { act: "Polite, never argues", name: "Agreeableness", v: 4, w: "High" },
+  { act: "Shrugs off, glances away", name: "Neuroticism", v: 4, w: "High, hidden" }
+];
+const kw5 = (s) => s.split(/\s+/).slice(0, 5).join(" ");
+const ON_BG = "rgba(255,255,255,.95)";
+const ON_SH = "inset 0 1px 0 #FFFFFF, 0 2px 8px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.06)";
+class Component extends DCLogic {
+  componentDidMount() {
+    this.iv = setInterval(() => {
+      const t = (this.state && this.state.t) || 195;
+      this.setState({ t: t >= 600 ? 195 : t + 1 });
+    }, 1000);
+  }
+  componentWillUnmount() { clearInterval(this.iv); }
+  renderVals() {
+    const s = this.state || {};
+    const t = s.t || 195;
+    const view = s.view || "pain";
+    const c = CUES[Math.floor((t - 195) / 8) % CUES.length];
+    return {
+      time: String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"),
+      topic: c.topic,
+      cue: kw5(c.kw),
+      isPain: view === "pain",
+      isProfile: view === "profile",
+      painBg: view === "pain" ? ON_BG : "transparent",
+      painSh: view === "pain" ? ON_SH : "none",
+      profBg: view === "profile" ? ON_BG : "transparent",
+      profSh: view === "profile" ? ON_SH : "none",
+      showPain: () => this.setState({ view: "pain" }),
+      showProfile: () => this.setState({ view: "profile" }),
+      big5: BIG5.map((b) => ({
+        act: b.act, name: b.name, w: b.w, label: b.name + ": " + b.v + " of 5",
+        segs: [0, 1, 2, 3, 4].map((i) => ({ bg: i < b.v ? "#000000" : "#E5E5EA" }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

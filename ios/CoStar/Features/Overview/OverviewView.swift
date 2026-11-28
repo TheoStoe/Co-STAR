@@ -1,0 +1,186 @@
+// Owned by: Overview agent. Inputs: none (AppRouter and coStarService from the environment). Stack root.
+import SwiftUI
+
+struct OverviewView: View {
+    @Environment(\.coStarService) private var service
+    @Environment(AppRouter.self) private var router
+
+    @State private var content: OverviewContent?
+    @State private var loadFailed = false
+    @State private var period: PeriodKind = .sixMonths
+    @State private var showsProfile = false
+
+    var body: some View {
+        Group {
+            if let content {
+                loaded(content)
+            } else if loadFailed {
+                ContentUnavailableView {
+                    Label("Couldn't Load Overview", systemImage: "exclamationmark.triangle")
+                } description: {
+                    Text("Check your connection and try again.")
+                } actions: {
+                    Button("Try Again") {
+                        Task { await load() }
+                    }
+                }
+            } else {
+                ProgressView()
+            }
+        }
+        .navigationTitle("Overview")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Profile", systemImage: "person.crop.circle") {
+                    showsProfile = true
+                }
+            }
+        }
+        .sheet(isPresented: $showsProfile) {
+            OverviewProfileSheet()
+        }
+        .task { await load() }
+    }
+
+    private func loaded(_ content: OverviewContent) -> some View {
+        List {
+            Section {
+                OverviewProgressSummary(overview: content.overview, period: $period)
+            }
+            Section {
+                ForEach(content.sessions.prefix(3)) { session in
+                    OverviewSessionLink(session: session)
+                }
+            } header: {
+                HStack {
+                    Text("Sessions")
+                    Spacer()
+                    // A route, not navigationDestination(isPresented:), which swallowed the rows' value links.
+                    Button("See All") { router.push(.allSessions) }
+                        .font(.subheadline)
+                }
+            }
+        }
+        .listStyle(.insetGrouped)
+        .safeAreaBar(edge: .bottom) {
+            OverviewStartBar(patientCase: content.patientCase)
+        }
+    }
+
+    private func load() async {
+        loadFailed = false
+        do {
+            async let overview = service.overview()
+            async let sessions = service.sessions()
+            async let patientCase = service.practiceCase()
+            content = try await OverviewContent(overview: overview, sessions: sessions, patientCase: patientCase)
+        } catch {
+            loadFailed = true
+        }
+    }
+}
+
+/// Everything the screen needs, loaded together so the screen never shows half its data.
+private struct OverviewContent {
+    let overview: Overview
+    let sessions: [SessionSummary]
+    let patientCase: PatientCase
+}
+
+/// Score, period picker, heatmap and category chips form one card.
+private struct OverviewProgressSummary: View {
+    let overview: Overview
+    @Binding var period: PeriodKind
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            OverviewScoreHeader(lastScore: overview.lastScore, maxScore: overview.maxScore, period: overview.period(period))
+            HStack {
+                Picker("Period", selection: $period) {
+                    ForEach(PeriodKind.allCases) { kind in
+                        Text(kind.overviewTitle).tag(kind)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .fixedSize()
+                Spacer()
+                Text("\(overview.streakDays)-day streak")
+                    .font(.footnote.weight(.semibold))
+                    .monospacedDigit()
+            }
+            OverviewHeatmap(days: overview.dailyPractice, period: period, streakDays: overview.streakDays)
+            if let deltas = overview.period(period)?.deltas {
+                OverviewDeltaChips(deltas: deltas)
+            }
+        }
+        .padding(.vertical, 4)
+        .animation(reduceMotion ? nil : .default, value: period)
+    }
+}
+
+/// Floating Patient / Doctor buttons; equal size, Doctor is the single prominent action.
+private struct OverviewStartBar: View {
+    let patientCase: PatientCase
+    @Environment(AppRouter.self) private var router
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var isChoosingPartner = false
+
+    var body: some View {
+        // Side by side does not fit at accessibility text sizes.
+        let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
+        GlassEffectContainer {
+            layout {
+                Button {
+                    router.startPatientJourney(with: patientCase)
+                } label: {
+                    Label("Patient", systemImage: "person").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.glass)
+
+                Button {
+                    isChoosingPartner = true
+                } label: {
+                    Label("Doctor", systemImage: "stethoscope").frame(maxWidth: .infinity)
+                }
+                .primaryActionStyle()
+                .confirmationDialog("Start as Doctor", isPresented: $isChoosingPartner, titleVisibility: .visible) {
+                    ForEach(PartnerKind.allCases, id: \.self) { partner in
+                        Button(partner.overviewTitle) {
+                            router.startDoctorJourney(partner: partner, with: patientCase)
+                        }
+                    }
+                }
+            }
+            .controlSize(.large)
+            .buttonBorderShape(.capsule)
+        }
+        .padding(.horizontal)
+    }
+}
+
+// Model display names are sentence case; buttons and segments need title case.
+extension PeriodKind {
+    var overviewTitle: String {
+        switch self {
+        case .twoWeeks: "2 Weeks"
+        case .sixMonths: "6 Months"
+        }
+    }
+}
+
+extension PartnerKind {
+    var overviewTitle: String {
+        switch self {
+        case .ai: "AI Patient"
+        case .partner: "Partner · Scan Code"
+        }
+    }
+}
+
+#Preview {
+    NavigationStack {
+        OverviewView()
+    }
+    .previewEnvironment()
+}

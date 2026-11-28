@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pair, patient</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#000000}a:hover{color:#3A3A3C}
+.lg{background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(244,244,246,.62));-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 0 0 .5px rgba(0,0,0,.10),0 6px 18px rgba(0,0,0,.08)}
+.lgk{background:linear-gradient(160deg,rgba(48,48,52,.97),rgba(0,0,0,.95));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 22px rgba(0,0,0,.22)}
+@keyframes dot{0%,80%,100%{opacity:.2}40%{opacity:1}}
+@keyframes scan{0%{top:8%}50%{top:88%}100%{top:8%}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 52px 20px 34px; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; color: #000000; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+  <div style="display: flex; justify-content: space-between; align-items: center; height: 44px">
+    <a href="Main.dc.html" class="lg" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; color: #000000; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    </a>
+    <span style="font-size: 15px; color: #6E6E73">Thomas, 58</span>
+    <span style="width: 44px"></span>
+  </div>
+
+  <h1 style="margin: 0; padding-top: 36px; font-size: 34px; line-height: 41px; font-weight: 700; text-align: center">Let the doctor scan</h1>
+
+  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px">
+    <button onClick="{{ join }}" aria-label="QR code to join this session" style="border: 0; padding: 20px; border-radius: 32px; background: #FFFFFF; box-shadow: 0 0 0 .5px rgba(0,0,0,.12), 0 12px 32px rgba(0,0,0,.10); cursor: pointer">
+      <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true" style="display: block"><path d="M0 0h8v8h-8zM8 0h8v8h-8zM16 0h8v8h-8zM24 0h8v8h-8zM32 0h8v8h-8zM40 0h8v8h-8zM48 0h8v8h-8zM64 0h8v8h-8zM72 0h8v8h-8zM80 0h8v8h-8zM88 0h8v8h-8zM96 0h8v8h-8zM112 0h8v8h-8zM120 0h8v8h-8zM144 0h8v8h-8zM152 0h8v8h-8zM160 0h8v8h-8zM168 0h8v8h-8zM176 0h8v8h-8zM184 0h8v8h-8zM192 0h8v8h-8zM0 8h8v8h-8zM48 8h8v8h-8zM64 8h8v8h-8zM72 8h8v8h-8zM80 8h8v8h-8zM96 8h8v8h-8zM104 8h8v8h-8zM120 8h8v8h-8zM128 8h8v8h-8zM144 8h8v8h-8zM192 8h8v8h-8zM0 16h8v8h-8zM16 16h8v8h-8zM24 16h8v8h-8zM32 16h8v8h-8zM48 16h8v8h-8zM88 16h8v8h-8zM120 16h8v8h-8zM144 16h8v8h-8zM160 16h8v8h-8zM168 16h8v8h-8zM176 16h8v8h-8zM192 16h8v8h-8zM0 24h8v8h-8zM16 24h8v8h-8zM24 24h8v8h-8zM32 24h8v8h-8zM48 24h8v8h-8zM72 24h8v8h-8zM80 24h8v8h-8zM88 24h8v8h-8zM104 24h8v8h-8zM112 24h8v8h-8zM144 24h8v8h-8zM160 24h8v8h-8zM168 24h8v8h-8zM176 24h8v8h-8zM192 24h8v8h-8zM0 32h8v8h-8zM16 32h8v8h-8zM24 32h8v8h-8zM32 32h8v8h-8zM48 32h8v8h-8zM64 32h8v8h-8zM120 32h8v8h-8zM144 32h8v8h-8zM160 32h8v8h-8zM168 32h8v8h-8zM176 32h8v8h-8zM192 32h8v8h-8zM0 40h8v8h-8zM48 40h8v8h-8zM64 40h8v8h-8zM72 40h8v8h-8zM96 40h8v8h-8zM104 40h8v8h-8zM112 40h8v8h-8zM120 40h8v8h-8zM128 40h8v8h-8zM144 40h8v8h-8zM192 40h8v8h-8zM0 48h8v8h-8zM8 48h8v8h-8zM16 48h8v8h-8zM24 48h8v8h-8zM32 48h8v8h-8zM40 48h8v8h-8zM48 48h8v8h-8zM96 48h8v8h-8zM104 48h8v8h-8zM112 48h8v8h-8zM144 48h8v8h-8zM152 48h8v8h-8zM160 48h8v8h-8zM168 48h8v8h-8zM176 48h8v8h-8zM184 48h8v8h-8zM192 48h8v8h-8zM80 56h8v8h-8zM112 56h8v8h-8zM120 56h8v8h-8zM128 56h8v8h-8zM0 64h8v8h-8zM40 64h8v8h-8zM48 64h8v8h-8zM64 64h8v8h-8zM88 64h8v8h-8zM96 64h8v8h-8zM120 64h8v8h-8zM128 64h8v8h-8zM136 64h8v8h-8zM160 64h8v8h-8zM192 64h8v8h-8zM8 72h8v8h-8zM16 72h8v8h-8zM56 72h8v8h-8zM80 72h8v8h-8zM88 72h8v8h-8zM96 72h8v8h-8zM104 72h8v8h-8zM120 72h8v8h-8zM128 72h8v8h-8zM136 72h8v8h-8zM152 72h8v8h-8zM160 72h8v8h-8zM184 72h8v8h-8zM24 80h8v8h-8zM32 80h8v8h-8zM40 80h8v8h-8zM48 80h8v8h-8zM64 80h8v8h-8zM72 80h8v8h-8zM96 80h8v8h-8zM128 80h8v8h-8zM144 80h8v8h-8zM152 80h8v8h-8zM0 88h8v8h-8zM40 88h8v8h-8zM56 88h8v8h-8zM96 88h8v8h-8zM128 88h8v8h-8zM136 88h8v8h-8zM144 88h8v8h-8zM152 88h8v8h-8zM160 88h8v8h-8zM168 88h8v8h-8zM0 96h8v8h-8zM24 96h8v8h-8zM48 96h8v8h-8zM64 96h8v8h-8zM72 96h8v8h-8zM96 96h8v8h-8zM104 96h8v8h-8zM120 96h8v8h-8zM128 96h8v8h-8zM136 96h8v8h-8zM152 96h8v8h-8zM168 96h8v8h-8zM176 96h8v8h-8zM184 96h8v8h-8zM8 104h8v8h-8zM40 104h8v8h-8zM48 104h8v8h-8zM56 104h8v8h-8zM72 104h8v8h-8zM80 104h8v8h-8zM88 104h8v8h-8zM112 104h8v8h-8zM120 104h8v8h-8zM152 104h8v8h-8zM160 104h8v8h-8zM176 104h8v8h-8zM184 104h8v8h-8zM16 112h8v8h-8zM32 112h8v8h-8zM48 112h8v8h-8zM56 112h8v8h-8zM80 112h8v8h-8zM88 112h8v8h-8zM104 112h8v8h-8zM112 112h8v8h-8zM120 112h8v8h-8zM128 112h8v8h-8zM136 112h8v8h-8zM144 112h8v8h-8zM152 112h8v8h-8zM168 112h8v8h-8zM184 112h8v8h-8zM192 112h8v8h-8zM0 120h8v8h-8zM8 120h8v8h-8zM16 120h8v8h-8zM40 120h8v8h-8zM48 120h8v8h-8zM64 120h8v8h-8zM80 120h8v8h-8zM88 120h8v8h-8zM104 120h8v8h-8zM136 120h8v8h-8zM168 120h8v8h-8zM176 120h8v8h-8zM184 120h8v8h-8zM192 120h8v8h-8zM0 128h8v8h-8zM16 128h8v8h-8zM24 128h8v8h-8zM32 128h8v8h-8zM64 128h8v8h-8zM72 128h8v8h-8zM80 128h8v8h-8zM88 128h8v8h-8zM96 128h8v8h-8zM104 128h8v8h-8zM112 128h8v8h-8zM128 128h8v8h-8zM136 128h8v8h-8zM144 128h8v8h-8zM152 128h8v8h-8zM160 128h8v8h-8zM168 128h8v8h-8zM176 128h8v8h-8zM184 128h8v8h-8zM192 128h8v8h-8zM64 136h8v8h-8zM72 136h8v8h-8zM80 136h8v8h-8zM128 136h8v8h-8zM160 136h8v8h-8zM184 136h8v8h-8zM0 144h8v8h-8zM8 144h8v8h-8zM16 144h8v8h-8zM24 144h8v8h-8zM32 144h8v8h-8zM40 144h8v8h-8zM48 144h8v8h-8zM112 144h8v8h-8zM120 144h8v8h-8zM128 144h8v8h-8zM144 144h8v8h-8zM160 144h8v8h-8zM192 144h8v8h-8zM0 152h8v8h-8zM48 152h8v8h-8zM64 152h8v8h-8zM72 152h8v8h-8zM80 152h8v8h-8zM96 152h8v8h-8zM120 152h8v8h-8zM128 152h8v8h-8zM160 152h8v8h-8zM176 152h8v8h-8zM184 152h8v8h-8zM192 152h8v8h-8zM0 160h8v8h-8zM16 160h8v8h-8zM24 160h8v8h-8zM32 160h8v8h-8zM48 160h8v8h-8zM72 160h8v8h-8zM88 160h8v8h-8zM96 160h8v8h-8zM104 160h8v8h-8zM120 160h8v8h-8zM128 160h8v8h-8zM136 160h8v8h-8zM144 160h8v8h-8zM152 160h8v8h-8zM160 160h8v8h-8zM176 160h8v8h-8zM184 160h8v8h-8zM192 160h8v8h-8zM0 168h8v8h-8zM16 168h8v8h-8zM24 168h8v8h-8zM32 168h8v8h-8zM48 168h8v8h-8zM88 168h8v8h-8zM104 168h8v8h-8zM112 168h8v8h-8zM120 168h8v8h-8zM128 168h8v8h-8zM136 168h8v8h-8zM144 168h8v8h-8zM152 168h8v8h-8zM160 168h8v8h-8zM168 168h8v8h-8zM184 168h8v8h-8zM0 176h8v8h-8zM16 176h8v8h-8zM24 176h8v8h-8zM32 176h8v8h-8zM48 176h8v8h-8zM80 176h8v8h-8zM88 176h8v8h-8zM96 176h8v8h-8zM104 176h8v8h-8zM112 176h8v8h-8zM128 176h8v8h-8zM144 176h8v8h-8zM152 176h8v8h-8zM168 176h8v8h-8zM176 176h8v8h-8zM0 184h8v8h-8zM48 184h8v8h-8zM64 184h8v8h-8zM88 184h8v8h-8zM96 184h8v8h-8zM112 184h8v8h-8zM120 184h8v8h-8zM128 184h8v8h-8zM136 184h8v8h-8zM160 184h8v8h-8zM176 184h8v8h-8zM192 184h8v8h-8zM0 192h8v8h-8zM8 192h8v8h-8zM16 192h8v8h-8zM24 192h8v8h-8zM32 192h8v8h-8zM40 192h8v8h-8zM48 192h8v8h-8zM64 192h8v8h-8zM72 192h8v8h-8zM80 192h8v8h-8zM88 192h8v8h-8zM96 192h8v8h-8zM104 192h8v8h-8zM112 192h8v8h-8zM120 192h8v8h-8zM152 192h8v8h-8zM160 192h8v8h-8zM176 192h8v8h-8zM184 192h8v8h-8zM192 192h8v8h-8z" fill="#000000"></path></svg>
+    </button>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 2px">
+      <span style="font-size: 13px; color: #6E6E73">or enter code</span>
+      <span style="font-size: 34px; line-height: 40px; font-weight: 700; letter-spacing: 3px; font-variant-numeric: tabular-nums">482 913</span>
+    </div>
+  </div>
+
+  <div role="status" aria-live="polite" style="display: flex; justify-content: center; align-items: center; gap: 8px; height: 28px">
+    <sc-if value="{{ waiting }}" hint-placeholder-val="{{ true }}">
+      <span style="display: flex; gap: 4px" aria-hidden="true">
+        <span style="width: 6px; height: 6px; border-radius: 3px; background: #6E6E73; animation: dot 1.2s infinite"></span>
+        <span style="width: 6px; height: 6px; border-radius: 3px; background: #6E6E73; animation: dot 1.2s .2s infinite"></span>
+        <span style="width: 6px; height: 6px; border-radius: 3px; background: #6E6E73; animation: dot 1.2s .4s infinite"></span>
+      </span>
+      <span style="font-size: 17px; color: #6E6E73">Waiting for doctor</span>
+    </sc-if>
+    <sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}">
+      <span style="width: 22px; height: 22px; border-radius: 11px; background: #34C759; display: flex; align-items: center; justify-content: center; animation: pop .25s ease-out" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+      </span>
+      <span style="font-size: 17px; font-weight: 600">Doctor joined</span>
+    </sc-if>
+  </div>
+
+  <a href="{{ nextHref }}" aria-disabled="{{ waiting }}" class="{{ btnClass }}" style="display: flex; height: 56px; border-radius: 28px; margin-top: 20px; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none; color: {{ btnFg }}; background: {{ btnBg }}; pointer-events: {{ btnPe }}">Start</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// Prototype only: the partner "joins" after 3 s (or on tap).
+class Component extends DCLogic {
+  componentDidMount() { this.to = setTimeout(() => this.setState({ joined: true }), 3000); }
+  componentWillUnmount() { clearTimeout(this.to); }
+  renderVals() {
+    const j = !!(this.state && this.state.joined);
+    return {
+      waiting: !j, joined: j,
+      join: () => this.setState({ joined: true }),
+      nextHref: j ? "p-live.dc.html" : "#",
+      btnClass: j ? "lgk" : "",
+      btnFg: j ? "#FFFFFF" : "#AEAEB2",
+      btnBg: j ? "" : "#F2F2F4",
+      btnPe: j ? "auto" : "none",
+      frame: j ? "#34C759" : "#000000",
+      scanning: !j
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,714 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03E26D4D16CC20C5A3C5653B /* FeedbackFlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0F626C5C08C9FB0ABC556B0 /* FeedbackFlowLayout.swift */; };
+		060B7987D46D8463BBBF26E9 /* AppRouterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6C592CF09C2684F1F65371A /* AppRouterTests.swift */; };
+		0FB36CE7340EDC6317A679D0 /* OverviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 575EF73A8EDCA0A72F93E9A9 /* OverviewTests.swift */; };
+		1220CBAC0B1FA9A5E63E536C /* LiveDot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A292879FA8B653D45982C34A /* LiveDot.swift */; };
+		1F7D2D17AC64AF80EF3560F4 /* OverviewDeltaChips.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78D9CA9B0C967190E69E08B /* OverviewDeltaChips.swift */; };
+		2246863AFABFA25E38611353 /* ScoringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADD0AD8A7E70023131AA87A4 /* ScoringTests.swift */; };
+		2272D90EBE0406AC4A63BB5A /* OverviewProfileSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05EC761AA93BF16233ED5F58 /* OverviewProfileSheet.swift */; };
+		23EBC7AC0E3998944A263D1E /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE34C331A45F60FBFBE88D74 /* AppRouter.swift */; };
+		24662B7D959D1576E3FF6625 /* ScoreCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17315D5AB7AEEF4941043A9D /* ScoreCategory.swift */; };
+		25D5029E916AE93AA1B19549 /* PatientCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51299BC7476516A8B2FC04AB /* PatientCase.swift */; };
+		27865EE063F7142E37A465A1 /* ElapsedTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5548807BCCD7BFF9B3E205DF /* ElapsedTime.swift */; };
+		353BD80C4917D822331E95DD /* RoleBriefView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2A23F413C0B138005CD0C90 /* RoleBriefView.swift */; };
+		3F0F3DA8E48C33C8E88BAE60 /* DebriefTopic.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8F945C08A65736250878467 /* DebriefTopic.swift */; };
+		3FE87E7CBDAD7F3B11A775D7 /* CaseIntroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6519A57377B4D40C398F5610 /* CaseIntroView.swift */; };
+		4070EC9796677BE59F518AD9 /* CoStarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1364A7986D5EC9164517B2F2 /* CoStarApp.swift */; };
+		42535E4B1AA8359E224563F1 /* OverviewScoreHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93D4A79694C97A2BF941E245 /* OverviewScoreHeader.swift */; };
+		48E960B608FE4757E8E965B2 /* PainBodyFigure.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31FE571ADC1EE1D2433DF4A6 /* PainBodyFigure.swift */; };
+		491E7FA887FD0D4D59DFF61B /* TagFlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0785FA6A112EE77527E9230D /* TagFlowLayout.swift */; };
+		4D0CA08CFF56CDCF9919DC18 /* PracticeSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDAA1B9EFA3AF9EF4F2F534 /* PracticeSession.swift */; };
+		4ED5AA7BD1891EDE4480CC5F /* PrimaryActionStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E996F7916AFC049B1978C02 /* PrimaryActionStyle.swift */; };
+		512DC6E4B3757C50D520650B /* Role.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BBF9D2A09FBD0574997F5F3 /* Role.swift */; };
+		520CD6FAA5E3145C737746B2 /* SessionSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8EA50F20CC43F963987AF65 /* SessionSummary.swift */; };
+		55C833ED7CD29960509F0768 /* OverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EA18048A43728CC49DE0D9E /* OverviewView.swift */; };
+		62E59F604E38994115C19BF0 /* PreviewSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA8B5DEE732868753B0E2945 /* PreviewSupport.swift */; };
+		65D175C506C860D66D7F89F9 /* DoctorLiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCB91CD32C82E1E277666AE3 /* DoctorLiveView.swift */; };
+		7EAFFE1C6BC621871A9364D8 /* FeedbackScoringInfoSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FA10A8963846EEE18A65609 /* FeedbackScoringInfoSheet.swift */; };
+		83EE4C2464D1C26E254A397E /* DebriefComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FAD87A68E07B0FC85463930 /* DebriefComponents.swift */; };
+		858C5C2F20E2163DFBDB7490 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D3CD0ABA7DB82BC249BC385 /* SampleData.swift */; };
+		85F6781A1BDFC402CC93DE88 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FBC1CE79B48FF726864CB18B /* Assets.xcassets */; };
+		8C9EB3338284408D1834DD7A /* FeedbackCategoryRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00997B7F8C8F5AC488CB4358 /* FeedbackCategoryRow.swift */; };
+		8F7CDF5497B760D9791A72FA /* Overview.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3716F07B86FCE2A4E958372 /* Overview.swift */; };
+		9896C6261DE4B7B3D24309A6 /* PulsingRings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B30B8B1E238E902C22DD4D /* PulsingRings.swift */; };
+		A46C44D4B2C90269A01F04B1 /* LiveCue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 861DFEF288A4BF93F38F0A93 /* LiveCue.swift */; };
+		B40FA268BE0142B9149BC4EA /* PairShowCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42CF6776FC8B18A33FA4C707 /* PairShowCodeView.swift */; };
+		B6DAC5E1B084BA0526118637 /* PatientLiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642568E9B5F029DCED46F7B7 /* PatientLiveView.swift */; };
+		B9B24E024DABFC662FEDB9E2 /* JoinScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08138181E848211BC27E556B /* JoinScanView.swift */; };
+		BDAEC7992E5EECA5B984F605 /* FeedbackSummaryCards.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BBD3E047A1F224467A1D032 /* FeedbackSummaryCards.swift */; };
+		BE4FC8070B92B0392F79668A /* OverviewHeatmap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5FDC065CE2D73006A1507C8 /* OverviewHeatmap.swift */; };
+		C090283F2DEFF96584AA2E3A /* SampleCoStarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1FCBE77D7235444233AAB50 /* SampleCoStarService.swift */; };
+		CAF01B089FF9EB122D7C4CF6 /* OverviewSessionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67C2D827FAE28C8F704423D8 /* OverviewSessionRow.swift */; };
+		CC4EECFD736BDF51026E1DDD /* DebriefView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0737813331B786D57D8F0374 /* DebriefView.swift */; };
+		CDD373FF7CC9D85BD4C371FB /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3BC08F8107BA33D0BBCB831 /* RootView.swift */; };
+		CE1188C7E43DC5EE615E1F0B /* PairingQRCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = C717936B8BF4BDE59F570E71 /* PairingQRCode.swift */; };
+		D5AF1A7158A08AEAE4F4BBCD /* DoctorFittingScroll.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD62A3E9A13641FF2C4F05F /* DoctorFittingScroll.swift */; };
+		D69E87564A75CF8AA6FCF43D /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1F278518B41D60B307A7D2 /* Pairing.swift */; };
+		DBB750C02A06CB54BEA31AEE /* CoStarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 690267CFCAADFE1E4BC6F9B2 /* CoStarService.swift */; };
+		E1FCA05E0DC024451FACD2C6 /* Feedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 965716B4FCCEB02EF70840A4 /* Feedback.swift */; };
+		EA9D0E923481231B91D31AF5 /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0488F6A92A9D29EA375B93 /* FeedbackView.swift */; };
+		FA82055253A5E6A4EE617DB0 /* ScanViewfinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3E0AFA0E2D65794E0E68772 /* ScanViewfinder.swift */; };
+		FEDC440020F8117391F43F91 /* SampleDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D365824F1904A73E85487C03 /* SampleDataTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A255A6549D54BE5AABD9CBCF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 91485874F771C48DE94866CA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9A71C8A22610B2A6B0F89015;
+			remoteInfo = CoStar;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		00997B7F8C8F5AC488CB4358 /* FeedbackCategoryRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackCategoryRow.swift; sourceTree = "<group>"; };
+		05EC761AA93BF16233ED5F58 /* OverviewProfileSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewProfileSheet.swift; sourceTree = "<group>"; };
+		0737813331B786D57D8F0374 /* DebriefView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebriefView.swift; sourceTree = "<group>"; };
+		0785FA6A112EE77527E9230D /* TagFlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagFlowLayout.swift; sourceTree = "<group>"; };
+		08138181E848211BC27E556B /* JoinScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinScanView.swift; sourceTree = "<group>"; };
+		0D3CD0ABA7DB82BC249BC385 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		1364A7986D5EC9164517B2F2 /* CoStarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoStarApp.swift; sourceTree = "<group>"; };
+		17315D5AB7AEEF4941043A9D /* ScoreCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreCategory.swift; sourceTree = "<group>"; };
+		1BBF9D2A09FBD0574997F5F3 /* Role.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Role.swift; sourceTree = "<group>"; };
+		31FE571ADC1EE1D2433DF4A6 /* PainBodyFigure.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PainBodyFigure.swift; sourceTree = "<group>"; };
+		33B30B8B1E238E902C22DD4D /* PulsingRings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulsingRings.swift; sourceTree = "<group>"; };
+		3A1F278518B41D60B307A7D2 /* Pairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pairing.swift; sourceTree = "<group>"; };
+		3BBD3E047A1F224467A1D032 /* FeedbackSummaryCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackSummaryCards.swift; sourceTree = "<group>"; };
+		3E996F7916AFC049B1978C02 /* PrimaryActionStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryActionStyle.swift; sourceTree = "<group>"; };
+		42CF6776FC8B18A33FA4C707 /* PairShowCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairShowCodeView.swift; sourceTree = "<group>"; };
+		51299BC7476516A8B2FC04AB /* PatientCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientCase.swift; sourceTree = "<group>"; };
+		5548807BCCD7BFF9B3E205DF /* ElapsedTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElapsedTime.swift; sourceTree = "<group>"; };
+		575EF73A8EDCA0A72F93E9A9 /* OverviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewTests.swift; sourceTree = "<group>"; };
+		642568E9B5F029DCED46F7B7 /* PatientLiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientLiveView.swift; sourceTree = "<group>"; };
+		6519A57377B4D40C398F5610 /* CaseIntroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseIntroView.swift; sourceTree = "<group>"; };
+		67C2D827FAE28C8F704423D8 /* OverviewSessionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewSessionRow.swift; sourceTree = "<group>"; };
+		690267CFCAADFE1E4BC6F9B2 /* CoStarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoStarService.swift; sourceTree = "<group>"; };
+		6BDAA1B9EFA3AF9EF4F2F534 /* PracticeSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PracticeSession.swift; sourceTree = "<group>"; };
+		6FA10A8963846EEE18A65609 /* FeedbackScoringInfoSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackScoringInfoSheet.swift; sourceTree = "<group>"; };
+		7EA18048A43728CC49DE0D9E /* OverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewView.swift; sourceTree = "<group>"; };
+		7FAD87A68E07B0FC85463930 /* DebriefComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebriefComponents.swift; sourceTree = "<group>"; };
+		861DFEF288A4BF93F38F0A93 /* LiveCue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveCue.swift; sourceTree = "<group>"; };
+		93D4A79694C97A2BF941E245 /* OverviewScoreHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewScoreHeader.swift; sourceTree = "<group>"; };
+		965716B4FCCEB02EF70840A4 /* Feedback.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Feedback.swift; sourceTree = "<group>"; };
+		A292879FA8B653D45982C34A /* LiveDot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveDot.swift; sourceTree = "<group>"; };
+		A5FDC065CE2D73006A1507C8 /* OverviewHeatmap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewHeatmap.swift; sourceTree = "<group>"; };
+		ADD0AD8A7E70023131AA87A4 /* ScoringTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoringTests.swift; sourceTree = "<group>"; };
+		B137A1618D2D2DE885BAA3E5 /* CoStar.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CoStar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1FCBE77D7235444233AAB50 /* SampleCoStarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleCoStarService.swift; sourceTree = "<group>"; };
+		B78D9CA9B0C967190E69E08B /* OverviewDeltaChips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewDeltaChips.swift; sourceTree = "<group>"; };
+		B8F945C08A65736250878467 /* DebriefTopic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebriefTopic.swift; sourceTree = "<group>"; };
+		BA0488F6A92A9D29EA375B93 /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
+		BE34C331A45F60FBFBE88D74 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		C0F626C5C08C9FB0ABC556B0 /* FeedbackFlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackFlowLayout.swift; sourceTree = "<group>"; };
+		C2A23F413C0B138005CD0C90 /* RoleBriefView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoleBriefView.swift; sourceTree = "<group>"; };
+		C3716F07B86FCE2A4E958372 /* Overview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Overview.swift; sourceTree = "<group>"; };
+		C3E0AFA0E2D65794E0E68772 /* ScanViewfinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanViewfinder.swift; sourceTree = "<group>"; };
+		C717936B8BF4BDE59F570E71 /* PairingQRCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingQRCode.swift; sourceTree = "<group>"; };
+		CA8B5DEE732868753B0E2945 /* PreviewSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewSupport.swift; sourceTree = "<group>"; };
+		D365824F1904A73E85487C03 /* SampleDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataTests.swift; sourceTree = "<group>"; };
+		D6C592CF09C2684F1F65371A /* AppRouterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouterTests.swift; sourceTree = "<group>"; };
+		D8EA50F20CC43F963987AF65 /* SessionSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSummary.swift; sourceTree = "<group>"; };
+		D9B6D37D929ABA040DB56A50 /* CoStarTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CoStarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DAD62A3E9A13641FF2C4F05F /* DoctorFittingScroll.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoctorFittingScroll.swift; sourceTree = "<group>"; };
+		DCB91CD32C82E1E277666AE3 /* DoctorLiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoctorLiveView.swift; sourceTree = "<group>"; };
+		F3BC08F8107BA33D0BBCB831 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		FBC1CE79B48FF726864CB18B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		23F28DB932F035D66A90200E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				BE34C331A45F60FBFBE88D74 /* AppRouter.swift */,
+				1364A7986D5EC9164517B2F2 /* CoStarApp.swift */,
+				6BDAA1B9EFA3AF9EF4F2F534 /* PracticeSession.swift */,
+				CA8B5DEE732868753B0E2945 /* PreviewSupport.swift */,
+				F3BC08F8107BA33D0BBCB831 /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		29FEF71A6AD3802887CB4EBE /* Doctor */ = {
+			isa = PBXGroup;
+			children = (
+				6519A57377B4D40C398F5610 /* CaseIntroView.swift */,
+				DAD62A3E9A13641FF2C4F05F /* DoctorFittingScroll.swift */,
+				DCB91CD32C82E1E277666AE3 /* DoctorLiveView.swift */,
+				08138181E848211BC27E556B /* JoinScanView.swift */,
+				C3E0AFA0E2D65794E0E68772 /* ScanViewfinder.swift */,
+			);
+			path = Doctor;
+			sourceTree = "<group>";
+		};
+		346F7B22E6C914F5D8170051 /* Feedback */ = {
+			isa = PBXGroup;
+			children = (
+				00997B7F8C8F5AC488CB4358 /* FeedbackCategoryRow.swift */,
+				C0F626C5C08C9FB0ABC556B0 /* FeedbackFlowLayout.swift */,
+				6FA10A8963846EEE18A65609 /* FeedbackScoringInfoSheet.swift */,
+				3BBD3E047A1F224467A1D032 /* FeedbackSummaryCards.swift */,
+				BA0488F6A92A9D29EA375B93 /* FeedbackView.swift */,
+			);
+			path = Feedback;
+			sourceTree = "<group>";
+		};
+		563E8C7A02DB490930344E18 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				629EA91966B926729753D73D /* Debrief */,
+				29FEF71A6AD3802887CB4EBE /* Doctor */,
+				346F7B22E6C914F5D8170051 /* Feedback */,
+				CC55914210C43F3F92808336 /* Overview */,
+				AC29225D0D9F70E19A8C96EE /* Patient */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		629EA91966B926729753D73D /* Debrief */ = {
+			isa = PBXGroup;
+			children = (
+				7FAD87A68E07B0FC85463930 /* DebriefComponents.swift */,
+				0737813331B786D57D8F0374 /* DebriefView.swift */,
+			);
+			path = Debrief;
+			sourceTree = "<group>";
+		};
+		8414658F2C6EA42BA57B1276 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				690267CFCAADFE1E4BC6F9B2 /* CoStarService.swift */,
+				B1FCBE77D7235444233AAB50 /* SampleCoStarService.swift */,
+				0D3CD0ABA7DB82BC249BC385 /* SampleData.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		965A8D254F6CF09084D99F14 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				FBC1CE79B48FF726864CB18B /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		AC29225D0D9F70E19A8C96EE /* Patient */ = {
+			isa = PBXGroup;
+			children = (
+				31FE571ADC1EE1D2433DF4A6 /* PainBodyFigure.swift */,
+				C717936B8BF4BDE59F570E71 /* PairingQRCode.swift */,
+				42CF6776FC8B18A33FA4C707 /* PairShowCodeView.swift */,
+				642568E9B5F029DCED46F7B7 /* PatientLiveView.swift */,
+				C2A23F413C0B138005CD0C90 /* RoleBriefView.swift */,
+				0785FA6A112EE77527E9230D /* TagFlowLayout.swift */,
+			);
+			path = Patient;
+			sourceTree = "<group>";
+		};
+		C16C8B0EAB990DF531F29872 /* CoStar */ = {
+			isa = PBXGroup;
+			children = (
+				23F28DB932F035D66A90200E /* App */,
+				CBB1778C74CEB48BF609886E /* DesignSystem */,
+				563E8C7A02DB490930344E18 /* Features */,
+				D60DC5EDC7C8AA2854492358 /* Models */,
+				965A8D254F6CF09084D99F14 /* Resources */,
+				8414658F2C6EA42BA57B1276 /* Services */,
+			);
+			path = CoStar;
+			sourceTree = "<group>";
+		};
+		CBB1778C74CEB48BF609886E /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				5548807BCCD7BFF9B3E205DF /* ElapsedTime.swift */,
+				A292879FA8B653D45982C34A /* LiveDot.swift */,
+				3E996F7916AFC049B1978C02 /* PrimaryActionStyle.swift */,
+				33B30B8B1E238E902C22DD4D /* PulsingRings.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		CC55914210C43F3F92808336 /* Overview */ = {
+			isa = PBXGroup;
+			children = (
+				B78D9CA9B0C967190E69E08B /* OverviewDeltaChips.swift */,
+				A5FDC065CE2D73006A1507C8 /* OverviewHeatmap.swift */,
+				05EC761AA93BF16233ED5F58 /* OverviewProfileSheet.swift */,
+				93D4A79694C97A2BF941E245 /* OverviewScoreHeader.swift */,
+				67C2D827FAE28C8F704423D8 /* OverviewSessionRow.swift */,
+				7EA18048A43728CC49DE0D9E /* OverviewView.swift */,
+			);
+			path = Overview;
+			sourceTree = "<group>";
+		};
+		D60DC5EDC7C8AA2854492358 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B8F945C08A65736250878467 /* DebriefTopic.swift */,
+				965716B4FCCEB02EF70840A4 /* Feedback.swift */,
+				861DFEF288A4BF93F38F0A93 /* LiveCue.swift */,
+				C3716F07B86FCE2A4E958372 /* Overview.swift */,
+				3A1F278518B41D60B307A7D2 /* Pairing.swift */,
+				51299BC7476516A8B2FC04AB /* PatientCase.swift */,
+				1BBF9D2A09FBD0574997F5F3 /* Role.swift */,
+				17315D5AB7AEEF4941043A9D /* ScoreCategory.swift */,
+				D8EA50F20CC43F963987AF65 /* SessionSummary.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D68CD69F368CD47F7BEAF23B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B137A1618D2D2DE885BAA3E5 /* CoStar.app */,
+				D9B6D37D929ABA040DB56A50 /* CoStarTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EA3FF5D505E036C3D117A911 = {
+			isa = PBXGroup;
+			children = (
+				C16C8B0EAB990DF531F29872 /* CoStar */,
+				F7533CB91524C5E4BFB1009A /* CoStarTests */,
+				D68CD69F368CD47F7BEAF23B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F7533CB91524C5E4BFB1009A /* CoStarTests */ = {
+			isa = PBXGroup;
+			children = (
+				D6C592CF09C2684F1F65371A /* AppRouterTests.swift */,
+				575EF73A8EDCA0A72F93E9A9 /* OverviewTests.swift */,
+				D365824F1904A73E85487C03 /* SampleDataTests.swift */,
+				ADD0AD8A7E70023131AA87A4 /* ScoringTests.swift */,
+			);
+			path = CoStarTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9A71C8A22610B2A6B0F89015 /* CoStar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D6FFCCDD347C8DA5A81236B4 /* Build configuration list for PBXNativeTarget "CoStar" */;
+			buildPhases = (
+				01AED314A5AD8B7A81CD2DB0 /* Sources */,
+				068508865594B9AC8B342E2E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CoStar;
+			packageProductDependencies = (
+			);
+			productName = CoStar;
+			productReference = B137A1618D2D2DE885BAA3E5 /* CoStar.app */;
+			productType = "com.apple.product-type.application";
+		};
+		B8AC9CD70F7F4E38867688E7 /* CoStarTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 56611567BD54230F3C26A8E4 /* Build configuration list for PBXNativeTarget "CoStarTests" */;
+			buildPhases = (
+				53D59F138B12357D912F1E94 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				88CE869AAB019EC74705977A /* PBXTargetDependency */,
+			);
+			name = CoStarTests;
+			packageProductDependencies = (
+			);
+			productName = CoStarTests;
+			productReference = D9B6D37D929ABA040DB56A50 /* CoStarTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		91485874F771C48DE94866CA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					9A71C8A22610B2A6B0F89015 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					B8AC9CD70F7F4E38867688E7 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 8B7197942A4880F95D0BA936 /* Build configuration list for PBXProject "CoStar" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = EA3FF5D505E036C3D117A911;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D68CD69F368CD47F7BEAF23B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9A71C8A22610B2A6B0F89015 /* CoStar */,
+				B8AC9CD70F7F4E38867688E7 /* CoStarTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		068508865594B9AC8B342E2E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				85F6781A1BDFC402CC93DE88 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		01AED314A5AD8B7A81CD2DB0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23EBC7AC0E3998944A263D1E /* AppRouter.swift in Sources */,
+				3FE87E7CBDAD7F3B11A775D7 /* CaseIntroView.swift in Sources */,
+				4070EC9796677BE59F518AD9 /* CoStarApp.swift in Sources */,
+				DBB750C02A06CB54BEA31AEE /* CoStarService.swift in Sources */,
+				83EE4C2464D1C26E254A397E /* DebriefComponents.swift in Sources */,
+				3F0F3DA8E48C33C8E88BAE60 /* DebriefTopic.swift in Sources */,
+				CC4EECFD736BDF51026E1DDD /* DebriefView.swift in Sources */,
+				D5AF1A7158A08AEAE4F4BBCD /* DoctorFittingScroll.swift in Sources */,
+				65D175C506C860D66D7F89F9 /* DoctorLiveView.swift in Sources */,
+				27865EE063F7142E37A465A1 /* ElapsedTime.swift in Sources */,
+				E1FCA05E0DC024451FACD2C6 /* Feedback.swift in Sources */,
+				8C9EB3338284408D1834DD7A /* FeedbackCategoryRow.swift in Sources */,
+				03E26D4D16CC20C5A3C5653B /* FeedbackFlowLayout.swift in Sources */,
+				7EAFFE1C6BC621871A9364D8 /* FeedbackScoringInfoSheet.swift in Sources */,
+				BDAEC7992E5EECA5B984F605 /* FeedbackSummaryCards.swift in Sources */,
+				EA9D0E923481231B91D31AF5 /* FeedbackView.swift in Sources */,
+				B9B24E024DABFC662FEDB9E2 /* JoinScanView.swift in Sources */,
+				A46C44D4B2C90269A01F04B1 /* LiveCue.swift in Sources */,
+				1220CBAC0B1FA9A5E63E536C /* LiveDot.swift in Sources */,
+				8F7CDF5497B760D9791A72FA /* Overview.swift in Sources */,
+				1F7D2D17AC64AF80EF3560F4 /* OverviewDeltaChips.swift in Sources */,
+				BE4FC8070B92B0392F79668A /* OverviewHeatmap.swift in Sources */,
+				2272D90EBE0406AC4A63BB5A /* OverviewProfileSheet.swift in Sources */,
+				42535E4B1AA8359E224563F1 /* OverviewScoreHeader.swift in Sources */,
+				CAF01B089FF9EB122D7C4CF6 /* OverviewSessionRow.swift in Sources */,
+				55C833ED7CD29960509F0768 /* OverviewView.swift in Sources */,
+				48E960B608FE4757E8E965B2 /* PainBodyFigure.swift in Sources */,
+				B40FA268BE0142B9149BC4EA /* PairShowCodeView.swift in Sources */,
+				D69E87564A75CF8AA6FCF43D /* Pairing.swift in Sources */,
+				CE1188C7E43DC5EE615E1F0B /* PairingQRCode.swift in Sources */,
+				25D5029E916AE93AA1B19549 /* PatientCase.swift in Sources */,
+				B6DAC5E1B084BA0526118637 /* PatientLiveView.swift in Sources */,
+				4D0CA08CFF56CDCF9919DC18 /* PracticeSession.swift in Sources */,
+				62E59F604E38994115C19BF0 /* PreviewSupport.swift in Sources */,
+				4ED5AA7BD1891EDE4480CC5F /* PrimaryActionStyle.swift in Sources */,
+				9896C6261DE4B7B3D24309A6 /* PulsingRings.swift in Sources */,
+				512DC6E4B3757C50D520650B /* Role.swift in Sources */,
+				353BD80C4917D822331E95DD /* RoleBriefView.swift in Sources */,
+				CDD373FF7CC9D85BD4C371FB /* RootView.swift in Sources */,
+				C090283F2DEFF96584AA2E3A /* SampleCoStarService.swift in Sources */,
+				858C5C2F20E2163DFBDB7490 /* SampleData.swift in Sources */,
+				FA82055253A5E6A4EE617DB0 /* ScanViewfinder.swift in Sources */,
+				24662B7D959D1576E3FF6625 /* ScoreCategory.swift in Sources */,
+				520CD6FAA5E3145C737746B2 /* SessionSummary.swift in Sources */,
+				491E7FA887FD0D4D59DFF61B /* TagFlowLayout.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		53D59F138B12357D912F1E94 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				060B7987D46D8463BBBF26E9 /* AppRouterTests.swift in Sources */,
+				0FB36CE7340EDC6317A679D0 /* OverviewTests.swift in Sources */,
+				FEDC440020F8117391F43F91 /* SampleDataTests.swift in Sources */,
+				2246863AFABFA25E38611353 /* ScoringTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		88CE869AAB019EC74705977A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9A71C8A22610B2A6B0F89015 /* CoStar */;
+			targetProxy = A255A6549D54BE5AABD9CBCF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1B58E06A45F8F9803B99812E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Co-Star";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.costar.ios;
+				PRODUCT_NAME = CoStar;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		25B775868C5F2A2837724FF5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.costar.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CoStar.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CoStar";
+			};
+			name = Debug;
+		};
+		2E1D538720C309702397E519 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.costar.ios.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CoStar.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/CoStar";
+			};
+			name = Release;
+		};
+		8B155EA5D930252015FE7A23 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Co-Star";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.costar.ios;
+				PRODUCT_NAME = CoStar;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8D16E65A2C852F07606971B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F6DD50D69F1D6BD85EBF319A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		56611567BD54230F3C26A8E4 /* Build configuration list for PBXNativeTarget "CoStarTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				25B775868C5F2A2837724FF5 /* Debug */,
+				2E1D538720C309702397E519 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8B7197942A4880F95D0BA936 /* Build configuration list for PBXProject "CoStar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8D16E65A2C852F07606971B4 /* Debug */,
+				F6DD50D69F1D6BD85EBF319A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D6FFCCDD347C8DA5A81236B4 /* Build configuration list for PBXNativeTarget "CoStar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8B155EA5D930252015FE7A23 /* Debug */,
+				1B58E06A45F8F9803B99812E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 91485874F771C48DE94866CA /* Project object */;
+}
