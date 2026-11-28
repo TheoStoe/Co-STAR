@@ -1,16 +1,25 @@
+import AVFoundation
 import SwiftUI
 
-/// Simulated camera viewfinder for pairing. A real `DataScannerViewController` replaces it later.
+/// Camera viewfinder for pairing: the live camera scans QR codes when there is one (not in the Simulator), otherwise a dark placeholder.
 struct ScanViewfinder: View {
     var isConnected: Bool
+    /// Called with the text of each QR code the camera sees.
+    var onScan: ((String) -> Void)?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isCameraAllowed = false
 
     var body: some View {
         ZStack {
             // Stands in for the camera feed, which is dark in both appearances.
             RoundedRectangle(cornerRadius: 36, style: .continuous)
                 .fill(LinearGradient(colors: [Color(white: 0.23), Color(white: 0.11)], startPoint: .topLeading, endPoint: .bottomTrailing))
+            if isCameraAllowed, !isConnected, let onScan {
+                QRCameraView(onScan: onScan)
+                    .clipShape(.rect(cornerRadius: 36, style: .continuous))
+                    .transition(.opacity)
+            }
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(.white.opacity(0.08))
                 .padding(70)
@@ -27,6 +36,10 @@ struct ScanViewfinder: View {
         .accessibilityElement()
         .accessibilityLabel("Camera viewfinder")
         .accessibilityAddTraits(.isImage)
+        .task {
+            guard onScan != nil, QRCameraView.hasCamera else { return }
+            isCameraAllowed = await AVCaptureDevice.requestAccess(for: .video)
+        }
     }
 }
 

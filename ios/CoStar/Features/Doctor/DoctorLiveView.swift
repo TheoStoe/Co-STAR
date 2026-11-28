@@ -6,17 +6,29 @@ struct DoctorLiveView: View {
     @Environment(AppRouter.self) private var router
     @Environment(PracticeSession.self) private var session
 
-    @State private var isMuted = false
     @State private var isConfirmingEnd = false
+
+    /// Muted means no microphone frames are sent.
+    private var isMuted: Binding<Bool> {
+        Binding(get: { !(session.live?.isMicrophoneOn ?? true) }, set: { session.live?.isMicrophoneOn = !$0 })
+    }
+
+    /// With the AI patient the rings follow its voice; a partner may speak any time.
+    private var isPatientSpeaking: Bool {
+        session.partner == .partner || session.live?.isAISpeaking ?? true
+    }
 
     var body: some View {
         let patientCase = session.patientCase
         DoctorFittingScroll {
             VStack(spacing: 22) {
                 Spacer(minLength: 24)
-                SpeakingAvatar(initials: patientCase.initials, name: patientCase.name)
+                SpeakingAvatar(initials: patientCase.initials, name: patientCase.name, isSpeaking: isPatientSpeaking)
                 Text(patientCase.name)
                     .font(.title.bold())
+                if session.live?.isMicrophoneUnavailable == true {
+                    MicrophoneUnavailableNote()
+                }
                 Spacer(minLength: 24)
                 LiveElapsedTime(seconds: session.elapsedSeconds, isOverTime: session.isOverTime)
                     .padding(.bottom, 8)
@@ -33,16 +45,19 @@ struct DoctorLiveView: View {
         .safeAreaBar(edge: .bottom) {
             GlassEffectContainer {
                 HStack(spacing: 14) {
-                    Toggle(isOn: $isMuted) {
-                        Label("Mute", systemImage: isMuted ? "mic.slash.fill" : "mic.fill")
+                    // With a partner the patient's phone records, so this phone has nothing to mute.
+                    if session.partner == .ai {
+                        Toggle(isOn: isMuted) {
+                            Label("Mute", systemImage: isMuted.wrappedValue ? "mic.slash.fill" : "mic.fill")
+                        }
+                        .toggleStyle(.button)
+                        .labelStyle(.iconOnly)
+                        .contentTransition(.symbolEffect(.replace))
+                        .buttonStyle(.glass)
+                        .buttonBorderShape(.circle)
+                        .accessibilityLabel("Mute Microphone")
+                        .accessibilityValue(isMuted.wrappedValue ? "Muted" : "Not muted")
                     }
-                    .toggleStyle(.button)
-                    .labelStyle(.iconOnly)
-                    .contentTransition(.symbolEffect(.replace))
-                    .buttonStyle(.glass)
-                    .buttonBorderShape(.circle)
-                    .accessibilityLabel("Mute Microphone")
-                    .accessibilityValue(isMuted ? "Muted" : "Not muted")
 
                     Button(role: .destructive) {
                         isConfirmingEnd = true
@@ -57,7 +72,8 @@ struct DoctorLiveView: View {
                     .foregroundStyle(.white)
                     .confirmationDialog("End Session?", isPresented: $isConfirmingEnd, titleVisibility: .visible) {
                         Button("End Session", role: .destructive) {
-                            router.push(.debrief)
+                            session.live?.endLive()
+                            router.follow(.debrief)
                         }
                     } message: {
                         Text("The conversation ends and the debrief starts.")
@@ -67,12 +83,21 @@ struct DoctorLiveView: View {
             }
             .padding(.horizontal)
         }
+        // With the AI patient this phone starts the role-play and records; with a partner the patient's phone does.
+        .task { await session.live?.startRolePlay() }
+        // A phone that reconnects takes the server's clock.
+        .onChange(of: session.live?.liveSeconds) { _, seconds in
+            if let seconds { session.elapsedSeconds = seconds }
+        }
         .task {
             // Counts the session up once per second while this screen is visible.
             let clock = ContinuousClock()
             while true {
                 do { try await clock.sleep(for: .seconds(1)) } catch { return }
-                session.elapsedSeconds += 1
+                // The clock starts with the role-play, which the patient's phone may start a moment later.
+                if session.live.map({ $0.phase == .live }) ?? true {
+                    session.elapsedSeconds += 1
+                }
             }
         }
         // Keeps the phone awake during the conversation.
@@ -98,12 +123,16 @@ private struct LiveIndicator: View {
 private struct SpeakingAvatar: View {
     let initials: String
     let name: String
+    var isSpeaking = true
 
     @ScaledMetric(relativeTo: .largeTitle) private var initialsSize = 54
 
     var body: some View {
         ZStack {
-            PulsingRings()
+            if isSpeaking {
+                PulsingRings()
+                    .transition(.opacity)
+            }
             Circle()
                 .fill(.fill.secondary)
             Text(initials)
@@ -112,8 +141,9 @@ private struct SpeakingAvatar: View {
         }
         .frame(width: 168, height: 168)
         .padding(40)
+        .animation(.easeInOut, value: isSpeaking)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(name) is speaking")
+        .accessibilityLabel(isSpeaking ? "\(name) is speaking" : name)
         .accessibilityAddTraits(.isImage)
     }
 }

@@ -1,13 +1,12 @@
 import AVFoundation
 import Synchronization
 
-/// Audio of one live session. The doctor phone records (and in an AI session plays the patient's voice with echo
-/// cancellation); the patient phone only plays cues, so its AirPods stay in high-quality playback.
+/// Audio of the recording phone (API.md §1). In a partner session the patient phone records with its built-in microphone
+/// and plays cues to AirPods; in an AI session the doctor phone records with echo cancellation and plays the patient's voice.
 @MainActor
 final class LiveAudio {
     enum Mode {
         case patient
-        case doctorWithPartner
         case doctorWithAI
     }
 
@@ -31,7 +30,6 @@ final class LiveAudio {
 
     /// Asks for access and starts streaming 16 kHz frames to `send`. False when access is denied or there is no input.
     func startMicrophone(send: @escaping @Sendable (Data) -> Void) async -> Bool {
-        guard mode != .patient else { return false }
         guard !isMicrophoneRunning else { return true }
         guard await AVAudioApplication.requestRecordPermission() else { return false }
         do {
@@ -40,13 +38,16 @@ final class LiveAudio {
             if mode == .doctorWithAI {
                 // Echo cancellation, so the AI patient's voice from the speaker is not sent back as the doctor.
                 try? engine.inputNode.setVoiceProcessingEnabled(true)
-                connectPlayer(sampleRate: 24_000)
             }
+            // Connected before the engine starts; changing the graph of a running engine with an input tap is fragile.
+            try connectPlayer(sampleRate: 24_000)
             let input = engine.inputNode
             let format = input.outputFormat(forBus: 0)
             guard format.channelCount > 0, format.sampleRate > 0,
                   let chunker = MicrophoneChunker(inputFormat: format, gate: gate, send: send) else { return false }
-            input.installTap(onBus: 0, bufferSize: 1024, format: format, block: Self.tapBlock(for: chunker))
+            try input.installAudioTap(onBus: 0, bufferSize: AVAudioFrameCount(format.sampleRate / 10), format: format) { buffer, _ in
+                chunker.process(AVAudioPCMBuffer(copying: buffer))
+            }
             isMicrophoneRunning = true
             try startEngine()
             return true
@@ -56,18 +57,12 @@ final class LiveAudio {
         }
     }
 
-    /// Built outside the main actor: the tap runs on the audio thread.
-    private nonisolated static func tapBlock(for chunker: MicrophoneChunker) -> AVAudioNodeTapBlock {
-        { buffer, _ in chunker.process(buffer) }
-    }
-
     // MARK: Playback
 
     /// Prepares the player for 16-bit mono PCM at `sampleRate`.
     func beginPlayback(sampleRate: Double) {
-        guard mode != .doctorWithPartner else { return }
         do {
-            connectPlayer(sampleRate: sampleRate)
+            try connectPlayer(sampleRate: sampleRate)
             if !engine.isRunning {
                 try configureSession()
                 try startEngine()
@@ -77,11 +72,11 @@ final class LiveAudio {
         }
     }
 
-    private func connectPlayer(sampleRate: Double) {
+    private func connectPlayer(sampleRate: Double) throws {
         guard playbackFormat?.sampleRate != sampleRate,
               let format = AVAudioFormat(standardFormatWithSampleRate: sampleRate, channels: 1) else { return }
         if playbackFormat == nil { engine.attach(player) }
-        engine.connect(player, to: engine.mainMixerNode, format: format)
+        try engine.connectNode(player, to: engine.mainMixerNode, format: format)
         playbackFormat = format
     }
 
@@ -99,7 +94,7 @@ final class LiveAudio {
             }
         }
         player.scheduleBuffer(buffer)
-        if !player.isPlaying { player.play() }
+        if !player.isPlaying { try? player.playAudio() }
     }
 
     /// Drops everything scheduled at once (the doctor started to speak).
@@ -124,15 +119,16 @@ final class LiveAudio {
         let session = AVAudioSession.sharedInstance()
         switch mode {
         case .patient:
-            // Playback only: AirPods stay on the high-quality route because this phone never records.
-            try session.setCategory(.playback, mode: .spokenAudio)
-        case .doctorWithPartner:
-            // No Bluetooth options: the phone on the table records with its own microphone.
-            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+            // A2DP only (no HFP): AirPods stay in high-quality playback, and the built-in microphone records.
+            try session.setCategory(.playAndRecord, mode: .default, options: [.allowBluetoothA2DP])
+            try session.setActive(true)
+            if let builtIn = session.availableInputs?.first(where: { $0.portType == .builtInMic }) {
+                try session.setPreferredInput(builtIn)
+            }
         case .doctorWithAI:
             try session.setCategory(.playAndRecord, mode: .voiceChat, options: [.defaultToSpeaker])
+            try session.setActive(true)
         }
-        try session.setActive(true)
     }
 
     private func startEngine() throws {

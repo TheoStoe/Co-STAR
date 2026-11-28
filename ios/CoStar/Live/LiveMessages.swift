@@ -109,22 +109,4 @@ enum ClientMessage: Sendable, Equatable {
         let data = (try? JSONSerialization.data(withJSONObject: object, options: .sortedKeys)) ?? Data()
         return String(decoding: data, as: UTF8.self)
     }
-
-    /// Reads a message the app sent; used by the sample transport to simulate the server.
-    static func parse(_ text: String) -> ClientMessage? {
-        guard let object = try? JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any],
-              let type = object["type"] as? String else { return nil }
-        switch type {
-        case "start_live": return .startLive
-        case "end_live": return .endLive
-        case "end_debrief": return .endDebrief
-        case "topic":
-            guard let id = object["id"] as? String, let isDone = object["isDone"] as? Bool else { return nil }
-            return .topic(id: id, isDone: isDone)
-        case "playback_started":
-            guard let audioID = object["audioId"] as? Int else { return nil }
-            return .playbackStarted(audioID: audioID)
-        default: return nil
-        }
-    }
 }

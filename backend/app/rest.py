@@ -80,12 +80,27 @@ def debrief_topics(session_id: str):
     return store.get_topics(session_id)
 
 
+def transcript(turns: list[dict]) -> list[dict]:
+    """Live turns as TranscriptTurn; a turn without a role takes the other role than the turn before (doctor first)."""
+    out, previous = [], None
+    for t in turns:
+        speaker = t["role"] or ("patient" if previous == "doctor" else "doctor")
+        out.append({"id": t["index"], "speaker": speaker, "seconds": int(t["atSeconds"] or 0), "text": t["text"]})
+        previous = speaker
+    return out
+
+
 @router.get("/v1/sessions/{session_id}/feedback")
 async def feedback(session_id: str):  # async: it may start a scoring task in the event loop
-    stored = store.get_feedback(session_id) or overview.demo_feedback(session_id)
-    if stored:
-        return stored
+    # patientCase and transcript are added here, not stored with the score, so older rows get them too.
+    demo = overview.demo_feedback(session_id)
+    if demo:
+        return {**demo, "patientCase": _case(overview.DEMO_CASE_ID).public, "transcript": overview.DEMO_TRANSCRIPT}
+    stored = store.get_feedback(session_id)
     session = _session(session_id)
+    if stored:
+        return {**stored, "patientCase": _case(session.case_id).public,
+                "transcript": transcript(store.get_turns(session_id, "live"))}
     if session.phase == "finished":
         scoring.on_debrief_ended(session_id)  # no-op while scoring runs; restarts it if a restart lost it
     return JSONResponse({"status": "scoring"}, status_code=202)

@@ -14,7 +14,7 @@ app.include_router(rest.router)
 
 try:
     from app.voice import router as voice_router
-except ModuleNotFoundError as e:
+except ImportError as e:
     if e.name not in ("app.voice", "app.cases"):  # a missing pip package inside voice is a real error
         raise
     log.warning("app.voice is not there yet (%s): starting without the WebSocket", e.name)

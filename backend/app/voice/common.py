@@ -1,40 +1,21 @@
 """Small shared helpers: keys, TLS, Deepgram socket, text normalising, timing."""
-import os
 import re
-import ssl
 import time
-from pathlib import Path
 
-from dotenv import dotenv_values
 from websockets.asyncio.client import connect as ws_connect
 
-BACKEND = Path(__file__).resolve().parents[2]
-ENV_FILE = BACKEND / ".env"
+from app import config
+
+BACKEND = config.BACKEND_DIR
 AUDIO_DIR = BACKEND / "audio_cache"
 LOG_FILE = BACKEND / "logs" / "latency.jsonl"
 SAMPLE_RATE_OUT = 24000
-
-try:
-    import truststore  # python.org builds ship no CA file, so wss:// fails without it
-    SSL_CTX = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
-except ImportError:
-    SSL_CTX = ssl.create_default_context()
-
-
-def key(name: str) -> str:
-    try:
-        from app import config  # core's settings, when they exist
-        value = getattr(config, name, None)
-        if isinstance(value, str) and value:
-            return value
-    except ImportError:
-        pass
-    # Re-read .env so keys added after server start work without a restart.
-    return os.getenv(name) or dotenv_values(ENV_FILE).get(name) or ""
+SSL_CTX = config.SSL_CTX
+key = config.key  # re-reads .env, so keys added after start work without a restart
 
 
 def setting(name: str, default: str) -> str:
-    return os.getenv(name) or dotenv_values(ENV_FILE).get(name) or default
+    return config.key(name) or default
 
 
 def err_text(e: Exception) -> str:
@@ -53,6 +34,15 @@ def ms_after(t0: float, at: float | None) -> int | None:
 def norm(text: str) -> str:
     # Interim and final sentence count as the same if only case, spacing or punctuation differ.
     return " ".join(re.sub(r"[^\w\s]", "", text.lower()).split())
+
+
+def is_echo(text: str, spoken: str, match: float = 0.7) -> bool:
+    """True when (nearly) all words heard are words being played: the mic heard a speaker, not a person."""
+    words = norm(text).split()
+    if not words:
+        return True
+    own = set(norm(spoken).split())
+    return bool(own) and sum(w in own for w in words) / len(words) >= match
 
 
 def dg_connect(url: str):

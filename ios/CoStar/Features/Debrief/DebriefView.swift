@@ -20,7 +20,8 @@ struct DebriefView: View {
         .scrollBounceBehavior(.basedOnSize)
         // The mic is the screen's main control, so it sits in a bar that registers with the scroll edge effect.
         .safeAreaBar(edge: .bottom) {
-            DebriefListeningControl()
+            // Only the recording phone records; the other phone's control just shows that it is listening.
+            DebriefListeningControl(isListening: isListening, isInteractive: isRecordingPhone)
                 .padding(.bottom, 8)
         }
         .navigationTitle("Debrief Together")
@@ -28,15 +29,37 @@ struct DebriefView: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button("Done", role: .confirm) {
-                    router.push(.feedback(session.id))
+                    session.live?.endDebrief()
+                    router.follow(.finished)
                 }
                 // `.confirm` alone is not guaranteed to render prominent (hig-notes §3).
                 .primaryActionStyle()
             }
         }
         .task {
-            topics = (try? await service.debriefTopics(for: session.id)) ?? []
+            guard let id = session.id else { return }
+            topics = (try? await service.debriefTopics(for: id)) ?? []
         }
+        .onAppear {
+            if isRecordingPhone { session.live?.isMicrophoneOn = true }
+        }
+    }
+
+    private var isRecordingPhone: Bool { session.live?.isRecordingPhone ?? true }
+
+    /// Recording phone: whether the microphone is sent. Other phone: always shown as listening, since the recording phone listens.
+    private var isListening: Binding<Bool> {
+        Binding(get: { !isRecordingPhone || session.live?.isMicrophoneOn ?? true },
+                set: { session.live?.isMicrophoneOn = $0 })
+    }
+
+    /// Ticks from either phone or the backend's listener win over the loaded state.
+    private func isDone(_ topic: Binding<DebriefTopic>) -> Binding<Bool> {
+        Binding(get: { session.live?.topicStates[topic.wrappedValue.id] ?? topic.wrappedValue.isDone },
+                set: { isDone in
+                    topic.wrappedValue.isDone = isDone
+                    session.live?.setTopic(topic.wrappedValue.id, isDone: isDone)
+                })
     }
 
     private var topicSection: some View {
@@ -47,8 +70,9 @@ struct DebriefView: View {
                 .padding(.horizontal, 4)
                 .accessibilityAddTraits(.isHeader)
             ForEach($topics) { $topic in
-                Toggle(isOn: $topic.isDone) {
-                    DebriefTopicLabel(topic: topic)
+                let done = isDone($topic)
+                Toggle(isOn: done) {
+                    DebriefTopicLabel(topic: DebriefTopic(id: topic.id, name: topic.name, category: topic.category, isDone: done.wrappedValue))
                 }
                 .toggleStyle(DebriefTopicToggleStyle())
             }
@@ -60,5 +84,5 @@ struct DebriefView: View {
     NavigationStack {
         DebriefView()
     }
-    .previewEnvironment()
+    .previewEnvironment(sessionID: SampleData.latestSessionID)
 }

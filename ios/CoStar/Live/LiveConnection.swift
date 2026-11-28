@@ -17,10 +17,10 @@ final class LiveConnection {
     private(set) var isAISpeaking = false
     /// Latest done state per debrief topic id, from either phone or the listener.
     private(set) var topicStates: [String: Bool] = [:]
-    /// Doctor phone: no microphone access or no input; the session goes on without audio.
+    /// Recording phone: no microphone access or no input; the session goes on without audio.
     private(set) var isMicrophoneUnavailable = false
 
-    /// Doctor phone: whether microphone frames are sent (Mute in live, the listening control in the debrief).
+    /// Recording phone: whether microphone frames are sent (Mute in live, the listening control in the debrief).
     var isMicrophoneOn = true {
         didSet { audio?.isSendingMicrophone = isMicrophoneOn }
     }
@@ -30,8 +30,10 @@ final class LiveConnection {
     private let transport: any LiveTransport
     @ObservationIgnored private var audio: LiveAudio?
     @ObservationIgnored private var eventsTask: Task<Void, Never>?
-    /// The furthest phase this phone asked for; re-sent while the server is behind (e.g. lost during a reconnect).
+    /// The furthest phase this phone asked for; re-sent once after (re)connecting if the server is behind.
     @ObservationIgnored private var requestedPhase: SessionPhase = .waiting
+    /// Only the first state after a (re)connect triggers a re-send: the backend answers a refused request with a state.
+    @ObservationIgnored private var isResyncing = true
     /// The audio id whose binary frames are arriving, and whether they are played.
     @ObservationIgnored private var openAudio: (id: Int, isPlayed: Bool, hasStarted: Bool)?
 
@@ -59,6 +61,9 @@ final class LiveConnection {
         audio = nil
     }
 
+    /// The phone that records and starts the role-play: the patient phone with a partner, the doctor phone with the AI patient.
+    var isRecordingPhone: Bool { role == .patient || partner == .ai }
+
     // MARK: Sending
 
     func startLive() { request(.live) }
@@ -70,9 +75,16 @@ final class LiveConnection {
         transport.send(.topic(id: id, isDone: isDone))
     }
 
-    /// Doctor phone: asks for the microphone and streams it; the session goes on without audio if it is denied.
+    /// Recording phone, when its live screen appears: starts the role-play, then the microphone. The other phone follows the phase.
+    func startRolePlay() async {
+        guard isRecordingPhone else { return }
+        startLive()
+        await startMicrophone()
+    }
+
+    /// Recording phone: asks for the microphone and streams it; the session goes on without audio if it is denied.
     func startMicrophone() async {
-        guard role == .doctor, let audio else { return }
+        guard isRecordingPhone, let audio else { return }
         let transport = transport
         let granted = await audio.startMicrophone { frame in transport.send(audio: frame) }
         isMicrophoneUnavailable = !granted
@@ -98,6 +110,7 @@ final class LiveConnection {
             playFrame(data)
         case .disconnected:
             isConnected = false
+            isResyncing = true
             openAudio = nil
         }
     }
@@ -109,9 +122,10 @@ final class LiveConnection {
             self.phase = phase
             self.peerJoined = peerJoined
             self.liveSeconds = liveSeconds
-            if phase < requestedPhase, let message = ClientMessage(requesting: requestedPhase) {
+            if isResyncing, phase < requestedPhase, let message = ClientMessage(requesting: requestedPhase) {
                 transport.send(message)
             }
+            isResyncing = false
         case .cue(_, let cue, _):
             self.cue = cue
         case .audioStart(let id, let kind, let sampleRate):

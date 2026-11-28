@@ -14,6 +14,10 @@ struct RootView: View {
         }
         .environment(router)
         .environment(router.session)
+        // Server phase changes move both phones: End or Done on the other phone lands here too.
+        .onChange(of: router.session?.live?.phase) { _, phase in
+            if let phase { router.follow(phase) }
+        }
     }
 
     @ViewBuilder

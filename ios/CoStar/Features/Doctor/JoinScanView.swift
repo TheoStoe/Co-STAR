@@ -7,12 +7,13 @@ struct JoinScanView: View {
     @Environment(\.coStarService) private var service
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    @State private var status: PairingStatus = .waiting
-    @State private var enteredValidCode = false
     @State private var isEnteringCode = false
     @State private var code = ""
+    @State private var isJoining = false
+    @State private var joinError: String?
 
-    private var isConnected: Bool { status == .joined || enteredValidCode }
+    /// Joined the patient's session; its case is now the session's case.
+    private var isConnected: Bool { session.id != nil }
 
     var body: some View {
         DoctorFittingScroll {
@@ -22,14 +23,17 @@ struct JoinScanView: View {
                     .multilineTextAlignment(.center)
                     .padding(.top, 24)
                 Spacer(minLength: 0)
-                ScanViewfinder(isConnected: isConnected)
+                ScanViewfinder(isConnected: isConnected) { scanned in
+                    guard let code = PairingCode(scanned: scanned) else { return }
+                    Task { await join(code) }
+                }
                 Button("Enter Code", systemImage: "keyboard") {
                     code = ""
                     isEnteringCode = true
                 }
                 .buttonStyle(.glass)
                 .controlSize(.large)
-                .disabled(isConnected)
+                .disabled(isConnected || isJoining)
                 Spacer(minLength: 0)
                 PairingStatusLine(isConnected: isConnected, partnerName: session.patientCase.name)
             }
@@ -57,11 +61,16 @@ struct JoinScanView: View {
                 .textContentType(.oneTimeCode)
             Button("Cancel", role: .cancel) {}
             Button("Join") {
-                // Pairing is simulated: any complete 6-digit code connects.
-                if code.count == 6 { enteredValidCode = true }
+                guard let code = PairingCode(scanned: code) else { return }
+                Task { await join(code) }
             }
         } message: {
             Text("Type the 6-digit code shown on your partner’s phone.")
+        }
+        .alert("Couldn’t Join", isPresented: Binding(get: { joinError != nil }, set: { if !$0 { joinError = nil } })) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(joinError ?? "")
         }
         .onChange(of: code) {
             let digits = String(code.filter(\.isNumber).prefix(6))
@@ -73,12 +82,20 @@ struct JoinScanView: View {
         }
         .animation(reduceMotion ? .easeInOut : .spring(duration: 0.35), value: isConnected)
         .sensoryFeedback(.success, trigger: isConnected) { _, connected in connected }
-        .task {
-            // Simulated scan: the sample service hands out the code the patient's phone shows.
-            guard let code = try? await service.pairingCode() else { return }
-            for await status in service.pairingStatus(for: code) {
-                self.status = status
-            }
+    }
+
+    private func join(_ code: PairingCode) async {
+        guard !isJoining, !isConnected, joinError == nil else { return }
+        isJoining = true
+        defer { isJoining = false }
+        do {
+            try await session.join(code: code, using: service)
+        } catch CoStarServiceError.notFound {
+            joinError = "No session has the code \(code.formatted). Check the code on your partner’s phone."
+        } catch CoStarServiceError.conflict(let reason) {
+            joinError = reason.isEmpty ? "Another doctor has already joined this session." : reason + "."
+        } catch {
+            joinError = "Check your connection and try again."
         }
     }
 }

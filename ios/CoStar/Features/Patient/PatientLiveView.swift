@@ -1,13 +1,12 @@
 // Owned by: Patient agent. Inputs: none (AppRouter, PracticeSession and coStarService from the environment). Back button hidden by RootView.
 import SwiftUI
+import UIKit
 
 struct PatientLiveView: View {
     @Environment(AppRouter.self) private var router
     @Environment(PracticeSession.self) private var session
-    @Environment(\.coStarService) private var service
 
     @State private var tab: LiveTab = .pain
-    @State private var cue: LiveCue?
     @State private var isConfirmingEnd = false
 
     var body: some View {
@@ -39,22 +38,30 @@ struct PatientLiveView: View {
                 }
                 .confirmationDialog("End Session?", isPresented: $isConfirmingEnd, titleVisibility: .visible) {
                     Button("End Session", role: .destructive) {
-                        router.push(.debrief)
+                        session.live?.endLive()
+                        router.follow(.debrief)
                     }
                 }
             }
         }
         .safeAreaBar(edge: .bottom) {
             VStack(spacing: 12) {
-                CueCard(cue: cue)
+                CueCard(cue: session.live?.cue, isConnected: session.live?.isConnected ?? true)
+                if session.live?.isMicrophoneUnavailable == true {
+                    MicrophoneUnavailableNote()
+                }
                 ElapsedTimeLine(seconds: session.elapsedSeconds)
             }
             .padding(.horizontal)
         }
-        .task {
-            for await cue in service.liveCues(for: patientCase.id) {
-                self.cue = cue
-            }
+        // In a partner session this phone records: it starts the role-play and the microphone.
+        .task { await session.live?.startRolePlay() }
+        // Keeps the recording phone awake during the conversation.
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+        // A phone that reconnects takes the server's clock.
+        .onChange(of: session.live?.liveSeconds) { _, seconds in
+            if let seconds { session.elapsedSeconds = seconds }
         }
         .task {
             // Deadline-based ticks so the clock does not drift; the task is cancelled when the screen disappears.
@@ -63,7 +70,10 @@ struct PatientLiveView: View {
             while true {
                 deadline += .seconds(1)
                 do { try await clock.sleep(until: deadline) } catch { return }
-                session.elapsedSeconds += 1
+                // The clock runs with the role-play phase, not with this screen.
+                if session.live.map({ $0.phase == .live }) ?? true {
+                    session.elapsedSeconds += 1
+                }
             }
         }
     }
@@ -187,6 +197,7 @@ private struct ProfileTab: View {
 /// The screen's one strong element: an inverted card with the doctor's topic and the whispered answer keyword.
 private struct CueCard: View {
     let cue: LiveCue?
+    var isConnected = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .largeTitle) private var keywordSize: CGFloat = 40
@@ -221,7 +232,7 @@ private struct CueCard: View {
 
     /// At most five words, so the cue can be read at a glance.
     private var keyword: String {
-        guard let cue else { return "Listening…" }
+        guard let cue else { return isConnected ? "Listening…" : "Reconnecting…" }
         return cue.keyword.split(separator: " ").prefix(5).joined(separator: " ")
     }
 }

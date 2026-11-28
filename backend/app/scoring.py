@@ -7,7 +7,6 @@ Then changeSinceLast is computed and the Feedback is stored. Every failure ends 
 import asyncio
 import json
 import logging
-import re
 
 import anthropic
 
@@ -43,16 +42,17 @@ def on_debrief_ended(session_id) -> None:
 
 # Passes
 
-async def _run_pass1(session_id) -> dict:
+async def _run_pass1(session_id) -> tuple[dict, bool]:
+    """The draft feedback, and whether Claude scored it (placeholders get no pass 2)."""
     case = _get_case(store.get_session(session_id).case_id)
     turns = store.get_turns(session_id, "live")
     if _too_short(turns):
         log.info("session %s: too little conversation (%d turns), no Claude call", session_id, len(turns))
-        return too_short_draft(case.checklist)
+        return too_short_draft(case.checklist), False
     try:
-        return await _with_retry(lambda: score_roleplay(case, turns), f"pass 1 {session_id}")
+        return await _with_retry(lambda: score_roleplay(case, turns), f"pass 1 {session_id}"), True
     except Exception:
-        return failed_draft(case.checklist)
+        return failed_draft(case.checklist), False
 
 
 async def _run_final(session_id) -> None:
@@ -61,11 +61,10 @@ async def _run_final(session_id) -> None:
         if task is None:  # end_debrief without end_live, or a restart lost pass 1
             on_live_ended(session_id)
             task = _pass1[session_id]
-        draft = await task
+        draft, scored = await task
         debrief = store.get_turns(session_id, "debrief")
         missed = [c for c in draft["checklist"] if c["status"] == "missed"]
-        live_scored = not _too_short(store.get_turns(session_id, "live"))
-        if live_scored and missed and any(t["text"].strip() for t in debrief):
+        if scored and missed and any(t["text"].strip() for t in debrief):
             try:
                 answers = await _with_retry(lambda: score_debrief(missed, debrief), f"pass 2 {session_id}")
                 draft = apply_debrief(draft, answers)
@@ -172,16 +171,16 @@ If the conversation is very short or off-topic, say so in the summary and score 
 
 
 async def score_roleplay(case, turns: list[dict]) -> dict:
-    checklist_props = {name: _obj({"status": {"type": "string", "enum": ["ok", "missed"]},
-                                   "finding": {"type": "string"}, "tip": {"type": "string"}})
-                       for name in case.checklist}
+    item = _obj({"name": {"type": "string", "enum": list(case.checklist)},
+                 "status": {"type": "string", "enum": ["ok", "missed"]},
+                 "finding": {"type": "string"}, "tip": {"type": "string"}})
     rating = _obj({"score": {"type": "integer", "enum": [1, 2, 3, 4, 5]}, "good": {"type": "string"},
                    "bad": {"type": "string"}, "quote": {"type": "string"}})
-    schema = _obj({"checklist": _obj(checklist_props),
+    schema = _obj({"checklist": {"type": "array", "items": item},  # an object per item compiles too large
                    "communication": _obj({c: rating for c in COMMUNICATION}),
                    "summary": {"type": "string"}, "strength": {"type": "string"}, "nextTime": {"type": "string"}})
     user = (f"Case briefing (the patient's full story, including what he hides):\n{case.briefing}\n\n"
-            f"Checklist items, in order: {', '.join(case.checklist)}\n\n"
+            f"Checklist items (one entry each, in this order): {', '.join(case.checklist)}\n\n"
             f"Role-play transcript ([m:ss] from the start):\n{transcript_text(turns)}\n\n"
             f"Timing: {timing_text(turns)}")
     data = await _ask_json(config.SCORING_MODEL, PASS1_SYSTEM, user, schema, "medium", 180)
@@ -189,9 +188,10 @@ async def score_roleplay(case, turns: list[dict]) -> dict:
 
 
 def parse_pass1(items: list[str], data: dict) -> dict:
+    by_name = {c["name"]: c for c in data["checklist"]}
     checklist = []
     for name in items:
-        c = data["checklist"][name]
+        c = by_name.get(name) or {"status": "missed", "finding": "", "tip": ""}
         status = c["status"] if c["status"] in ("ok", "missed") else "missed"
         checklist.append({"name": name, "status": status, "finding": quoted(c["finding"]), "studentAnswer": None,
                           "tip": (c["tip"].strip() or None) if status == "missed" else None})
@@ -206,8 +206,8 @@ def parse_pass1(items: list[str], data: dict) -> dict:
 
 PASS2_SYSTEM = f"""After a history-taking role-play the students talked it over (the debrief). You get the items the \
 doctor missed and the debrief transcript. For each missed item:
-- studentAnswer: the doctor student's own reason for not asking, as a short quote (at most 6 words) of what they \
-said, e.g. “Forgot.” or “No drugs planned yet.”; "" if they gave no reason for this item.
+- studentAnswer: the doctor student's own reason for not asking, in their own words, shortened to at most 6 words \
+(never words they did not say); "" if they gave no reason for this item.
 - status: "skipped" only if the reason is fair for this visit (the item is really not needed yet, or there was no \
 time for a low-priority item); otherwise "missed". Forgetting, or believing a downplaying patient, is not fair.
 - tip: keep the given tip unless the reason changes it; for skipped items start with "Fair." or "Fine.", \
@@ -217,12 +217,13 @@ e.g. "Fair. Ask before prescribing.", "Fine. Weight loss if time allows."
 
 
 async def score_debrief(missed: list[dict], debrief: list[dict]) -> dict:
-    item = _obj({"studentAnswer": {"type": "string"}, "status": {"type": "string", "enum": ["missed", "skipped"]},
-                 "tip": {"type": "string"}})
-    schema = _obj({c["name"]: item for c in missed})
+    item = _obj({"name": {"type": "string", "enum": [c["name"] for c in missed]}, "studentAnswer": {"type": "string"},
+                 "status": {"type": "string", "enum": ["missed", "skipped"]}, "tip": {"type": "string"}})
+    schema = _obj({"items": {"type": "array", "items": item}})
     items = "\n".join(f"- {c['name']}: tip so far “{c['tip'] or ''}”" for c in missed)
     user = f"Missed items:\n{items}\n\nDebrief transcript:\n{transcript_text(debrief)}"
-    return await _ask_json(config.DEBRIEF_SCORING_MODEL, PASS2_SYSTEM, user, schema, "low", 60)
+    data = await _ask_json(config.DEBRIEF_SCORING_MODEL, PASS2_SYSTEM, user, schema, "low", 60)
+    return {a["name"]: a for a in data["items"]}
 
 
 def apply_debrief(draft: dict, answers: dict) -> dict:

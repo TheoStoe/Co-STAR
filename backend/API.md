@@ -8,8 +8,11 @@ The iOS app and the backend are built against this file. Change it first, then t
 - Keys come from `backend/.env` (same names as `prototype/.env.example`).
 - No accounts. Every phone sends its own random id: header `X-Device-ID` on REST, query `device` on the WebSocket.
 - JSON keys are camelCase and match the Swift models in `ios/CoStar/Models` field by field.
-- The doctor's phone is the only microphone, in the role-play and in the debrief. It lies on the table and hears both students.
-  The patient's phone never records, so its AirPods stay in high quality and only play cues.
+- Partner session: the patient's phone is the only microphone, in the role-play and in the debrief. It hears both students.
+  The doctor's phone never records. The patient's phone records with its built-in microphone, never the AirPods microphone,
+  so the AirPods stay in high quality for the cues.
+- AI session: there is no patient phone, so the doctor's phone records.
+- "Recording phone" below means: the patient phone in a partner session, the doctor phone in an AI session.
 
 ## 2. Session life
 
@@ -20,7 +23,7 @@ Phases: `waiting` -> `live` -> `debrief` -> `finished`.
 | Patient student opens "show code" | patient phone | `POST /v1/sessions` with `role=patient`, then opens the WebSocket |
 | Doctor student scans or types the code | doctor phone | `POST /v1/sessions/join`, then opens the WebSocket |
 | Doctor alone with the AI patient | doctor phone | `POST /v1/sessions` with `role=doctor, partner=ai`, then opens the WebSocket |
-| Doctor's live screen appears | doctor phone | `start_live`, then microphone audio |
+| The recording phone's live screen appears | recording phone | `start_live`, then microphone audio |
 | Either student taps End | any phone | `end_live`; both phones get phase `debrief` |
 | Either student taps Done | any phone | `end_debrief`; both phones get phase `finished` |
 | Feedback screen | any phone | `GET /v1/sessions/{id}/feedback` until 200 |
@@ -67,8 +70,8 @@ Phone -> backend:
 
 | Message | From | Meaning |
 |---|---|---|
-| `{"type":"start_live"}` | doctor | The role-play starts. Phase becomes `live`. |
-| binary frame | doctor | Microphone audio: 16 kHz, mono, 16-bit little endian PCM, about 80 ms per frame. Sent in `live` and `debrief`. Muted means the phone sends nothing. |
+| `{"type":"start_live"}` | recording phone | The role-play starts. Phase becomes `live`. |
+| binary frame | recording phone | Microphone audio: 16 kHz, mono, 16-bit little endian PCM, about 80 ms per frame. Sent in `live` and `debrief`. Binary frames from the other phone are ignored. |
 | `{"type":"end_live"}` | any | Phase becomes `debrief`. |
 | `{"type":"topic","id":"missed","isDone":true}` | any | A student ticked a debrief topic by hand. |
 | `{"type":"end_debrief"}` | any | Phase becomes `finished`. |

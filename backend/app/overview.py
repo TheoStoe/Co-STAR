@@ -126,6 +126,33 @@ DEMO_FEEDBACK = {
     ],
 }
 
+DEMO_CASE_ID = "thomas-58-chest-tightness"
+DEMO_TRANSCRIPT = [{"id": i, "speaker": speaker, "seconds": seconds, "text": text} for i, speaker, seconds, text in [
+    (1, "doctor", 2, "Hello, I'm the doctor today. What brings you in?"),
+    (2, "patient", 6, "Just a bit tired lately."),
+    (3, "doctor", 10, "Tell me more about that."),
+    (4, "patient", 13, "Well, there's this tightness in my chest. On the stairs, mostly."),
+    (5, "doctor", 20, "Where exactly do you feel it?"),
+    (6, "patient", 23, "Here, in the middle."),
+    (7, "doctor", 27, "How bad is it, from zero to ten?"),
+    (8, "patient", 31, "Maybe a seven. It goes away when I stop."),
+    (9, "doctor", 37, "Since when do you have it?"),
+    (10, "patient", 40, "Two weeks or so. My wife says I should—"),
+    (11, "doctor", 43, "Do you have any other conditions?"),
+    (12, "patient", 47, "High blood pressure. I have tablets for it."),
+    (13, "doctor", 52, "Do you take them every day?"),
+    (14, "patient", 55, "Sometimes I forget."),
+    (15, "doctor", 61, "Do you smoke?"),
+    (16, "patient", 64, "A few times a week."),
+    (17, "doctor", 68, "Okay. Any dyspnoea?"),
+    (18, "patient", 72, "Any what?"),
+    (19, "doctor", 75, "Sorry, let's move on. Does anyone in your family have heart problems?"),
+    (20, "patient", 80, "My father had a heart attack."),
+    (21, "doctor", 85, "Who do you live with?"),
+    (22, "patient", 88, "With my wife. She made me come, actually."),
+    (23, "doctor", 92, "Okay. Thank you, that's all for now."),
+]]
+
 DEMO_SESSIONS = [  # newest first; Maria and Klaus have no feedback in the design, only their category scores here
     {"id": "session-thomas-today", "patientName": "Thomas", "patientAge": 58, "role": "doctor",
      "subtitle": "Chest tightness", "isSubtitleHighlighted": False, "date": date(2026, 11, 28),

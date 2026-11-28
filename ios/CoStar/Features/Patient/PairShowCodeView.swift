@@ -6,8 +6,11 @@ struct PairShowCodeView: View {
     @Environment(PracticeSession.self) private var session
     @Environment(\.coStarService) private var service
 
-    @State private var code: PairingCode?
-    @State private var status: PairingStatus = .waiting
+    @State private var loadFailed = false
+
+    private var status: PairingStatus {
+        session.live?.peerJoined == true ? .joined : .waiting
+    }
 
     var body: some View {
         ScrollView {
@@ -17,15 +20,27 @@ struct PairShowCodeView: View {
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
 
-                if let code {
+                if let code = session.pairingCode {
                     PairingQRCode(code: code)
                     PairingCodeText(code: code)
+                } else if loadFailed {
+                    ContentUnavailableView {
+                        Label("Couldn't Create a Code", systemImage: "exclamationmark.triangle")
+                    } description: {
+                        Text("Check your connection and try again.")
+                    } actions: {
+                        Button("Try Again") {
+                            Task { await createSession() }
+                        }
+                    }
                 } else {
                     ProgressView()
                         .frame(height: 240)
                 }
 
-                PairingStatusLine(status: status)
+                if !loadFailed {
+                    PairingStatusLine(status: status)
+                }
             }
             .frame(maxWidth: .infinity)
             .padding()
@@ -52,12 +67,15 @@ struct PairShowCodeView: View {
                 AccessibilityNotification.Announcement("Doctor joined").post()
             }
         }
-        .task {
-            guard let code = try? await service.pairingCode() else { return }
-            self.code = code
-            for await status in service.pairingStatus(for: code) {
-                self.status = status
-            }
+        .task { await createSession() }
+    }
+
+    private func createSession() async {
+        loadFailed = false
+        do {
+            try await session.create(using: service)
+        } catch {
+            loadFailed = true
         }
     }
 }

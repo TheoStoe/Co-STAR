@@ -1,6 +1,6 @@
 import Foundation
 
-/// Offline `CoStarService` backed by `SampleData`; simulates pairing and live cues with timers.
+/// Offline `CoStarService` backed by `SampleData` for previews and tests; simulates pairing and live cues with timers.
 struct SampleCoStarService: CoStarService {
     var cueInterval: Duration = SampleData.cueInterval
     var pairingDelay: Duration = SampleData.pairingDelay
@@ -28,9 +28,21 @@ struct SampleCoStarService: CoStarService {
         SampleData.debriefTopics
     }
 
-    func pairingCode() async throws -> PairingCode {
-        SampleData.pairingCode
+    func createSession(role: Role, partner: PartnerKind, caseID: PatientCase.ID) async throws -> SessionStart {
+        let code = role == .patient ? SampleData.pairingCode : nil
+        return SessionStart(sessionID: SampleData.latestSessionID, code: code, patientCase: SampleData.thomas)
     }
+
+    func joinSession(code: PairingCode) async throws -> SessionStart {
+        guard code == SampleData.pairingCode else { throw CoStarServiceError.notFound }
+        return SessionStart(sessionID: SampleData.latestSessionID, code: nil, patientCase: SampleData.thomas)
+    }
+
+    func liveTransport(for sessionID: SessionID, role: Role) -> any LiveTransport {
+        SampleLiveTransport(role: role, service: self)
+    }
+
+    // MARK: Simulation, used by SampleLiveTransport
 
     func pairingStatus(for code: PairingCode) -> AsyncStream<PairingStatus> {
         let delay = pairingDelay

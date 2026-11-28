@@ -70,9 +70,12 @@ struct DebriefTopicToggleStyle: ToggleStyle {
     }
 }
 
-/// Large mic button with pulsing rings and a running "Listening · m:ss" status. Listening is simulated: no audio is recorded.
+/// Large mic button with pulsing rings and a running "Listening · m:ss" status.
 struct DebriefListeningControl: View {
-    @State private var isListening = true
+    @Binding var isListening: Bool
+    /// False on the patient's phone, which does not record and only reflects the state.
+    var isInteractive = true
+
     @State private var listenedSeconds = 0
 
     private let diameter: CGFloat = 112
@@ -95,6 +98,8 @@ struct DebriefListeningControl: View {
                 .sensoryFeedback(trigger: isListening) { _, listening in
                     listening ? .start : .stop
                 }
+                .allowsHitTesting(isInteractive)
+                .accessibilityHidden(!isInteractive)
             }
             // Room for the rings, which grow to 1.45x the circle.
             .padding(diameter * 0.22)

@@ -5,10 +5,8 @@ struct RoleBriefView: View {
     @Environment(AppRouter.self) private var router
     @Environment(PracticeSession.self) private var session
 
-    /// Whether answer keywords are whispered via AirPods during the live session; local until the service supports it.
-    @State private var whisperedCues = true
-
     var body: some View {
+        @Bindable var session = session
         let patientCase = session.patientCase
         List {
             RoleBriefHeader(patientCase: patientCase)
@@ -28,12 +26,13 @@ struct RoleBriefView: View {
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Toggle(isOn: $whisperedCues) {
-                    Label("AirPods Cues", systemImage: whisperedCues ? "headphones" : "headphones.slash")
+                // Whether answer keywords are whispered via AirPods during the live session; off = on screen only.
+                Toggle(isOn: $session.whispersCues) {
+                    Label("AirPods Cues", systemImage: session.whispersCues ? "headphones" : "headphones.slash")
                 }
                 .toggleStyle(.button)
                 .contentTransition(.symbolEffect(.replace))
-                .accessibilityValue(whisperedCues ? "On" : "Off")
+                .accessibilityValue(session.whispersCues ? "On" : "Off")
             }
         }
         .safeAreaBar(edge: .bottom) {

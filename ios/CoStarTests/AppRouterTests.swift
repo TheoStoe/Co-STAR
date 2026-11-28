@@ -24,10 +24,12 @@ struct AppRouterTests {
         router.startPatientJourney(with: SampleData.thomas)
         router.push(.pairShowCode)
         router.push(.feedback("x"))
-        let previous = router.session?.id
+        let previous = router.session
         router.practiseAgain(with: SampleData.thomas)
         #expect(router.path == [.caseIntro])
-        #expect(router.session?.id != previous)
+        // Ids come from the backend now, so a fresh journey is a new session object without an id yet.
+        #expect(router.session !== previous)
+        #expect(router.session?.id == nil)
     }
 
     @Test func popToRootClearsPath() {

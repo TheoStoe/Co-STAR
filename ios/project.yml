@@ -22,6 +22,15 @@ targets:
     platform: iOS
     sources:
       - path: CoStar
+    info:
+      path: CoStar/Info.plist
+      properties:
+        # Plain http and ws to the backend on localhost or the local network.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Co-Star connects to the practice server on your local network.
+        NSMicrophoneUsageDescription: Co-Star listens to the role-play and the debrief to give live cues, answer as the AI patient and score the session.
+        NSCameraUsageDescription: The camera scans your partner’s pairing code.
     settings:
       base:
         PRODUCT_NAME: CoStar

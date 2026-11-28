@@ -4,6 +4,10 @@ import SwiftUI
 struct CaseIntroView: View {
     @Environment(AppRouter.self) private var router
     @Environment(PracticeSession.self) private var session
+    @Environment(\.coStarService) private var service
+
+    @State private var isStarting = false
+    @State private var startFailed = false
 
     var body: some View {
         let patientCase = session.patientCase
@@ -23,14 +27,32 @@ struct CaseIntroView: View {
         .toolbarTitleDisplayMode(.inline)
         .safeAreaBar(edge: .bottom) {
             Button {
-                router.push(.doctorLive)
+                Task { await start() }
             } label: {
                 Text("Ready")
                     .frame(maxWidth: .infinity)
             }
             .primaryActionStyle()
             .controlSize(.large)
+            .disabled(isStarting)
             .padding(.horizontal)
+        }
+        .alert("Couldn’t Start", isPresented: $startFailed) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Check your connection and try again.")
+        }
+    }
+
+    /// With the AI patient the backend makes the session now; a partner session already exists from joining.
+    private func start() async {
+        isStarting = true
+        defer { isStarting = false }
+        do {
+            try await session.create(using: service)
+            router.push(.doctorLive)
+        } catch {
+            startFailed = true
         }
     }
 }
