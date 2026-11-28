@@ -43,20 +43,6 @@ struct JoinScanView: View {
         }
         .navigationTitle("Join a Partner")
         .toolbarTitleDisplayMode(.inline)
-        .safeAreaBar(edge: .bottom) {
-            Button {
-                router.push(.caseIntro)
-            } label: {
-                Text("Start")
-                    .frame(maxWidth: .infinity)
-            }
-            .primaryActionStyle()
-            .controlSize(.large)
-            .disabled(!isConnected)
-            // No 800 pt wide button on iPad; a no-op on iPhone.
-            .readableWidth(520)
-            .padding(.horizontal)
-        }
         .alert("Enter Code", isPresented: $isEnteringCode) {
             TextField("6-digit code", text: $code)
                 .keyboardType(.numberPad)
@@ -81,6 +67,8 @@ struct JoinScanView: View {
         .onChange(of: isConnected) {
             guard isConnected else { return }
             AccessibilityNotification.Announcement("Connected to \(session.patientCase.name)").post()
+            // Continues without a tap; the scan screen leaves the stack, so Back from the case goes to the Overview.
+            router.replace(with: [.caseIntro])
         }
         .animation(reduceMotion ? .easeInOut : .spring(duration: 0.35), value: isConnected)
         .sensoryFeedback(.success, trigger: isConnected) { _, connected in connected }
