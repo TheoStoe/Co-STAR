@@ -27,6 +27,8 @@ class Case:
     actor_brief: str = ""     # what the patient student sees, as text: the "briefing" of the cue LLM
     catalog: list[Entry] = field(default_factory=list)
     persona: str = ""         # extra acting rules for the AI patient
+    voice: str = ""           # Aura-2 voice of the AI patient; empty means the default voice
+    voice_speed: str = ""     # speaking rate for that voice; empty means the default rate
 
     @property
     def prepared_facts(self) -> list[str]:

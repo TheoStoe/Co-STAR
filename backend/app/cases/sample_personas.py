@@ -11,36 +11,42 @@ from app.cases import Case
 SAMPLES = Path(__file__).resolve().parents[2] / "eval" / "samples"
 
 # UI summaries of the supplied fictional histories, never copied from another patient.
+# "voice" and "speed": the Aura-2 voice of the AI patient, picked to fit sex, age and personality.
 PRESENTATION = {
     "s1-chest-pain-ryan": {
         "facts": ["Since 9 pm, after dinner", "Previous heart attacks"],
         "play": "Quiet, embarrassed", "tags": ["Shift worker", "Worried", "Evasive about drugs"],
         "pain": [("Since", "This evening"), ("Pain", "1/10 now"), ("Trigger", "Food, lying down")],
         "location": "Burning behind the breastbone", "spot": {"x": 100, "y": 138},
+        "voice": "aura-2-arcas-en", "speed": "1.0",
     },
     "s2-breathlessness-claudia": {
         "facts": ["Worse for two weeks", "Previous blood clots"],
         "play": "Anxious, short phrases", "tags": ["Teacher", "Mother of two", "Breathless at rest"],
         "pain": [("Since", "Worse for 2 weeks"), ("Breathing", "Even at rest"), ("Trigger", "A few metres")],
         "location": "Breathlessness, not chest pain", "spot": None,
+        "voice": "aura-2-juno-en", "speed": "0.9",
     },
     "s3-flank-pain-emily": {
         "facts": ["Urinary symptoms for two days", "Left flank pain since last night"],
         "play": "Chatty, sometimes embarrassed", "tags": ["Student", "Worried about exam", "Previous kidney stones"],
         "pain": [("Since", "Last night"), ("Pain", "6/10"), ("Trigger", "Movement")],
         "location": "Left flank below the ribs, towards the back", "spot": {"x": 125, "y": 195},
+        "voice": "aura-2-delia-en", "speed": "1.1",
     },
     "s4-abdominal-pain-daniel": {
         "facts": ["Since yesterday afternoon", "Pain through to the back"],
         "play": "In pain, impatient", "tags": ["Software developer", "Short answers", "Wants pain relief"],
         "pain": [("Since", "Yesterday"), ("Pain", "9/10"), ("Better", "Leaning forward")],
         "location": "Upper abdominal pain extending to the back", "spot": {"x": 100, "y": 180},
+        "voice": "aura-2-hermes-en", "speed": "1.05",
     },
     "s5-headache-margaret": {
         "facts": ["Sudden onset today", "Drooping right eyelid"],
         "play": "Frightened, quiet", "tags": ["Retired", "Gardener", "Needs plain language"],
         "pain": [("Since", "3 pm today"), ("Pain", "10/10"), ("Trigger", "Lifting compost")],
         "location": "Severe headache, initially at the back of the head", "spot": {"x": 100, "y": 36},
+        "voice": "aura-2-athena-en", "speed": "0.9",
     },
 }
 
@@ -89,5 +95,6 @@ def load_cases() -> list[Case]:
                             {"id": "next", "name": "What to change?", "category": "structure"}],
             situation=f"{source['name']}, {source['age']}, {source['chiefComplaint']}, at {source['setting']}",
             actor_brief=source["briefing"], persona="\n".join(personality),
+            voice=view["voice"], voice_speed=view["speed"],
         ))
     return cases
