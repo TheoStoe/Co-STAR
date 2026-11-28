@@ -40,20 +40,27 @@ private struct FeedbackTranscriptRow: View {
     let turn: TranscriptTurn
     let speakerName: String
 
+    /// Doctor on the right, patient on the left, like a chat.
+    private var isDoctor: Bool { turn.speaker == .doctor }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline) {
+        VStack(alignment: isDoctor ? .trailing : .leading, spacing: 4) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(speakerName)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(turn.speaker == .doctor ? .primary : .secondary)
-                Spacer()
+                    .font(.footnote.weight(.semibold))
                 Text(ElapsedTime.format(turn.seconds))
                     .font(.footnote)
                     .monospacedDigit()
-                    .foregroundStyle(.secondary)
             }
+            .foregroundStyle(.secondary)
             Text(turn.text)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .background(isDoctor ? AnyShapeStyle(.fill.secondary) : AnyShapeStyle(.fill.tertiary),
+                            in: .rect(cornerRadius: 18, style: .continuous))
         }
+        .padding(isDoctor ? .leading : .trailing, 48)
+        .frame(maxWidth: .infinity, alignment: isDoctor ? .trailing : .leading)
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
     }
