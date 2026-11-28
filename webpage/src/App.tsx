@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Headphones, Menu, MessageCircle, ScanLine, Users, X, ZoomIn } from 'lucide-react'
 import type { ReactNode } from 'react'
 const asset = (file: string) => `${import.meta.env.BASE_URL}images/${file}`
@@ -46,7 +46,7 @@ const screens = [
     title: <>Find your<br />practice partner.</>,
     description: 'One of you plays the doctor, the other the patient. Connect your phones with a scan or a code, then give the conversation your full attention.',
     features: ['QR code or six-digit pairing', 'A different view for each role', 'Live cues for the patient, without breaking character'],
-    note: 'No partner? Practise with an AI patient instead.',
+    note: 'Two phones. Two roles. One shared conversation.',
   },
   {
     name: 'Meaningful feedback',
@@ -58,15 +58,16 @@ const screens = [
     note: 'Progress you can put into practice.',
   },
 ]
-function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+function Reveal({ children, className = '', delay = 0, lift = false }: { children: ReactNode; className?: string; delay?: number; lift?: boolean }) {
   const reducedMotion = useReducedMotion()
   return (
     <motion.div
       className={className}
-      initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={lift && !reducedMotion ? { y: -5, transition: { duration: 0.25 } } : undefined}
+      transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -86,6 +87,27 @@ function Phone({ image, alt, className = '', eager = false }: { image: string; a
       <img src={asset(image)} alt={alt} width="804" height="1748" loading={eager ? 'eager' : 'lazy'} />
       <span className="phone-island" aria-hidden="true" />
     </div>
+  )
+}
+function HeroArtwork({ onOpen }: { onOpen: () => void }) {
+  const scene = useRef<HTMLDivElement>(null)
+  const reducedMotion = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: scene, offset: ['start start', 'end start'] })
+  const paintingY = useTransform(scrollYProgress, [0, 1], [0, 36])
+  const phoneY = useTransform(scrollYProgress, [0, 1], [0, -30])
+  return (
+    <Reveal className="hero-art" delay={0.12}>
+      <div ref={scene} className="hero-art-scene">
+        <motion.img className="hero-hands" style={{ y: reducedMotion ? 0 : paintingY, scale: reducedMotion ? 1 : 1.06 }} src={asset('hands.webp')} alt="" width="1401" height="1048" fetchPriority="high" />
+        <div className="hero-art-wash" />
+        <motion.div className="hero-phone-drift" style={{ y: reducedMotion ? 0 : phoneY }}>
+          <button className="hero-phone-button" onClick={onOpen} aria-label="Enlarge patient role brief screenshot">
+            <Phone image="role-brief.webp" alt={screens[2].alt} eager />
+          </button>
+        </motion.div>
+        <div className="art-signature">A little practice.<br /><em>A more human doctor.</em></div>
+      </div>
+    </Reveal>
   )
 }
 function TeamSection() {
@@ -182,7 +204,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [mobileMenu])
   const heroItem = {
-    hidden: reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 },
+    hidden: reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 },
     visible: { opacity: 1, y: 0, transition: { duration: reducedMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] as const } },
   }
   function selectTab(index: number) {
@@ -217,26 +239,19 @@ export default function App() {
         <section className="hero container" aria-labelledby="hero-title">
           <motion.div className="hero-copy" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reducedMotion ? 0 : 0.09 } } }}>
             <motion.h1 variants={heroItem} id="hero-title">Good medicine<br />starts with<br /><em>a conversation.</em></motion.h1>
-            <motion.p variants={heroItem} className="hero-description">Practise the human side of medicine.<br className="desktop-break" /> With a partner or an AI patient, turn what you know into conversations that care.</motion.p>
+            <motion.p variants={heroItem} className="hero-description">Practise the human side of medicine.<br className="desktop-break" /> With a practice partner, turn what you know into conversations that care.</motion.p>
             <motion.div variants={heroItem} className="hero-actions">
               <a className="button button-primary" href="#inside-app">Explore the app <ArrowRight size={18} /></a>
               <a className="text-link" href="#how-it-works">How it works <ArrowDown size={15} /></a>
             </motion.div>
             <motion.a variants={heroItem} className="hero-footnote" href={devpostUrl} target="_blank" rel="noreferrer"><span className="tiny-line" /> Developed for hackaTUM 2026 <ArrowUpRight size={12} /></motion.a>
           </motion.div>
-          <Reveal className="hero-art" delay={0.12}>
-            <img className="hero-hands" src={asset('hands.webp')} alt="" width="1401" height="1048" fetchPriority="high" />
-            <div className="hero-art-wash" />
-            <button className="hero-phone-button" onClick={() => setViewer(2)} aria-label="Enlarge patient role brief screenshot">
-              <Phone image="role-brief.webp" alt={screens[2].alt} eager />
-            </button>
-            <div className="art-signature">A little practice.<br /><em>A more human doctor.</em></div>
-          </Reveal>
+          <HeroArtwork onOpen={() => setViewer(2)} />
         </section>
         <div className="container principles" aria-label="Practice your way">
-          <div><Users size={19} strokeWidth={1.4} /><span>Learn <strong>together</strong></span></div>
-          <div><MessageCircle size={19} strokeWidth={1.4} /><span>Practise with an <strong>AI patient</strong></span></div>
-          <div><Headphones size={19} strokeWidth={1.4} /><span>Stay present with <strong>live cues</strong></span></div>
+          <Reveal lift><Users size={19} strokeWidth={1.4} /><span>Learn <strong>together</strong></span></Reveal>
+          <Reveal delay={0.07} lift><ScanLine size={19} strokeWidth={1.4} /><span>Step into <strong>your role</strong></span></Reveal>
+          <Reveal delay={0.14} lift><Headphones size={19} strokeWidth={1.4} /><span>Stay present with <strong>live cues</strong></span></Reveal>
         </div>
         <section className="workflow container section-space" id="how-it-works" aria-labelledby="workflow-title">
           <Reveal className="section-heading">
@@ -245,11 +260,11 @@ export default function App() {
           </Reveal>
           <div className="workflow-steps">
             {[
-              { number: '01', icon: <ScanLine size={22} strokeWidth={1.5} />, title: 'Choose a patient. Take a role.', copy: 'Pick a patient persona. One student plays the patient and reads the case brief; the other joins as the doctor using a QR code or six-digit code. On your own, choose an AI patient.' },
-              { number: '02', icon: <MessageCircle size={22} strokeWidth={1.5} />, title: 'Ask, listen, and respond.', copy: 'The doctor asks about symptoms and medical history. The patient answers in character, with optional live AirPods cues. In solo practice, the AI patient responds to your questions.' },
+              { number: '01', icon: <ScanLine size={22} strokeWidth={1.5} />, title: 'Choose a patient. Take a role.', copy: 'Pick a patient persona. One student plays the patient and reads the case brief; the other joins as the doctor using a QR code or six-digit code.' },
+              { number: '02', icon: <MessageCircle size={22} strokeWidth={1.5} />, title: 'Ask, listen, and respond.', copy: 'The doctor asks about symptoms and medical history. The patient answers in character, with optional live AirPods cues.' },
               { number: '03', icon: <ArrowUpRight size={23} strokeWidth={1.5} />, title: 'Debrief. See your feedback.', copy: 'After the conversation, reflect together. Review your history-taking and communication scores, strengths, and advice for next time. Your overview tracks progress across sessions.' },
             ].map((step, index) => (
-              <Reveal className="workflow-step" key={step.number} delay={index * 0.07}>
+              <Reveal className="workflow-step" key={step.number} delay={index * 0.09} lift>
                 <div className="step-top" aria-hidden="true">{step.icon}</div>
                 <h3>{step.title}</h3>
                 <p>{step.copy}</p>
@@ -292,8 +307,8 @@ export default function App() {
                 <motion.div
                   key={activeScreen}
                   className="screen-panel-inner"
-                  initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={reducedMotion ? false : { opacity: 0, x: 14, y: 6 }}
+                  animate={{ opacity: 1, x: 0, y: 0 }}
                   exit={{ opacity: 0, transition: { duration: reducedMotion ? 0 : 0.1 } }}
                   transition={{ duration: reducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >

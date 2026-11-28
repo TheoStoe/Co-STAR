@@ -32,7 +32,7 @@ npm run preview
 - `public/images/hands.webp`: the supplied hand artwork, also used in the iOS app.
 - `public/images/{overview,personas,role-brief,pairing,feedback}.webp`: real screenshots captured from the existing iPhone 17 Pro simulator on iOS 26.2. They show the app's seeded demonstration case, not real patient records. Screenshots are resized and losslessly compressed for web delivery; the interface is unmodified.
 
-The page describes partner practice, AI patient conversations, optional live AirPods cues, debriefing, and structured feedback from the app. It identifies Co-Star as developed for hackaTUM 2026 and links to the supplied Devpost project and GitHub source; there is no invented App Store or signup destination.
+The page describes partner practice, patient case briefs, optional live AirPods cues, debriefing, and structured feedback from the app. It identifies Co-Star as developed for hackaTUM 2026 and links to the supplied Devpost project and GitHub source; there is no invented App Store or signup destination.
 
 ## Verification
 
@@ -47,7 +47,7 @@ No API keys, cookies, analytics, external fonts, or backend connection are requi
 
 The visual language follows the app: near-white backgrounds, white rounded cards, black primary buttons, pill-shaped feature tabs, and bold sans-serif headings. Section headings stand on their own without numbered overlines. The original hand artwork and painted persona screenshots preserve the painting character; a small serif artwork caption is the only decorative type. The layout uses responsive web grids rather than copying an iOS screen. The origin section explicitly states that we developed Co-Star for hackaTUM 2026 and links to the supplied Devpost URL.
 
-Motion consists of a short staggered hero entrance, short one-time scroll reveals triggered as soon as a section enters the viewport (including tall photo sections), a sliding active-tab pill, a gentle screen crossfade, and a brief screenshot-viewer entrance. There are no continuously moving decorations or autoplay carousels. Both Framer Motion and CSS respect `prefers-reduced-motion`.
+Motion consists of a short staggered hero entrance, short one-time scroll reveals triggered as soon as a section enters the viewport (including tall photo sections), a sliding active-tab pill, a gentle screen transition with a short horizontal movement, and a brief screenshot-viewer entrance. There are no continuously moving decorations or autoplay carousels. The hero painting and phone move gently in opposite directions as the hero scrolls away. Feature cards lift slightly on hover, with matching arrow movement on links. Movement follows scrolling or interaction, with no repeating animation. Both Framer Motion and CSS respect `prefers-reduced-motion`.
 
 ## Team photo and links
 
