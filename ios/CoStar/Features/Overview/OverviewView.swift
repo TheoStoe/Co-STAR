@@ -287,8 +287,6 @@ private struct OverviewStartBar: View {
     let patientCase: PatientCase
     @Environment(AppRouter.self) private var router
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @State private var isChoosingPartner = false
-
     var body: some View {
         // Side by side does not fit at accessibility text sizes.
         let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
@@ -301,19 +299,13 @@ private struct OverviewStartBar: View {
                 }
                 .buttonStyle(.glass)
 
+                // Doctor always practises with a partner: straight to scanning their code.
                 Button {
-                    isChoosingPartner = true
+                    router.startDoctorJourney(partner: .partner, with: patientCase)
                 } label: {
                     Label("Doctor", systemImage: "stethoscope").frame(maxWidth: .infinity)
                 }
                 .primaryActionStyle()
-                .confirmationDialog("Start as Doctor", isPresented: $isChoosingPartner, titleVisibility: .visible) {
-                    ForEach(PartnerKind.allCases, id: \.self) { partner in
-                        Button(partner.overviewTitle) {
-                            router.startDoctorJourney(partner: partner, with: patientCase)
-                        }
-                    }
-                }
             }
             .controlSize(.large)
             .buttonBorderShape(.capsule)
@@ -330,15 +322,6 @@ extension PeriodKind {
         switch self {
         case .twoWeeks: "2 Weeks"
         case .sixMonths: "6 Months"
-        }
-    }
-}
-
-extension PartnerKind {
-    var overviewTitle: String {
-        switch self {
-        case .ai: "AI Patient"
-        case .partner: "Partner · Scan Code"
         }
     }
 }
