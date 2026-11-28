@@ -100,7 +100,6 @@ function TeamSection() {
           <img src={asset('team.webp')} width="1844" height="1240" loading="lazy" alt="The Co-Star team at hackaTUM 2026. From left to right: Simon Graeber, Theo Stoecker, Ron Autenrieb, and Anna Friedenberger." />
         </Reveal>
         <figcaption>
-          <p className="team-order">From left to right</p>
           <div className="team-grid">
             {team.map((member, index) => (
               <Reveal key={member.linkedin} delay={index * 0.07} className="team-member">
