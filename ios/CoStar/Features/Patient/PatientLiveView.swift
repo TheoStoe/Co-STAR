@@ -32,7 +32,7 @@ struct PatientLiveView: View {
                 case .pain: PainTab(
                     patientCase: patientCase,
                     askedAreas: askedAreas,
-                    currentArea: session.live?.cue.flatMap { PainArea(topic: $0.topic) }
+                    currentAreas: session.live?.cue.map { PainArea.areas(of: $0, in: patientCase) } ?? []
                 )
                 case .profile: ProfileTab(patientCase: patientCase)
                 }
@@ -64,8 +64,8 @@ struct PatientLiveView: View {
             .padding(.horizontal)
         }
         .onChange(of: session.live?.cue) { _, cue in
-            guard let cue, let area = PainArea(topic: cue.topic) else { return }
-            askedAreas.insert(area)
+            guard let cue else { return }
+            askedAreas.formUnion(PainArea.areas(of: cue, in: session.patientCase))
         }
         // A phone that reconnects takes the server's clock.
         .onChange(of: session.live?.liveSeconds) { _, seconds in
@@ -113,8 +113,8 @@ private extension View {
 private struct PainTab: View {
     let patientCase: PatientCase
     var askedAreas: Set<PainArea> = []
-    /// The area of the cue on screen now.
-    var currentArea: PainArea?
+    /// The areas of the cue on screen now.
+    var currentAreas: Set<PainArea> = []
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -124,7 +124,7 @@ private struct PainTab: View {
             ? AnyLayout(VStackLayout(spacing: 12))
             : AnyLayout(HStackLayout(spacing: 12))
         layout {
-            PainBodyFigure(isSpotBlinking: currentArea == .location, accessibilityDescription: patientCase.painLocation)
+            PainBodyFigure(isSpotBlinking: currentAreas.contains(.location), accessibilityDescription: patientCase.painLocation)
                 .frame(width: 116, height: 290)
                 .padding(.vertical, 10)
                 .padding(.horizontal, 14)
@@ -135,8 +135,8 @@ private struct PainTab: View {
                     let area = PainArea(factLabel: fact.label)
                     // A fact without a known area is always lit.
                     let isLit = area.map(askedAreas.contains) ?? true
-                    // Only the fact of the cue on screen gets the red border.
-                    let isCurrent = area != nil && area == currentArea
+                    // Only the facts of the cue on screen get the red border and tint.
+                    let isCurrent = area.map(currentAreas.contains) ?? false
                     VStack(alignment: .leading, spacing: 4) {
                         Label {
                             Text(fact.label)
@@ -156,9 +156,10 @@ private struct PainTab: View {
                     .padding(.horizontal, 16)
                     .padding(.vertical, 14)
                     .liveCard()
+                    .background(.red.opacity(isCurrent ? 0.14 : 0), in: .rect(cornerRadius: 22))
                     .overlay {
                         RoundedRectangle(cornerRadius: 22)
-                            .strokeBorder(.red.opacity(isCurrent ? 0.5 : 0), lineWidth: 2)
+                            .strokeBorder(.red.opacity(isCurrent ? 1 : 0), lineWidth: 4)
                     }
                     .scaleEffect(isLit || reduceMotion ? 1 : 0.97)
                     .animation(reduceMotion ? nil : .spring(duration: 0.5, bounce: 0.4), value: isLit)
@@ -378,10 +379,21 @@ enum PainArea: Hashable {
     init?(topic: String) {
         func has(_ parts: String...) -> Bool { CueSymbol.matches(topic, parts) }
         if has("where", "location", "spread", "radiat") { self = .location }
-        else if has("since", "how long", "how often", "when", "start") { self = .since }
+        else if has("since", "how long", "how often", "when", "start", "duration") { self = .since }
         else if has("how bad", "severity", "pain now", "scale") { self = .severity }
         else if has("trigger", "worse", "better", "stairs") { self = .trigger }
         else { return nil }
+    }
+
+    /// The areas a cue touches: the one its topic asks about, plus every fact whose value the answer names
+    /// ("2 weeks, stairs" → since and trigger).
+    static func areas(of cue: LiveCue, in patientCase: PatientCase) -> Set<PainArea> {
+        var areas = Set([PainArea(topic: cue.topic)].compactMap { $0 })
+        let answer = cue.keyword.lowercased()
+        for fact in patientCase.painFacts where answer.contains(fact.value.lowercased()) {
+            if let area = PainArea(factLabel: fact.label) { areas.insert(area) }
+        }
+        return areas
     }
 
     /// The area of a pain fact card by its label ("Since", "Pain", "Trigger").
