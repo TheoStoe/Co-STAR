@@ -31,7 +31,9 @@ Phases: `waiting` -> `live` -> `debrief` -> `finished`.
 All under `/v1`. Errors: `{"detail": "..."}` with 404 (unknown), 409 (conflict), 422 (bad input).
 
 - `GET /health` -> `{"ok": true}`
-- `GET /v1/cases/next` -> `PatientCase`
+- `GET /v1/cases/next` -> `PatientCase` (default).
+- `GET /v1/cases` -> `[PatientCase]`, selectable practice personas.
+- `GET /static/personas/{filename}` -> generated Renaissance painting; `portraitPath` is relative to the backend origin.
 - `POST /v1/sessions` body `{"role": "patient"|"doctor", "partner": "partner"|"ai", "caseId": "..."}`
   -> `{"sessionId": "...", "code": "482913" | null, "case": PatientCase}`.
   `role=patient` makes a partner session with a 6-digit code. `role=doctor, partner=ai` makes an AI session, `code` is null.
@@ -45,7 +47,7 @@ All under `/v1`. Errors: `{"detail": "..."}` with 404 (unknown), 409 (conflict),
 Shapes (same as the Swift structs, enums as their raw values):
 
 ```
-PatientCase   {id,name,age,initials,caseType,lengthMinutes,chiefComplaint,keyFacts[],playAs,
+PatientCase   {id,name,age,initials,portraitPath|null,painSpot:{x,y}|null,caseType,lengthMinutes,chiefComplaint,keyFacts[],playAs,
                background[{label,value}],howToAct[{behaviour,trait|null,level|null,isHidden}],
                reasonForVisit,painFacts[{label,value}],painLocation,profileTags[],liveCues[{topic,keyword}]}
 DebriefTopic  {id,name,category,isDone}
@@ -56,6 +58,8 @@ SessionSummary{id,patientName,patientAge,role,subtitle,isSubtitleHighlighted,poi
 Overview      {lastScore,maxScore,streakDays,periods[{kind,deltas[{category,from,to,max}]}],
                dailyPractice[{date:"YYYY-MM-DD",sessions}]}
 ```
+
+`portraitPath` is a backend-relative static image path. `painSpot` uses coordinates in the body diagram’s 200 × 500 viewBox; null means no pain marker. Both fields are optional for compatibility with earlier case payloads.
 
 `category`: history, empathy, structure, verbal, nonVerbal. `speaker`: doctor, patient (role-play turns only, `seconds` since `start_live`). `status`: ok, missed, skipped. `kind`: twoWeeks, sixMonths.
 Display strings come ready from the backend, quotes included (`“…”`).

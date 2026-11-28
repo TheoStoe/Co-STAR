@@ -5,6 +5,7 @@ struct PainBodyFigure: View {
     /// Pain spot centre and radius in viewBox units (centre of the chest).
     var spot = CGPoint(x: 100, y: 138)
     var spotRadius: CGFloat = 36
+    var showsSpot = true
     /// True while the doctor's question about the location is the cue: the spot blinks to draw the eye.
     var isSpotBlinking = false
     let accessibilityDescription: String
@@ -32,7 +33,7 @@ struct PainBodyFigure: View {
                         .frame(width: 9 * scale, height: 9 * scale)
                         .position(x: spot.x * scale, y: spot.y * scale)
                 }
-                .opacity(isBlinkOn ? 1 : 0.15)
+                .opacity(showsSpot ? (isBlinkOn ? 1 : 0.15) : 0)
                 .scaleEffect(isSpotBlinking && isBlinkOn ? 1.35 : 1, anchor: UnitPoint(x: spot.x / BodyOutline.viewBox.width, y: spot.y / BodyOutline.viewBox.height))
             }
         }

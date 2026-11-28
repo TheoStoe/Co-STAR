@@ -45,6 +45,11 @@ def health():
     return {"ok": True}
 
 
+@router.get("/v1/cases")
+def practice_cases():
+    return [case.public for case in _cases().CASES.values()]
+
+
 @router.get("/v1/cases/next")
 def next_case():
     cases = _cases()

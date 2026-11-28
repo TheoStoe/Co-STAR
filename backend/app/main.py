@@ -1,9 +1,11 @@
 """The FastAPI app: REST routes (core) and the WebSocket router (voice)."""
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app import rest
 
@@ -11,6 +13,7 @@ log = logging.getLogger("costar")
 
 app = FastAPI(title="Co-Star backend")
 app.include_router(rest.router)
+app.mount("/static", StaticFiles(directory=Path(__file__).resolve().parent.parent / "static", check_dir=False), name="static")
 
 try:
     from app.voice import router as voice_router

@@ -9,6 +9,8 @@ struct OverviewView: View {
     @State private var loadFailed = false
     @State private var period: PeriodKind = .sixMonths
     @State private var showsProfile = false
+    @State private var showsPersonaPicker = false
+    @AppStorage("practiceCaseID") private var selectedCaseID = ""
     @State private var scrollOffset: CGFloat = 0
 
     var body: some View {
@@ -59,6 +61,12 @@ struct OverviewView: View {
         .navigationTitle("Overview")
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                Button("Change Persona", systemImage: "person.2") {
+                    showsPersonaPicker = true
+                }
+                .disabled(content == nil)
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Profile", systemImage: "person.crop.circle") {
                     showsProfile = true
@@ -68,6 +76,13 @@ struct OverviewView: View {
         .sheet(isPresented: $showsProfile) {
             OverviewProfileSheet()
         }
+        .sheet(isPresented: $showsPersonaPicker) {
+            if let content {
+                PersonaPickerView(cases: content.cases, selectedID: selectedCase(in: content).id) { patientCase in
+                    selectedCaseID = patientCase.id
+                }
+            }
+        }
         .task { await load() }
     }
 
@@ -76,6 +91,28 @@ struct OverviewView: View {
             OverviewProgressSummary(overview: content.overview, period: $period)
                 .listRowSeparator(.hidden)
                 .listRowBackground(Color.clear)
+            HStack(spacing: 16) {
+                PatientPortraitView(patientCase: selectedCase(in: content), width: 72, height: 90)
+                VStack(alignment: .leading, spacing: 5) {
+                    Text("Next Practice")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Text(selectedCase(in: content).title)
+                        .font(.headline)
+                    Text(selectedCase(in: content).chiefComplaint)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Button("Change Persona", systemImage: "person.2") {
+                        showsPersonaPicker = true
+                    }
+                    .font(.subheadline)
+                    .buttonStyle(.borderless)
+                    .padding(.top, 4)
+                }
+            }
+            .padding(.vertical, 12)
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
             ListSectionLabel(title: "Sessions") {
                 // A route, not navigationDestination(isPresented:), which swallowed the rows' value links.
                 Button("See All") { router.push(.allSessions) }
@@ -96,8 +133,12 @@ struct OverviewView: View {
             scrollOffset = offset
         }
         .safeAreaBar(edge: .bottom) {
-            OverviewStartBar(patientCase: content.patientCase)
+            OverviewStartBar(patientCase: selectedCase(in: content))
         }
+    }
+
+    private func selectedCase(in content: OverviewContent) -> PatientCase {
+        content.cases.first { $0.id == selectedCaseID } ?? content.patientCase
     }
 
     private func load() async {
@@ -106,7 +147,8 @@ struct OverviewView: View {
             async let overview = service.overview()
             async let sessions = service.sessions()
             async let patientCase = service.practiceCase()
-            content = try await OverviewContent(overview: overview, sessions: sessions, patientCase: patientCase)
+            async let cases = service.practiceCases()
+            content = try await OverviewContent(overview: overview, sessions: sessions, patientCase: patientCase, cases: cases)
         } catch {
             loadFailed = true
         }
@@ -118,6 +160,7 @@ private struct OverviewContent {
     let overview: Overview
     let sessions: [SessionSummary]
     let patientCase: PatientCase
+    let cases: [PatientCase]
 }
 
 /// Score, period picker, heatmap and category chips form one block.

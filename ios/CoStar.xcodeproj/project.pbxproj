@@ -30,6 +30,7 @@
 		491E7FA887FD0D4D59DFF61B /* TagFlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0785FA6A112EE77527E9230D /* TagFlowLayout.swift */; };
 		4D0CA08CFF56CDCF9919DC18 /* PracticeSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BDAA1B9EFA3AF9EF4F2F534 /* PracticeSession.swift */; };
 		4ED5AA7BD1891EDE4480CC5F /* PrimaryActionStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E996F7916AFC049B1978C02 /* PrimaryActionStyle.swift */; };
+		4FF81656D2FF13EE5F3942A4 /* PersonaPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4154D384B30E00F21E9FBD6D /* PersonaPickerView.swift */; };
 		5075562A82C5217F1E3E1967 /* Logo.icon in Resources */ = {isa = PBXBuildFile; fileRef = E159AECF6B41283B0A56660D /* Logo.icon */; };
 		512DC6E4B3757C50D520650B /* Role.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BBF9D2A09FBD0574997F5F3 /* Role.swift */; };
 		520CD6FAA5E3145C737746B2 /* SessionSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8EA50F20CC43F963987AF65 /* SessionSummary.swift */; };
@@ -69,6 +70,7 @@
 		DBB750C02A06CB54BEA31AEE /* CoStarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 690267CFCAADFE1E4BC6F9B2 /* CoStarService.swift */; };
 		E1FCA05E0DC024451FACD2C6 /* Feedback.swift in Sources */ = {isa = PBXBuildFile; fileRef = 965716B4FCCEB02EF70840A4 /* Feedback.swift */; };
 		E2595845903CF6AB94D96E62 /* LiveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C9147F9C1125CD33E8F03C9 /* LiveTests.swift */; };
+		E598B33B0620B7ABBE6BA42A /* PatientPortraitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDDC1C67071747AC2CC960BF /* PatientPortraitView.swift */; };
 		EA9D0E923481231B91D31AF5 /* FeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0488F6A92A9D29EA375B93 /* FeedbackView.swift */; };
 		EB268F8C7BEF388970360872 /* SampleLiveTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48C6C538E20A56C457DDF560 /* SampleLiveTransport.swift */; };
 		FA82055253A5E6A4EE617DB0 /* ScanViewfinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3E0AFA0E2D65794E0E68772 /* ScanViewfinder.swift */; };
@@ -104,6 +106,7 @@
 		3BBD3E047A1F224467A1D032 /* FeedbackSummaryCards.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackSummaryCards.swift; sourceTree = "<group>"; };
 		3E996F7916AFC049B1978C02 /* PrimaryActionStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryActionStyle.swift; sourceTree = "<group>"; };
 		3EBD3A3896B869832AB3825D /* QRCameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCameraView.swift; sourceTree = "<group>"; };
+		4154D384B30E00F21E9FBD6D /* PersonaPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonaPickerView.swift; sourceTree = "<group>"; };
 		42CF6776FC8B18A33FA4C707 /* PairShowCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairShowCodeView.swift; sourceTree = "<group>"; };
 		48C6C538E20A56C457DDF560 /* SampleLiveTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleLiveTransport.swift; sourceTree = "<group>"; };
 		4B95F18EC4238272C762443E /* ListSectionLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListSectionLabel.swift; sourceTree = "<group>"; };
@@ -144,6 +147,7 @@
 		C3E0AFA0E2D65794E0E68772 /* ScanViewfinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanViewfinder.swift; sourceTree = "<group>"; };
 		C717936B8BF4BDE59F570E71 /* PairingQRCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingQRCode.swift; sourceTree = "<group>"; };
 		CA8B5DEE732868753B0E2945 /* PreviewSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewSupport.swift; sourceTree = "<group>"; };
+		CDDC1C67071747AC2CC960BF /* PatientPortraitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PatientPortraitView.swift; sourceTree = "<group>"; };
 		D365824F1904A73E85487C03 /* SampleDataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDataTests.swift; sourceTree = "<group>"; };
 		D6C592CF09C2684F1F65371A /* AppRouterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouterTests.swift; sourceTree = "<group>"; };
 		D8EA50F20CC43F963987AF65 /* SessionSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSummary.swift; sourceTree = "<group>"; };
@@ -275,6 +279,7 @@
 				4B95F18EC4238272C762443E /* ListSectionLabel.swift */,
 				A292879FA8B653D45982C34A /* LiveDot.swift */,
 				E0C7487BF4DCD693EA0658CD /* MicrophoneUnavailableNote.swift */,
+				CDDC1C67071747AC2CC960BF /* PatientPortraitView.swift */,
 				3E996F7916AFC049B1978C02 /* PrimaryActionStyle.swift */,
 				33B30B8B1E238E902C22DD4D /* PulsingRings.swift */,
 			);
@@ -290,6 +295,7 @@
 				93D4A79694C97A2BF941E245 /* OverviewScoreHeader.swift */,
 				67C2D827FAE28C8F704423D8 /* OverviewSessionRow.swift */,
 				7EA18048A43728CC49DE0D9E /* OverviewView.swift */,
+				4154D384B30E00F21E9FBD6D /* PersonaPickerView.swift */,
 			);
 			path = Overview;
 			sourceTree = "<group>";
@@ -489,6 +495,8 @@
 				CE1188C7E43DC5EE615E1F0B /* PairingQRCode.swift in Sources */,
 				25D5029E916AE93AA1B19549 /* PatientCase.swift in Sources */,
 				B6DAC5E1B084BA0526118637 /* PatientLiveView.swift in Sources */,
+				E598B33B0620B7ABBE6BA42A /* PatientPortraitView.swift in Sources */,
+				4FF81656D2FF13EE5F3942A4 /* PersonaPickerView.swift in Sources */,
 				4D0CA08CFF56CDCF9919DC18 /* PracticeSession.swift in Sources */,
 				62E59F604E38994115C19BF0 /* PreviewSupport.swift in Sources */,
 				4ED5AA7BD1891EDE4480CC5F /* PrimaryActionStyle.swift in Sources */,

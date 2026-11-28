@@ -50,7 +50,7 @@ struct RoleBriefView: View {
     }
 }
 
-/// Photo placeholder next to the name and the key facts; stacks vertically at accessibility text sizes.
+/// Painted portrait next to the name and the key facts; stacks vertically at accessibility text sizes.
 private struct RoleBriefHeader: View {
     let patientCase: PatientCase
 
@@ -61,14 +61,7 @@ private struct RoleBriefHeader: View {
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 16))
             : AnyLayout(HStackLayout(alignment: .top, spacing: 16))
         layout {
-            RoundedRectangle(cornerRadius: 26)
-                .fill(.fill.tertiary)
-                .frame(width: 120, height: 150)
-                .overlay {
-                    Image(systemName: "photo")
-                        .font(.title)
-                        .foregroundStyle(.tertiary)
-                }
+            PatientPortraitView(patientCase: patientCase)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 8) {

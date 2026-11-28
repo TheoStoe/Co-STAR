@@ -23,6 +23,9 @@ struct PatientCase: Sendable, Hashable, Identifiable, Codable {
     let painLocation: String
     let profileTags: [String]
     let liveCues: [LiveCue]
+    /// Relative to the backend origin, so it also works on a physical iPhone.
+    var portraitPath: String? = nil
+    var painSpot: PainSpot? = nil
 
     /// "Thomas, 58"
     var title: String { "\(name), \(age)" }
@@ -79,4 +82,9 @@ enum TraitLevel: String, Sendable, Hashable, CaseIterable, Codable {
         case .high: 4
         }
     }
+}
+
+struct PainSpot: Sendable, Hashable, Codable {
+    let x: Double
+    let y: Double
 }

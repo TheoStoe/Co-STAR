@@ -39,6 +39,10 @@ from app.cases import thomas  # noqa: E402  (needs Case and Entry above)
 CASES: dict[str, Case] = {thomas.CASE.id: thomas.CASE}
 DEFAULT_CASE_ID: str = thomas.CASE.id
 
+from app.cases.sample_personas import load_cases  # noqa: E402
+
+CASES.update((case.id, case) for case in load_cases())
+
 
 def get_case(case_id: str) -> Case:
     return CASES[case_id]

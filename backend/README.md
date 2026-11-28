@@ -78,3 +78,9 @@ flowchart LR
 - Overview period deltas: per category, the average score of the sessions in the first third of the period
   (2 weeks or 6 months) against the latest session. With only the demo history, the SampleData numbers are returned
   as stored.
+
+## Practice personas and portraits
+
+`GET /v1/cases` lists Thomas and the five patients from `eval/samples/`. The iOS Overview's **Change Persona** picker selects the case for the next patient or AI-doctor practice session and remembers the choice. A doctor joining a partner uses the partner's case.
+
+Generated full-body paintings are served from `static/personas/` using the `portraitPath` returned with each case. Images are pre-generated, so loading a portrait does not need an OpenAI key or make a generation request. See [the persona notes](../docs/personas/README.md) for the prompts and asset details, and [the evaluation README](eval/README.md) for the sample histories' source attribution.

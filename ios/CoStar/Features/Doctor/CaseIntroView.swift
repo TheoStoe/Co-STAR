@@ -57,23 +57,14 @@ struct CaseIntroView: View {
     }
 }
 
-/// Photo placeholder beside the name, with the case length as a non-interactive chip.
+/// Painted portrait beside the name, with the case length as a non-interactive chip.
 private struct PatientHeader: View {
     let patientCase: PatientCase
 
     var body: some View {
         HStack(spacing: 16) {
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .fill(.fill.tertiary)
-                .frame(width: 120, height: 150)
-                .overlay {
-                    Image(systemName: "photo")
-                        .font(.title)
-                        .foregroundStyle(.tertiary)
-                }
-                .accessibilityElement()
-                .accessibilityLabel("Patient photo placeholder")
-                .accessibilityAddTraits(.isImage)
+            PatientPortraitView(patientCase: patientCase)
+
             VStack(alignment: .leading, spacing: 10) {
                 Text(patientCase.title)
                     .font(.largeTitle.bold())

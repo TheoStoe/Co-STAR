@@ -124,7 +124,12 @@ private struct PainTab: View {
             ? AnyLayout(VStackLayout(spacing: 12))
             : AnyLayout(HStackLayout(spacing: 12))
         layout {
-            PainBodyFigure(isSpotBlinking: currentAreas.contains(.location), accessibilityDescription: patientCase.painLocation)
+            PainBodyFigure(
+                spot: CGPoint(x: patientCase.painSpot?.x ?? 100, y: patientCase.painSpot?.y ?? 138),
+                showsSpot: patientCase.painSpot != nil || patientCase.id == SampleData.thomas.id,
+                isSpotBlinking: currentAreas.contains(.location),
+                accessibilityDescription: patientCase.painLocation
+            )
                 .frame(width: 116, height: 290)
                 .padding(.vertical, 10)
                 .padding(.horizontal, 14)
@@ -179,6 +184,9 @@ private struct ProfileTab: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            PatientPortraitView(patientCase: patientCase, width: 160, height: 200)
+                .frame(maxWidth: .infinity)
+
             VStack(alignment: .leading, spacing: 2) {
                 Text("Play as")
                     .font(.footnote)
@@ -207,7 +215,7 @@ private struct ProfileTab: View {
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .accessibilityAddTraits(.isHeader)
-                ForEach(patientCase.howToAct.filter { $0.trait != nil }) { cue in
+                ForEach(patientCase.howToAct) { cue in
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Text(cue.behaviour)
                             .font(.callout.weight(.semibold))
