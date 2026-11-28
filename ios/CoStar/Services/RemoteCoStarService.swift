@@ -7,6 +7,7 @@ struct RemoteCoStarService: CoStarService {
     let baseURL: URL
     /// This phone's random id; the backend has no accounts.
     let deviceID: String
+    var password: String?
     var urlSession: URLSession = .shared
     var pollInterval: Duration = .milliseconds(1_500)
     var scoringTimeout: Duration = .seconds(90)
@@ -76,7 +77,7 @@ struct RemoteCoStarService: CoStarService {
     }
 
     func liveTransport(for sessionID: SessionID, role: Role) -> any LiveTransport {
-        WebSocketTransport(url: webSocketURL(for: sessionID, role: role))
+        WebSocketTransport(url: webSocketURL(for: sessionID, role: role), authorization: password.map(Self.authorizationHeader))
     }
 
     func webSocketURL(for sessionID: SessionID, role: Role) -> URL {
@@ -84,6 +85,17 @@ struct RemoteCoStarService: CoStarService {
         components.scheme = components.scheme == "https" ? "wss" : "ws"
         components.queryItems = [URLQueryItem(name: "device", value: deviceID), URLQueryItem(name: "role", value: role.rawValue)]
         return components.url!
+    }
+
+    /// UTF-8 Basic auth supports the shared tester password without putting it in a URL.
+    static func authorizationHeader(password: String) -> String {
+        "Basic " + Data("tester:\(password)".utf8).base64EncodedString()
+    }
+
+    func verifyAccess(password: String) async throws {
+        var request = request(path: "v1/auth")
+        request.setValue(Self.authorizationHeader(password: password), forHTTPHeaderField: "Authorization")
+        _ = try await send(request)
     }
 
     // MARK: HTTP
@@ -105,6 +117,7 @@ struct RemoteCoStarService: CoStarService {
     private func request(path: String) -> URLRequest {
         var request = URLRequest(url: baseURL.appending(path: path))
         request.setValue(deviceID, forHTTPHeaderField: "X-Device-ID")
+        if let password { request.setValue(Self.authorizationHeader(password: password), forHTTPHeaderField: "Authorization") }
         request.timeoutInterval = 15
         return request
     }

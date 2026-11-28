@@ -2,6 +2,14 @@
 
 The iOS app and the backend are built against this file. Change it first, then the code.
 
+## Tester access
+
+All `/v1` HTTP requests and WebSocket handshakes require `Authorization: Basic <base64(UTF-8("tester:" + password))>` over HTTPS/WSS. The shared password is configured only as `COSTAR_TEST_PASSWORD` in the server environment. Device IDs still identify the phone; they do not grant access.
+
+`GET /v1/auth` validates the password and returns `{"ok":true}`. Invalid or missing credentials return HTTP 401, repeated failures return 429 with `Retry-After`, and a missing server password fails closed with 503. WebSocket authentication is checked before accepting the connection. API docs require the same access. The landing page, `/health`, and fictional static portraits remain public.
+
+The iOS app asks for the password, verifies it, then saves it in device-only Keychain storage per backend origin. On later launches it validates saved access automatically. A rejected password returns to the prompt; connection failures retain saved access for a retry. No password is embedded in the app or put in URL query parameters.
+
 ## 1. Overview
 
 - One Python service (FastAPI, uvicorn, SQLite), started with `backend/.venv/bin/python -m app` on `0.0.0.0:8100`.

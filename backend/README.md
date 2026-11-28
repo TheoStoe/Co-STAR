@@ -12,7 +12,9 @@ cd backend
 cp .env.example .env   # then fill in the keys
 ```
 
-Keys in `.env`: `DEEPGRAM_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `CEREBRAS_API_KEY` (optional).
+Set `COSTAR_TEST_PASSWORD` in `.env` to enable tester access (required, including for local development). The app asks for this password on first launch and saves it in the device Keychain. All `/v1` requests and WebSocket handshakes require the UTF-8 Basic authorization header; `/health` stays public.
+
+Provider keys in `.env`: `DEEPGRAM_API_KEY`, `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `CEREBRAS_API_KEY` (optional).
 They are re-read on use, so a key added later works without a restart.
 
 ## Run

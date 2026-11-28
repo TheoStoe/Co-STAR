@@ -68,3 +68,13 @@ The app defaults to `https://co-star.tech` and derives secure WebSocket and port
 - All four provider keys authenticated from the VM. A short live AI session streamed a synthesized doctor's question through STT, the AI patient, and TTS, then completed and returned feedback. This short session exercises the insufficient-conversation feedback path, not a full clinical scoring evaluation.
 - Partner session creation and joining worked over HTTPS. Both configured Claude scoring models accepted small real inference requests.
 - Certificate renewal dry-run passed; the backend is private on localhost behind nginx, and credentials remain on the VM.
+
+## Shared tester access
+
+`COSTAR_TEST_PASSWORD` is configured only in `/etc/costar/backend.env`. The app requests it on first launch and stores it in device-only Keychain storage, separated by backend URL. Later launches validate saved access automatically. Do not put the actual password in Git, launch arguments, URLs, or the website.
+
+To change the testing password, edit the environment file and restart `costar-backend`. Previously stored passwords will be rejected and testers can enter the replacement. HTTP API and WebSocket access is protected; the landing page, health check, and fictional portrait assets remain public. An empty password blocks API access rather than opening it. Failed authentication is limited to ten attempts per client IP per minute. Configure only one backend worker while the limiter and live rooms are in memory.
+
+For a command-line API request, supply Basic credentials with username `tester` and the shared password, over HTTPS. The non-ASCII password uses UTF-8 before Base64 encoding. `/v1/auth` is the access check. API docs use the same authentication.
+
+Authentication validation: 67 backend tests and 70 iOS unit tests passed. A signed simulator UI check verified the first-launch prompt, incorrect-password message, successful unlock, Keychain persistence, and automatic unlock after terminating and relaunching. Simulator UI builds use normal ad-hoc signing (`CODE_SIGN_IDENTITY=-`); disabling code signing strips the application identifier that simulator Keychain requires.

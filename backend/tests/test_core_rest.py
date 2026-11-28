@@ -1,3 +1,4 @@
+from auth_helpers import AUTH_HEADERS
 import pytest
 from fastapi.testclient import TestClient
 
@@ -8,7 +9,7 @@ from test_core_store import env, feedback_for  # noqa: F401  (env is a fixture)
 
 @pytest.fixture
 def client(env):
-    with TestClient(app) as c:
+    with TestClient(app, headers=AUTH_HEADERS) as c:
         yield c
 
 

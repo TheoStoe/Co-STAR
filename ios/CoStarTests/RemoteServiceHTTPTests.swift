@@ -23,6 +23,32 @@ struct RemoteServiceHTTPTests {
      "summary":"","strength":"","nextTime":"","changeSinceLast":0,"sources":[],"transcript":[]}
     """
 
+    @Test func accessCheckUsesPasswordHeaderWithoutPuttingItInURL() async throws {
+        let service = service(responses: [(200, #"{"ok":true}"#)])
+        try await service.verifyAccess(password: "test-only-pässword")
+        let request = try #require(StubProtocol.requests.withLock { $0.first })
+        #expect(request.url?.path == "/v1/auth")
+        #expect(request.url?.query == nil)
+        #expect(request.value(forHTTPHeaderField: "Authorization") == RemoteCoStarService.authorizationHeader(password: "test-only-pässword"))
+    }
+
+    @Test func authenticatedAPICarriesSavedPassword() async throws {
+        var service = service(responses: [(200, "[\(RemoteDecodingTests.caseJSON)]")])
+        service.password = "test-only-pässword"
+        _ = try await service.practiceCases()
+        let request = try #require(StubProtocol.requests.withLock { $0.first })
+        #expect(request.value(forHTTPHeaderField: "Authorization") == RemoteCoStarService.authorizationHeader(password: "test-only-pässword"))
+        let encoded = try #require(request.value(forHTTPHeaderField: "Authorization")?.split(separator: " ").last)
+        #expect(Data(base64Encoded: String(encoded)).flatMap { String(data: $0, encoding: .utf8) } == "tester:test-only-pässword")
+    }
+
+    @Test func wrongTesterPasswordIsRejected() async {
+        let service = service(responses: [(401, #"{"detail":"Testing password required."}"#)])
+        await #expect(throws: CoStarServiceError.badStatus(401)) {
+            try await service.verifyAccess(password: "wrong")
+        }
+    }
+
     @Test func personaListUsesBackendEndpoint() async throws {
         let service = service(responses: [(200, "[\(RemoteDecodingTests.caseJSON)]")])
         let cases = try await service.practiceCases()

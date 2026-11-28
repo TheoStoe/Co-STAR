@@ -9,6 +9,7 @@ Builds speech with macOS `say` + ffmpeg in backend/test_audio/, connects like th
 Turns and cues are read back from the store (same database as the server), latency rows from logs/latency.jsonl.
 """
 import argparse
+import base64
 import array
 import asyncio
 import hashlib
@@ -29,8 +30,16 @@ from websockets.exceptions import ConnectionClosed
 
 BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
-from app import store  # noqa: E402  (reads the server's database)
+from app import config, store  # noqa: E402  (reads the server's database)
 from app.cases import DEFAULT_CASE_ID, get_case  # noqa: E402
+
+def auth_headers() -> dict[str, str]:
+    password = config.key("COSTAR_TEST_PASSWORD")
+    if not password:
+        raise RuntimeError("Set COSTAR_TEST_PASSWORD before running the voice checks.")
+    encoded = base64.b64encode(("tester:" + password).encode("utf-8")).decode("ascii")
+    return {"Authorization": "Basic " + encoded}
+
 
 AUDIO_DIR = BACKEND / "test_audio"
 LOG_FILE = BACKEND / "logs" / "latency.jsonl"
@@ -172,7 +181,7 @@ class Phone:
         return [m for _, m in self.msgs if m.get("type") == kind]
 
     async def run(self, url: str):
-        async with connect(url, max_size=None) as ws:
+        async with connect(url, additional_headers=auth_headers(), max_size=None) as ws:
             self.ws = ws
             try:
                 async for raw in ws:
@@ -487,7 +496,7 @@ async def main():
     ap.add_argument("mode", choices=["partner", "ai", "debrief"])
     ap.add_argument("--url", default="http://localhost:8100")
     args = ap.parse_args()
-    async with httpx.AsyncClient(timeout=10) as http:
+    async with httpx.AsyncClient(timeout=10, headers=auth_headers()) as http:
         try:
             (await http.get(f"{args.url}/health")).raise_for_status()
         except httpx.HTTPError as e:

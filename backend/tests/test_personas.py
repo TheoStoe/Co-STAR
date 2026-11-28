@@ -1,3 +1,4 @@
+from auth_helpers import AUTH_HEADERS
 import json
 from pathlib import Path
 
@@ -25,7 +26,7 @@ def test_all_existing_sample_patients_are_available_with_original_histories():
 
 def test_case_selection_is_used_when_creating_a_session(monkeypatch, tmp_path):
     monkeypatch.setenv("COSTAR_DB", str(tmp_path / "personas.db"))
-    with TestClient(app) as client:
+    with TestClient(app, headers=AUTH_HEADERS) as client:
         listed = client.get("/v1/cases")
         assert listed.status_code == 200
         assert {case["id"] for case in listed.json()} == set(CASES)
@@ -42,7 +43,7 @@ def test_case_selection_is_used_when_creating_a_session(monkeypatch, tmp_path):
 
 
 def test_each_persona_has_a_served_portrait():
-    with TestClient(app) as client:
+    with TestClient(app, headers=AUTH_HEADERS) as client:
         for case in CASES.values():
             response = client.get(case.public["portraitPath"])
             assert response.status_code == 200

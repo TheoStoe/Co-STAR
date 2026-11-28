@@ -6,8 +6,7 @@ struct CoStarApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(\.coStarService, service)
+            TesterAccessView(service: service)
         }
     }
 }

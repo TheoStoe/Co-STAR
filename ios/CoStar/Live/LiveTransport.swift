@@ -21,14 +21,16 @@ protocol LiveTransport: Sendable {
 /// The WebSocket of API.md §4 with reconnect. Sends go through one queue so audio frames keep their order.
 final class WebSocketTransport: LiveTransport {
     private let url: URL
+    private let authorization: String?
     private let urlSession: URLSession
     private let outgoing: AsyncStream<URLSessionWebSocketTask.Message>
     private let outgoingContinuation: AsyncStream<URLSessionWebSocketTask.Message>.Continuation
     private let socket = Mutex<URLSessionWebSocketTask?>(nil)
     private let reconnectDelay: Duration
 
-    init(url: URL, urlSession: URLSession = .shared, reconnectDelay: Duration = .seconds(1)) {
+    init(url: URL, authorization: String? = nil, urlSession: URLSession = .shared, reconnectDelay: Duration = .seconds(1)) {
         self.url = url
+        self.authorization = authorization
         self.urlSession = urlSession
         self.reconnectDelay = reconnectDelay
         // Old audio is worthless after a stall, so only a few seconds are kept.
@@ -39,7 +41,9 @@ final class WebSocketTransport: LiveTransport {
         AsyncStream { continuation in
             let receiving = Task {
                 while !Task.isCancelled {
-                    let task = urlSession.webSocketTask(with: url)
+                    var request = URLRequest(url: url)
+                    if let authorization { request.setValue(authorization, forHTTPHeaderField: "Authorization") }
+                    let task = urlSession.webSocketTask(with: request)
                     socket.withLock { $0 = task }
                     task.resume()
                     do {

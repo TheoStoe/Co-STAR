@@ -8,10 +8,13 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app import rest
+from app.auth import AuthenticationMiddleware, router as auth_router
 
 log = logging.getLogger("costar")
 
 app = FastAPI(title="Co-Star backend")
+app.add_middleware(AuthenticationMiddleware)
+app.include_router(auth_router)
 app.include_router(rest.router)
 app.mount("/static", StaticFiles(directory=Path(__file__).resolve().parent.parent / "static", check_dir=False), name="static")
 
