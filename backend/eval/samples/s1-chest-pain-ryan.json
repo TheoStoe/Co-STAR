@@ -1,0 +1,403 @@
+{
+  "id": "s1-chest-pain-ryan",
+  "title": "Burning behind the breastbone",
+  "language": "en",
+  "source": {
+    "dataset": "harishnair04/mtsamples",
+    "url": "https://huggingface.co/datasets/harishnair04/mtsamples",
+    "row": 4809,
+    "sampleName": "ER Report - Chest Pain",
+    "specialty": "Cardiovascular / Pulmonary",
+    "license": "Hugging Face tag apache-2.0, set by the uploader. The source site mtsamples.com grants no licence and calls the samples “for reference purpose only”. Only facts were taken over; the text is new.",
+    "kept": [
+      "20, male",
+      "two heart attacks, both after amphetamine use",
+      "no amphetamine for 4–5 months, according to the patient",
+      "chest pain since the evening: central, burning, a few seconds each",
+      "own nitroglycerin without relief, so he got worried",
+      "now 1/10",
+      "no shortness of breath, no dizziness",
+      "feels unlike his heart attacks",
+      "no allergies",
+      "regular medication: nitroglycerin as needed only"
+    ],
+    "adapted": [
+      "heart attacks “February 1995” → “two years ago, in February”",
+      "nitroglycerin tablet → GTN spray",
+      "name, UK A&E setting"
+    ],
+    "added": [
+      "trigger food and lying down, acid reflux (fits the source's discharge diagnosis of reflux)",
+      "pain 5/10 at first",
+      "symptoms of the earlier heart attacks",
+      "smoking, alcohol, energy drinks",
+      "systems review",
+      "family",
+      "work and home",
+      "worry"
+    ]
+  },
+  "case": {
+    "name": "Ryan Doyle",
+    "age": 20,
+    "sex": "m",
+    "setting": "A&E, 11:40 pm",
+    "chiefComplaint": "Burning chest pain",
+    "openingLine": "“I've got this burning in my chest. I've had two heart attacks before, so I thought I'd better come in.”",
+    "briefing": "PATIENT BRIEFING: Ryan Doyle, 20, burning chest pain\n\nSituation\nYou are Ryan Doyle, 20. It is nearly midnight and you have come to A&E on your own. Since about 9 pm you keep getting a burning feeling in the middle of your chest. You took one puff of your GTN spray; it did nothing, and that scared you.\nOpening line: \"I've got this burning in my chest. I've had two heart attacks before, so I thought I'd better come in.\"\n\nThe pain\n- Where: middle of the chest, behind the breastbone. Does not spread anywhere.\n- Feels like: burning. Not pressure, not sharp.\n- Since: about 9 pm, after dinner (a kebab and two energy drinks). Each time it lasts only a few seconds; five or six times since.\n- How bad: 5 out of 10 at first, now 1 out of 10.\n- Worse: lying on the sofa, after eating. Better: sitting up. Walking or stairs change nothing.\n- Only if asked: for a few weeks you have often had acid coming up after meals.\n- No breathlessness, no dizziness, no racing heart, no sweating, no nausea.\n- Different from the heart attacks: back then it was a pressure, \"like someone sitting on me\", and your left arm went numb.\n\nHealth\n- Two heart attacks two years ago, in February, three weeks apart. Both after taking amphetamine (\"speed\").\n- No other illnesses, no operations. Allergies: none.\n\nMedication\n- Only GTN spray when needed.\n\nHabits\n- Amphetamine: first you say \"not for ages\". If asked calmly and without blame: last time four or five months ago, at a party. No other drugs.\n- Smoking: ten cigarettes a day since you were 15.\n- Alcohol: a few pints at the weekend. Energy drinks: two or three a day.\n\nSystems\n- Appetite fine, weight stable, no fever. Sleep poor because of shift work. Bowels and water normal.\n\nFamily and home\n- Dad: high blood pressure. No heart attacks in the family.\n- Warehouse worker on shifts. Shares a flat with two mates.\n\nPersonality\n- Quiet, a bit embarrassed. Evasive about drugs; honest if asked without blame.\n- Worry: \"That it's my heart again. I'm only twenty.\"",
+    "checklist": [
+      "Location",
+      "Character",
+      "Severity",
+      "Onset",
+      "Duration, course",
+      "Radiation",
+      "Trigger",
+      "Food, posture",
+      "Associated symptoms",
+      "Heartburn",
+      "Past heart attacks",
+      "Conditions",
+      "Medication",
+      "Allergies",
+      "Drugs",
+      "Smoking",
+      "Alcohol",
+      "Systems review",
+      "Family",
+      "Work, home",
+      "Worries"
+    ]
+  },
+  "student": {
+    "name": "Tim",
+    "year": "3rd year",
+    "partner": "ai",
+    "persona": "Confident and quick, just back from a placement in A&E. Knows the pain questions well, but mostly asks closed or leading questions, often asks several things at once, settles on a diagnosis early and reassures too soon.",
+    "traits": [
+      "confident",
+      "closed questions",
+      "leading questions",
+      "early diagnosis"
+    ]
+  },
+  "session": {
+    "partner": "ai",
+    "lengthSeconds": 222,
+    "timing": "synthetic: speaking rate and pauses per persona"
+  },
+  "transcript": [
+    {
+      "id": 0,
+      "speaker": "doctor",
+      "seconds": 0,
+      "text": "Hi, I'm Tim, a medical student. You've got chest pain, right?"
+    },
+    {
+      "id": 1,
+      "speaker": "patient",
+      "seconds": 5,
+      "text": "Yeah. Well, a sort of burning here in my chest. I've had two heart attacks before, so I thought I'd better come in."
+    },
+    {
+      "id": 2,
+      "speaker": "doctor",
+      "seconds": 15,
+      "text": "Two heart attacks? At twenty? When was that?"
+    },
+    {
+      "id": 3,
+      "speaker": "patient",
+      "seconds": 19,
+      "text": "Two years ago. Both in February, one after the other."
+    },
+    {
+      "id": 4,
+      "speaker": "doctor",
+      "seconds": 24,
+      "text": "Okay. And where exactly does it hurt, here in the middle?"
+    },
+    {
+      "id": 5,
+      "speaker": "patient",
+      "seconds": 29,
+      "text": "Yeah, exactly. Behind the breastbone."
+    },
+    {
+      "id": 6,
+      "speaker": "doctor",
+      "seconds": 32,
+      "text": "Is it more of a pressure or a sharp pain?"
+    },
+    {
+      "id": 7,
+      "speaker": "patient",
+      "seconds": 37,
+      "text": "Neither, really. More like burning."
+    },
+    {
+      "id": 8,
+      "speaker": "doctor",
+      "seconds": 40,
+      "text": "Burning, okay. Does it go anywhere, into your arm or your jaw?"
+    },
+    {
+      "id": 9,
+      "speaker": "patient",
+      "seconds": 45,
+      "text": "No, it stays there."
+    },
+    {
+      "id": 10,
+      "speaker": "doctor",
+      "seconds": 47,
+      "text": "How bad is it on a scale from zero to ten?"
+    },
+    {
+      "id": 11,
+      "speaker": "patient",
+      "seconds": 52,
+      "text": "It's almost gone now. Maybe a one. Earlier about five."
+    },
+    {
+      "id": 12,
+      "speaker": "doctor",
+      "seconds": 57,
+      "text": "Since when have you had it?"
+    },
+    {
+      "id": 13,
+      "speaker": "patient",
+      "seconds": 60,
+      "text": "Since this evening. From about nine."
+    },
+    {
+      "id": 14,
+      "speaker": "doctor",
+      "seconds": 63,
+      "text": "Is it there all the time or does it come and go?"
+    },
+    {
+      "id": 15,
+      "speaker": "patient",
+      "seconds": 68,
+      "text": "It only comes for a bit. A few seconds, then it's gone again. A few times now."
+    },
+    {
+      "id": 16,
+      "speaker": "doctor",
+      "seconds": 77,
+      "text": "Any shortness of breath with it, or dizziness?"
+    },
+    {
+      "id": 17,
+      "speaker": "patient",
+      "seconds": 80,
+      "text": "No, neither."
+    },
+    {
+      "id": 18,
+      "speaker": "doctor",
+      "seconds": 82,
+      "text": "Sweating, palpitations?"
+    },
+    {
+      "id": 19,
+      "speaker": "patient",
+      "seconds": 84,
+      "text": "No."
+    },
+    {
+      "id": 20,
+      "speaker": "doctor",
+      "seconds": 85,
+      "text": "Have you taken anything for it?"
+    },
+    {
+      "id": 21,
+      "speaker": "patient",
+      "seconds": 88,
+      "text": "My GTN spray. One puff. Didn't do anything though, that's why I panicked."
+    },
+    {
+      "id": 22,
+      "speaker": "doctor",
+      "seconds": 94,
+      "text": "And was it the same with the heart attacks back then?"
+    },
+    {
+      "id": 23,
+      "speaker": "patient",
+      "seconds": 100,
+      "text": "Nah, that was different. That was like a pressure, like someone sitting on me. And my left arm went numb."
+    },
+    {
+      "id": 24,
+      "speaker": "doctor",
+      "seconds": 109,
+      "text": "Good, so that's already a difference. What were you doing this evening before it started?"
+    },
+    {
+      "id": 25,
+      "speaker": "patient",
+      "seconds": 115,
+      "text": "Nothing special. Had something to eat, then lay on the sofa."
+    },
+    {
+      "id": 26,
+      "speaker": "doctor",
+      "seconds": 120,
+      "text": "Okay. And the heart attacks back then, what caused them? At twenty that's pretty unusual."
+    },
+    {
+      "id": 27,
+      "speaker": "patient",
+      "seconds": 126,
+      "text": "Yeah, that was because, well. I was taking speed back then."
+    },
+    {
+      "id": 28,
+      "speaker": "doctor",
+      "seconds": 131,
+      "text": "Right. But you don't take anything now, do you?"
+    },
+    {
+      "id": 29,
+      "speaker": "patient",
+      "seconds": 135,
+      "text": "No. Not for ages."
+    },
+    {
+      "id": 30,
+      "speaker": "doctor",
+      "seconds": 138,
+      "text": "Very good. Any other conditions? High blood pressure, diabetes, cholesterol?"
+    },
+    {
+      "id": 31,
+      "speaker": "patient",
+      "seconds": 142,
+      "text": "Not that I know of."
+    },
+    {
+      "id": 32,
+      "speaker": "doctor",
+      "seconds": 145,
+      "text": "And apart from the spray you don't take any regular medication, do you?"
+    },
+    {
+      "id": 33,
+      "speaker": "patient",
+      "seconds": 150,
+      "text": "No, just the spray."
+    },
+    {
+      "id": 34,
+      "speaker": "doctor",
+      "seconds": 153,
+      "text": "Allergies?"
+    },
+    {
+      "id": 35,
+      "speaker": "patient",
+      "seconds": 154,
+      "text": "None."
+    },
+    {
+      "id": 36,
+      "speaker": "doctor",
+      "seconds": 155,
+      "text": "Do you smoke?"
+    },
+    {
+      "id": 37,
+      "speaker": "patient",
+      "seconds": 157,
+      "text": "Yeah. About ten a day."
+    },
+    {
+      "id": 38,
+      "speaker": "doctor",
+      "seconds": 160,
+      "text": "Since when?"
+    },
+    {
+      "id": 39,
+      "speaker": "patient",
+      "seconds": 162,
+      "text": "Since I was fifteen."
+    },
+    {
+      "id": 40,
+      "speaker": "doctor",
+      "seconds": 165,
+      "text": "Okay, so a good two pack-years. And you don't drink much, I assume?"
+    },
+    {
+      "id": 41,
+      "speaker": "patient",
+      "seconds": 171,
+      "text": "A few pints at the weekend, that's it."
+    },
+    {
+      "id": 42,
+      "speaker": "doctor",
+      "seconds": 175,
+      "text": "Okay. Any heart problems in the family?"
+    },
+    {
+      "id": 43,
+      "speaker": "patient",
+      "seconds": 178,
+      "text": "My dad's got high blood pressure. That's all I know."
+    },
+    {
+      "id": 44,
+      "speaker": "doctor",
+      "seconds": 183,
+      "text": "What do you do for work?"
+    },
+    {
+      "id": 45,
+      "speaker": "patient",
+      "seconds": 187,
+      "text": "Warehouse. Shifts."
+    },
+    {
+      "id": 46,
+      "speaker": "doctor",
+      "seconds": 188,
+      "text": "Okay. So, Mr Doyle, honestly, this doesn't sound like a heart attack to me. Burning, only a few seconds, totally different from last time. It's probably just your stomach."
+    },
+    {
+      "id": 47,
+      "speaker": "patient",
+      "seconds": 200,
+      "text": "Really? I was really scared it's my heart again."
+    },
+    {
+      "id": 48,
+      "speaker": "doctor",
+      "seconds": 204,
+      "text": "I get that. We'll still do an ECG and take some bloods, just to be on the safe side. Any questions?"
+    },
+    {
+      "id": 49,
+      "speaker": "patient",
+      "seconds": 213,
+      "text": "Will I have to stay in?"
+    },
+    {
+      "id": 50,
+      "speaker": "doctor",
+      "seconds": 216,
+      "text": "We'll see when the results are back. I'll let the doctor know."
+    },
+    {
+      "id": 51,
+      "speaker": "patient",
+      "seconds": 221,
+      "text": "Okay."
+    }
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "id": "s3-flank-pain-emily",
+  "title": "Burning on passing urine, left flank pain",
+  "language": "en",
+  "source": {
+    "dataset": "harishnair04/mtsamples",
+    "url": "https://huggingface.co/datasets/harishnair04/mtsamples",
+    "row": 3341,
+    "sampleName": "Gen Med Consult - 41",
+    "specialty": "General Medicine",
+    "license": "Hugging Face tag apache-2.0, set by the uploader. The source site mtsamples.com grants no licence and calls the samples “for reference purpose only”. Only facts were taken over; the text is new.",
+    "kept": [
+      "female",
+      "backache, stomach ache and dysuria for 2 days",
+      "fever since today, cough",
+      "back pain since last night",
+      "kidney stones less than a year ago, with a urinary tract infection",
+      "no sexual activity for 2 years",
+      "periods irregular since menarche at 10, runs in her mother's family",
+      "mother and maternal aunt: hysterectomy",
+      "abnormal heart valve, endocarditis prophylaxis, sees a cardiologist",
+      "avoids decongestants",
+      "activity limited by the heart condition",
+      "no known drug allergies",
+      "pharyngitis (as a scratchy throat)",
+      "tenderness upper left and left flank (as pain location)"
+    ],
+    "adapted": [
+      "Cylert (pemoline, withdrawn) → methylphenidate for ADHD",
+      "last period 06/01/2004 → about five weeks ago",
+      "age (not in the source) → 19"
+    ],
+    "added": [
+      "name",
+      "urgency, odd smell, no visible blood, nausea",
+      "pain character and severity",
+      "difference from the kidney stones",
+      "dose",
+      "university, shared flat, exam",
+      "habits"
+    ]
+  },
+  "case": {
+    "name": "Emily Clarke",
+    "age": 19,
+    "sex": "f",
+    "setting": "GP practice, same-day appointment",
+    "chiefComplaint": "Burning on passing urine, left flank pain, feeling feverish",
+    "openingLine": "“I've had this burning when I wee for two days, and since last night my back really hurts.”",
+    "briefing": "PATIENT BRIEFING: Emily Clarke, 19, burning on passing urine and back pain\n\nSituation\nYou are Emily Clarke, 19, at a same-day appointment at your GP practice.\nOpening line: \"I've had this burning when I wee for two days, and since last night my back really hurts. And today I feel feverish too.\"\n\nThe complaints\n- Burning when passing urine for two days, constantly needing to go, only small amounts. The urine smells odd; you have not seen blood.\n- Tummy ache for two days: upper left and a little above the bladder.\n- Back pain since last night: left side, below the ribs, towards the side. Dull, constant, 6 out of 10, worse when moving, does not spread.\n- Feverish since today, \"hot and cold\", not measured (no thermometer).\n- Since today a slight cough and a scratchy throat.\n- A bit sick (nauseous), not vomited.\n- Different from the kidney stones last year: then the pain came in waves and went down into the groin.\n\nHealth\n- Kidney stones almost a year ago, with a bladder infection at the same time, treated with antibiotics.\n- Heart valve problem, checked by a cardiologist: always antibiotics before the dentist (against an infection of the heart), no decongestant nasal sprays or cold remedies, sport only limited.\n- ADHD.\n- No operations.\n\nMedication\n- Methylphenidate 20 mg in the morning. No pill.\n- Allergies: none to medicines.\n\nPeriods and pregnancy\n- First period at 10, irregular ever since, like your mum. Last period about five weeks ago.\n- No sex for two years. You say this embarrassed, and only when asked directly.\n\nFamily\n- Mum and her sister: both had a hysterectomy (womb removed). Nothing else known.\n\nHabits, systems, home\n- Non-smoker, alcohol rarely at parties, no drugs.\n- Appetite poor right now, no weight loss, bowels normal, slept badly last night because of your back.\n- First-year student (teacher training), lives in a shared flat. You have an exam next week.\n\nPersonality\n- Open and chatty about the complaints, embarrassed by questions about periods and sex.\n- Worries: that it is a kidney stone again (\"that was horrible\"), and the exam next week.",
+    "checklist": [
+      "Location",
+      "Character",
+      "Severity",
+      "Onset",
+      "Radiation",
+      "Urination",
+      "Fever",
+      "Associated symptoms",
+      "Past kidney stones",
+      "Heart valve",
+      "Conditions",
+      "Medication",
+      "Allergies",
+      "Periods",
+      "Pregnancy",
+      "Systems review",
+      "Habits",
+      "Family",
+      "Work, home",
+      "Worries"
+    ]
+  },
+  "student": {
+    "name": "Aylin",
+    "year": "Final year",
+    "partner": "ai",
+    "persona": "Final-year student on a GP placement. Calm and empathic, opens with open questions, picks up on worries, explains why she asks intimate questions and summarises at the end. Takes her time over notes, so she does not get through every area.",
+    "traits": [
+      "empathic",
+      "open questions",
+      "summarises",
+      "slow"
+    ]
+  },
+  "session": {
+    "partner": "ai",
+    "lengthSeconds": 502,
+    "timing": "synthetic: speaking rate and pauses per persona"
+  },
+  "transcript": [
+    {
+      "id": 0,
+      "speaker": "doctor",
+      "seconds": 0,
+      "text": "Hello, Miss Clarke. My name is Aylin, I'm a final-year medical student here at the practice. Everything you tell me stays confidential. What brings you in today?"
+    },
+    {
+      "id": 1,
+      "speaker": "patient",
+      "seconds": 13,
+      "text": "Hi. So, I've had this burning when I wee for two days, and since last night my back really hurts. And today I feel feverish too."
+    },
+    {
+      "id": 2,
+      "speaker": "doctor",
+      "seconds": 28,
+      "text": "Oh dear, that sounds unpleasant. Tell me, how did it start?"
+    },
+    {
+      "id": 3,
+      "speaker": "patient",
+      "seconds": 34,
+      "text": "It started the day before yesterday with the burning. I keep needing the loo, and then hardly anything comes out. Then I had this tummy ache, and last night my back started as well."
+    },
+    {
+      "id": 4,
+      "speaker": "doctor",
+      "seconds": 53,
+      "text": "Where exactly on your back does it hurt?"
+    },
+    {
+      "id": 5,
+      "speaker": "patient",
+      "seconds": 58,
+      "text": "Here on the left. Sort of below the ribs, more to the side."
+    },
+    {
+      "id": 6,
+      "speaker": "doctor",
+      "seconds": 67,
+      "text": "And the tummy ache, where do you feel that?"
+    },
+    {
+      "id": 7,
+      "speaker": "patient",
+      "seconds": 72,
+      "text": "More upper left. And a bit above my bladder."
+    },
+    {
+      "id": 8,
+      "speaker": "doctor",
+      "seconds": 80,
+      "text": "What does the back pain feel like? Dull, sharp, crampy?"
+    },
+    {
+      "id": 9,
+      "speaker": "patient",
+      "seconds": 86,
+      "text": "Dull. All the time. When I move it gets worse."
+    },
+    {
+      "id": 10,
+      "speaker": "doctor",
+      "seconds": 94,
+      "text": "How bad is it, if zero is no pain and ten is the worst you can imagine?"
+    },
+    {
+      "id": 11,
+      "speaker": "patient",
+      "seconds": 103,
+      "text": "Six maybe."
+    },
+    {
+      "id": 12,
+      "speaker": "doctor",
+      "seconds": 108,
+      "text": "Does the pain go anywhere?"
+    },
+    {
+      "id": 13,
+      "speaker": "patient",
+      "seconds": 112,
+      "text": "No, not really."
+    },
+    {
+      "id": 14,
+      "speaker": "doctor",
+      "seconds": 118,
+      "text": "Have you had pain like this before?"
+    },
+    {
+      "id": 15,
+      "speaker": "patient",
+      "seconds": 122,
+      "text": "Sort of. Last year I had kidney stones. But that was much worse, in waves, and it went down into my groin."
+    },
+    {
+      "id": 16,
+      "speaker": "doctor",
+      "seconds": 135,
+      "text": "So it feels different now from back then."
+    },
+    {
+      "id": 17,
+      "speaker": "patient",
+      "seconds": 140,
+      "text": "Yeah, now it's more steady. But I'm still scared it's another stone. That was horrible."
+    },
+    {
+      "id": 18,
+      "speaker": "doctor",
+      "seconds": 151,
+      "text": "I can really understand that, once you've been through it. We'll look into it properly in a moment. May I ask you a few more questions first?"
+    },
+    {
+      "id": 19,
+      "speaker": "patient",
+      "seconds": 165,
+      "text": "Yeah, sure."
+    },
+    {
+      "id": 20,
+      "speaker": "doctor",
+      "seconds": 170,
+      "text": "Have you taken your temperature?"
+    },
+    {
+      "id": 21,
+      "speaker": "patient",
+      "seconds": 174,
+      "text": "No, I haven't got a thermometer. But I keep going hot and cold."
+    },
+    {
+      "id": 22,
+      "speaker": "doctor",
+      "seconds": 183,
+      "text": "Do you feel sick, have you vomited?"
+    },
+    {
+      "id": 23,
+      "speaker": "patient",
+      "seconds": 188,
+      "text": "A bit sick. Not vomited."
+    },
+    {
+      "id": 24,
+      "speaker": "doctor",
+      "seconds": 194,
+      "text": "Have you noticed anything about your urine? Colour, smell, blood?"
+    },
+    {
+      "id": 25,
+      "speaker": "patient",
+      "seconds": 200,
+      "text": "It smells a bit funny. I haven't seen any blood."
+    },
+    {
+      "id": 26,
+      "speaker": "doctor",
+      "seconds": 207,
+      "text": "Any other symptoms?"
+    },
+    {
+      "id": 27,
+      "speaker": "patient",
+      "seconds": 210,
+      "text": "Since today I've been coughing a bit, and my throat's scratchy."
+    },
+    {
+      "id": 28,
+      "speaker": "doctor",
+      "seconds": 219,
+      "text": "Okay. Last year with the stones, did you have a bladder infection too?"
+    },
+    {
+      "id": 29,
+      "speaker": "patient",
+      "seconds": 226,
+      "text": "Yes, it came together. I had antibiotics."
+    },
+    {
+      "id": 30,
+      "speaker": "doctor",
+      "seconds": 234,
+      "text": "Are there any other conditions you know about?"
+    },
+    {
+      "id": 31,
+      "speaker": "patient",
+      "seconds": 240,
+      "text": "I've got a heart valve problem. I see a cardiologist for that. And ADHD."
+    },
+    {
+      "id": 32,
+      "speaker": "doctor",
+      "seconds": 251,
+      "text": "What did the cardiologist tell you about the valve? Is there anything you need to watch out for?"
+    },
+    {
+      "id": 33,
+      "speaker": "patient",
+      "seconds": 260,
+      "text": "I'm supposed to take antibiotics before the dentist, because of infection on the heart. And no decongestant nasal sprays or cold remedies. And I can only do limited sport."
+    },
+    {
+      "id": 34,
+      "speaker": "doctor",
+      "seconds": 277,
+      "text": "That's really important for us, thank you. What medication do you take regularly?"
+    },
+    {
+      "id": 35,
+      "speaker": "patient",
+      "seconds": 284,
+      "text": "Methylphenidate, for the ADHD. Nothing else."
+    },
+    {
+      "id": 36,
+      "speaker": "doctor",
+      "seconds": 292,
+      "text": "Do you know the dose?"
+    },
+    {
+      "id": 37,
+      "speaker": "patient",
+      "seconds": 296,
+      "text": "Hmm. I think twenty milligrams. In the morning."
+    },
+    {
+      "id": 38,
+      "speaker": "doctor",
+      "seconds": 303,
+      "text": "Do you take the pill or any other hormones?"
+    },
+    {
+      "id": 39,
+      "speaker": "patient",
+      "seconds": 308,
+      "text": "No."
+    },
+    {
+      "id": 40,
+      "speaker": "doctor",
+      "seconds": 312,
+      "text": "Are you allergic to any medicines?"
+    },
+    {
+      "id": 41,
+      "speaker": "patient",
+      "seconds": 316,
+      "text": "No, none."
+    },
+    {
+      "id": 42,
+      "speaker": "doctor",
+      "seconds": 321,
+      "text": "I need to ask you a few personal questions now, I ask every patient this. When was your last period?"
+    },
+    {
+      "id": 43,
+      "speaker": "patient",
+      "seconds": 331,
+      "text": "Um, about five weeks ago? But mine are always irregular."
+    },
+    {
+      "id": 44,
+      "speaker": "doctor",
+      "seconds": 339,
+      "text": "Since when have they been irregular?"
+    },
+    {
+      "id": 45,
+      "speaker": "patient",
+      "seconds": 344,
+      "text": "Always, since I started at ten. My mum's the same."
+    },
+    {
+      "id": 46,
+      "speaker": "doctor",
+      "seconds": 352,
+      "text": "Could you be pregnant at the moment?"
+    },
+    {
+      "id": 47,
+      "speaker": "patient",
+      "seconds": 356,
+      "text": "No. Well, I haven't had sex for two years."
+    },
+    {
+      "id": 48,
+      "speaker": "doctor",
+      "seconds": 364,
+      "text": "Thank you for being so open about it. I ask because it matters for tests and medicines."
+    },
+    {
+      "id": 49,
+      "speaker": "patient",
+      "seconds": 373,
+      "text": "Okay."
+    },
+    {
+      "id": 50,
+      "speaker": "doctor",
+      "seconds": 379,
+      "text": "How's your appetite, have you lost any weight recently?"
+    },
+    {
+      "id": 51,
+      "speaker": "patient",
+      "seconds": 385,
+      "text": "Not much appetite right now. Haven't lost weight."
+    },
+    {
+      "id": 52,
+      "speaker": "doctor",
+      "seconds": 393,
+      "text": "And your bowels?"
+    },
+    {
+      "id": 53,
+      "speaker": "patient",
+      "seconds": 396,
+      "text": "Normal."
+    },
+    {
+      "id": 54,
+      "speaker": "doctor",
+      "seconds": 402,
+      "text": "How are you sleeping at the moment?"
+    },
+    {
+      "id": 55,
+      "speaker": "patient",
+      "seconds": 407,
+      "text": "Badly last night, because of my back."
+    },
+    {
+      "id": 56,
+      "speaker": "doctor",
+      "seconds": 413,
+      "text": "Do you smoke?"
+    },
+    {
+      "id": 57,
+      "speaker": "patient",
+      "seconds": 416,
+      "text": "No."
+    },
+    {
+      "id": 58,
+      "speaker": "doctor",
+      "seconds": 422,
+      "text": "And alcohol?"
+    },
+    {
+      "id": 59,
+      "speaker": "patient",
+      "seconds": 425,
+      "text": "Rarely. At parties sometimes."
+    },
+    {
+      "id": 60,
+      "speaker": "doctor",
+      "seconds": 431,
+      "text": "Let me quickly summarise what I've understood. For two days you've had burning when passing urine and need to go often, since last night a dull pain in your left side, about six out of ten, and since today you feel feverish, with a cough and a scratchy throat. Last year you had kidney stones with a bladder infection, and you have a heart valve problem and ADHD, for which you take methylphenidate. Is that right?"
+    },
+    {
+      "id": 61,
+      "speaker": "patient",
+      "seconds": 466,
+      "text": "Yes, exactly."
+    },
+    {
+      "id": 62,
+      "speaker": "doctor",
+      "seconds": 470,
+      "text": "Is there anything else I should know, or anything that's worrying you?"
+    },
+    {
+      "id": 63,
+      "speaker": "patient",
+      "seconds": 477,
+      "text": "I've got an exam next week. I hope I'm better by then."
+    },
+    {
+      "id": 64,
+      "speaker": "doctor",
+      "seconds": 487,
+      "text": "I completely understand. We'll do what we can to get you better quickly. Oh, I see our time is almost up. I'd like to examine you now, is that all right?"
+    },
+    {
+      "id": 65,
+      "speaker": "patient",
+      "seconds": 501,
+      "text": "Yes, sure."
+    }
+  ]
+}
