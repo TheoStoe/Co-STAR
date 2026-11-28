@@ -51,6 +51,14 @@ PUBLIC = {
 CHECKLIST = ["Location", "Character", "Severity", "Since", "Trigger", "Radiation", "Why now", "Conditions", "Medication",
              "Allergies", "Operations", "Smoking", "Alcohol", "Exercise", "Breathing", "Sleep, weight", "Family", "Home"]
 
+# Case preparation for the 32-point rubric: one line per named feature, and the points that do not apply.
+RUBRIC = {
+    "lines": {"H09": ["breathlessness", "palpitations"],
+              "H10": ["pain at rest", "sweating or nausea", "dizziness or fainting"],
+              "H16": ["smoking", "alcohol"]},
+    "notApplicable": {"H19": "male patient"},
+}
+
 DEBRIEF_TOPICS = [
     {"id": "felt", "name": "How did it feel?", "category": "empathy"},
     {"id": "missed", "name": "What was missed?", "category": "history"},
@@ -242,4 +250,5 @@ CASE = Case(
     actor_brief=actor_brief(PUBLIC),
     catalog=CATALOG,
     persona=PERSONA,
+    rubric=RUBRIC,
 )

@@ -48,11 +48,11 @@ async def _run_pass1(session_id) -> tuple[dict, bool]:
     turns = store.get_turns(session_id, "live")
     if _too_short(turns):
         log.info("session %s: too little conversation (%d turns), no Claude call", session_id, len(turns))
-        return too_short_draft(case.checklist), False
+        return too_short_draft(_names(case)), False
     try:
-        return await _with_retry(lambda: score_roleplay(case, turns), f"pass 1 {session_id}"), True
+        return await _with_retry(lambda: _scorer()(case, turns), f"pass 1 {session_id}"), True
     except Exception:
-        return failed_draft(case.checklist), False
+        return failed_draft(_names(case)), False
 
 
 async def _run_final(session_id) -> None:
@@ -63,7 +63,8 @@ async def _run_final(session_id) -> None:
             task = _pass1[session_id]
         draft, scored = await task
         debrief = store.get_turns(session_id, "debrief")
-        missed = [c for c in draft["checklist"] if c["status"] == "missed"]
+        # a missed red flag is always reported, so the debrief cannot turn it into "skipped"
+        missed = [c for c in draft["checklist"] if c["status"] == "missed" and not c["name"].startswith("Red flag: ")]
         if scored and missed and any(t["text"].strip() for t in debrief):
             try:
                 answers = await _with_retry(lambda: score_debrief(missed, debrief), f"pass 2 {session_id}")
@@ -73,7 +74,7 @@ async def _run_final(session_id) -> None:
     except Exception:
         log.exception("session %s: scoring failed, storing the fallback", session_id)
         try:
-            draft = failed_draft(_get_case(store.get_session(session_id).case_id).checklist)
+            draft = failed_draft(_names(_get_case(store.get_session(session_id).case_id)))
         except Exception:
             draft = failed_draft([])
     finally:
@@ -97,6 +98,23 @@ async def _with_retry(make_call, label: str):
 def _get_case(case_id: str):
     from app.cases import get_case  # voice's package; imported late so core runs without it
     return get_case(case_id)
+
+
+def _rubric():
+    """The rubric scorer module when COSTAR_SCORING=rubric, else None (imported late: it imports this module)."""
+    if config.SCORING != "rubric":
+        return None
+    from app import rubric_scoring
+    return rubric_scoring
+
+
+def _scorer():
+    return _rubric().score_roleplay if _rubric() else score_roleplay
+
+
+def _names(case) -> list[str]:
+    """The checklist item names of the active scorer, for the placeholders."""
+    return _rubric().checklist_names(case) if _rubric() else case.checklist
 
 
 def _too_short(turns: list[dict]) -> bool:
@@ -285,7 +303,8 @@ def failed_draft(items: list[str]) -> dict:
 
 
 def finalize(session_id: str, draft: dict, previous_points: int | None) -> dict:
-    feedback = {"sessionID": session_id, **draft, "changeSinceLast": 0, "sources": SOURCES}
+    sources = _rubric().SOURCES if _rubric() else SOURCES
+    feedback = {"sessionID": session_id, **draft, "changeSinceLast": 0, "sources": sources}
     if previous_points is not None:
         feedback["changeSinceLast"] = overview.total(feedback) - previous_points
     return feedback

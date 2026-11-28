@@ -13,6 +13,7 @@ HOST = os.getenv("COSTAR_HOST", "0.0.0.0")
 PORT = int(os.getenv("COSTAR_PORT", "8100"))
 
 SCORING_MODEL = os.getenv("COSTAR_SCORING_MODEL", "claude-opus-5-5")  # pass 1: role-play transcript
+SCORING = os.getenv("COSTAR_SCORING", "legacy")  # legacy: checklist per case; rubric: the 32-point rubric
 DEBRIEF_SCORING_MODEL = os.getenv("COSTAR_DEBRIEF_SCORING_MODEL", "claude-haiku-5-5")  # pass 2: debrief reasons
 
 try:

@@ -111,6 +111,7 @@ Audio routing: `kind=cue` goes to the patient phone only (earbud). `kind=patient
 - `debrief`: microphone -> Deepgram Flux -> an LLM checks after each turn which open topics are now covered -> `topic`.
 - Every finished turn of both phases is stored with its role and time.
 - Scoring: starts in the background at `end_live` (checklist and communication from the role-play transcript). At `end_debrief` a second, short pass adds the students' own reasons from the debrief (`studentAnswer`, and `missed` -> `skipped` when the reason is fair). Then the feedback is stored and `GET feedback` returns 200.
+- Rubric scoring (`COSTAR_SCORING=rubric`, default `legacy`): pass 1 scores the 32-point rubric of `evaluation_criteria/` with `app/rubric_scoring.py`, 1 or 0 per item. The `Feedback` shape stays the same. `checklist` holds the History items that apply to the case (a red flag is named `Red flag: …` and never becomes `skipped`). The `empathy`, `structure` and `verbal` scores are `1 + round(4 × points met ÷ points that apply)`. `nonVerbal` stays Claude's 1 to 5 rating from the audio, at most 3 when the doctor interrupted (N01). `sources` has three entries. An extra field `rubric` holds the raw points `{itemID: 1 | 0 | null}`; the app ignores it. The sensitivity test runs the same scorer: `--scorer app.rubric_scoring:score`.
 
 ## 6. Code layout and owners
 
@@ -139,6 +140,7 @@ class Case:
     briefing: str             # full text for the LLMs
     checklist: list[str]      # history checklist item names for scoring, in order
     debrief_topics: list[dict]  # [{id,name,category}]
+    rubric: dict              # rubric scoring: {"lines": {"H09": [...], "H10": [...], "H16": [...]}, "notApplicable": {point: reason}}
 DEFAULT_CASE_ID: str
 def get_case(case_id: str) -> Case      # KeyError if unknown
 

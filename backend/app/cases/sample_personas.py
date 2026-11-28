@@ -9,6 +9,7 @@ from pathlib import Path
 from app.cases import Case
 
 SAMPLES = Path(__file__).resolve().parents[2] / "eval" / "samples"
+RUBRICS = SAMPLES.parent / "evaluation_sensitivity_test" / "cases"  # the prepared rubric per patient
 
 # UI summaries of the supplied fictional histories, never copied from another patient.
 # "voice" and "speed": the Aura-2 voice of the AI patient, picked to fit sex, age and personality.
@@ -70,6 +71,7 @@ def load_cases() -> list[Case]:
         sample = json.loads(path.read_text())
         source, view = sample["case"], PRESENTATION[sample["id"]]
         sections = _sections(source["briefing"])
+        prepared = json.loads((RUBRICS / path.name).read_text(encoding="utf-8"))["rubric"]
         personality = sections.get("Personality", [])
         public = {
             "id": sample["id"], "name": source["name"], "age": source["age"],
@@ -96,5 +98,6 @@ def load_cases() -> list[Case]:
             situation=f"{source['name']}, {source['age']}, {source['chiefComplaint']}, at {source['setting']}",
             actor_brief=source["briefing"], persona="\n".join(personality),
             voice=view["voice"], voice_speed=view["speed"],
+            rubric={"lines": prepared["lines"], "notApplicable": prepared["notApplicable"]},
         ))
     return cases

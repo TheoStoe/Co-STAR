@@ -31,6 +31,7 @@ Settings (environment variables, all optional):
 | `COSTAR_PORT` / `COSTAR_HOST` | `8100` / `0.0.0.0` | where uvicorn listens |
 | `COSTAR_DB` | `backend/costar.db` | SQLite file, created on first use |
 | `COSTAR_DEMO_HISTORY` | `1` | `0` turns off the demo history on the Overview |
+| `COSTAR_SCORING` | `legacy` | `rubric` scores with the 32-point rubric (`app/rubric_scoring.py`) |
 | `COSTAR_SCORING_MODEL` | `claude-opus-5-5` | scoring pass 1 (role-play) |
 | `COSTAR_DEBRIEF_SCORING_MODEL` | `claude-haiku-5-5` | scoring pass 2 (debrief reasons) |
 

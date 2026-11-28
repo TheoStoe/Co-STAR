@@ -29,6 +29,8 @@ class Case:
     persona: str = ""         # extra acting rules for the AI patient
     voice: str = ""           # Aura-2 voice of the AI patient; empty means the default voice
     voice_speed: str = ""     # speaking rate for that voice; empty means the default rate
+    # Rubric scoring only: {"lines": {"H09": [...], "H10": [...], "H16": [...]}, "notApplicable": {point: reason}}
+    rubric: dict = field(default_factory=dict)
 
     @property
     def prepared_facts(self) -> list[str]:
