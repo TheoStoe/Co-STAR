@@ -7,9 +7,11 @@ demonstrates every rubric point that applies to the case. Each turn is a list
 
 and its tags say what the turn is evidence for:
 
-    "H06"     the turn demonstrates item H06 (the question, its answer, or a follow-up)
-    "V03=0"   the turn breaks item V03 (for example unexplained jargon)
-    "V04?"    the turn opens item V04 (a technical term is used, so V04 is no longer N/A)
+    "H05"        the turn demonstrates item H05 (the question, its answer, or a follow-up)
+    "H18#work"   the turn demonstrates the part "work" of item H18; an item with parts scores 1 only when enough
+                 of its parts are present (rubric "parts": all of them, or "min" of them)
+    "V03=0"      the turn breaks item V03 (for example an unexplained medical term)
+    "X?"         the turn opens a conditional item X (N/A until the conversation opens it; no case uses one now)
 
 "alt" maps an item to the [text, [tags]] the turn has once that item is taken out (used when a turn carries more
 than one item, or when taking an item out means rewriting a turn rather than dropping it). "parts" builds the
@@ -25,7 +27,7 @@ import json
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from .rubric import LINE_POINTS, NAMES, ORDER, RUBRIC, line, point
+from .rubric import LINE_POINTS, NAMES, NOTES, ORDER, RUBRIC, line, point
 
 HERE = Path(__file__).resolve().parent
 CASES_DIR = HERE / "cases"
@@ -33,7 +35,7 @@ SAMPLES_DIR = HERE.parent / "samples"
 
 SUITES = ("smoke", "quick", "full")
 SOFT = {"V02"}  # spread over many follow-ups: a turn carrying it may still be dropped when another item goes
-SMOKE_POINTS = ["H01", "S09", "E02", "H18", "P02"]  # one ablation per case in the smoke suite, by case order
+SMOKE_POINTS = ["H01", "S03", "E01", "H14", "E03"]  # one ablation per case in the smoke suite, by case order
 RETIME_FACTOR = 1.6
 
 RATE = {"D": 2.6, "P": 2.3}  # words per second
@@ -68,6 +70,7 @@ class Case:
     default_met: set[str]
     not_ablated: dict[str, str]
     extras: dict[str, dict]
+    parts: dict[str, dict]  # item -> {"of": [part, ...], "min": n (default all)}
     move: dict
     flip: str
     turns: list[Turn]
@@ -90,12 +93,17 @@ class Case:
 
 
 def parse(tag: str) -> tuple[str, str]:
-    """"V03=0" -> ("V03", "-"), "V04?" -> ("V04", "?"), "H06" -> ("H06", "+")."""
+    """"V03=0" -> ("V03", "-"), "X?" -> ("X", "?"), "H05" -> ("H05", "+"), "H18#work" -> ("H18", "+")."""
     if tag.endswith("=0"):
-        return tag[:-2], "-"
+        return tag[:-2].split("#")[0], "-"
     if tag.endswith("?"):
-        return tag[:-1], "?"
-    return tag, "+"
+        return tag[:-1].split("#")[0], "?"
+    return tag.split("#")[0], "+"
+
+
+def part_of(tag: str) -> str | None:
+    """"H18#work" -> "work"; None for a tag without a part."""
+    return tag.split("#", 1)[1] if "#" in tag and not tag.endswith(("=0", "?")) else None
 
 
 def _turn(raw: list) -> Turn:
@@ -115,6 +123,7 @@ def load_case(path: Path) -> Case:
         lines=data["rubric"]["lines"], na=data["rubric"]["notApplicable"],
         conditional=set(data["rubric"].get("conditional", [])), default_met=set(data["rubric"].get("defaultMet", [])),
         not_ablated=data["rubric"].get("notAblated", {}), extras=data["rubric"].get("ablationExtras", {}),
+        parts=data["rubric"].get("parts", {}),
         move=data["invariance"]["move"], flip=data["invariance"]["flip"],
         turns=[_turn(raw) for raw in data["turns"]], rules=data.get("rules", []),
     )
@@ -143,18 +152,25 @@ def problems(case: Case) -> list[str]:
             out.append(f"{point_id} applies but has no lines")
         if point_id in case.na and case.lines.get(point_id):
             out.append(f"{point_id} is N/A but has lines")
-    for item in [*case.conditional, *case.default_met, *case.not_ablated, *case.extras]:
+    for item in [*case.conditional, *case.default_met, *case.not_ablated, *case.extras, *case.parts]:
         if item not in items:
             out.append(f"rubric settings name {item!r}, which is not an item of this case")
+    for item, spec in case.parts.items():
+        if not spec.get("of") or not 1 <= spec.get("min", len(spec["of"])) <= len(spec["of"]):
+            out.append(f"parts of {item}: need a list 'of' and 1 <= min <= its length")
     for t in case.turns:
         if t.who not in ROLE:
             out.append(f"{t.key}: speaker must be D or P")
         for tag in [*t.tags, *(tag for _, tags in t.alt.values() for tag in tags)]:
-            item, _ = parse(tag)
+            item, kind = parse(tag)
             if item not in items:
                 out.append(f"{t.key}: tag {tag!r} is not an item of this case")
             elif item in case.na:
                 out.append(f"{t.key}: tag {tag!r} is evidence for an N/A item")
+            elif kind == "+" and item in case.parts and part_of(tag) not in case.parts[item]["of"]:
+                out.append(f"{t.key}: tag {tag!r} must name one of the parts {case.parts[item]['of']}")
+            elif kind == "+" and item not in case.parts and part_of(tag) is not None:
+                out.append(f"{t.key}: tag {tag!r} names a part, but {item} has no parts")
         for item in t.alt:
             if item not in items:
                 out.append(f"{t.key}: alt for unknown item {item!r}")
@@ -182,12 +198,15 @@ def problems(case: Case) -> list[str]:
 
 # The oracle
 
-def evidence(turns: list[Turn]) -> dict[str, set[str]]:
-    found = {"+": set(), "-": set(), "?": set()}
+def evidence(turns: list[Turn]) -> dict:
+    """Items with evidence ("+"), breaks ("-") and openings ("?"), and the parts found per item ("parts")."""
+    found = {"+": set(), "-": set(), "?": set(), "parts": {}}
     for t in turns:
         for tag in t.tags:
             item, kind = parse(tag)
             found[kind].add(item)
+            if kind == "+" and part_of(tag):
+                found["parts"].setdefault(item, set()).add(part_of(tag))
     return found
 
 
@@ -199,6 +218,10 @@ def oracle(case: Case, turns: list[Turn]) -> dict[str, int | None]:
             out[item] = None
         elif item in found["-"]:
             out[item] = 0
+        elif item in case.parts:  # met only when enough of its parts were asked
+            spec = case.parts[item]
+            present = found["parts"].get(item, set()) & set(spec["of"])
+            out[item] = 1 if len(present) >= spec.get("min", len(spec["of"])) else 0
         elif item in found["+"]:
             out[item] = 1
         elif item in found["?"]:
@@ -450,7 +473,7 @@ def payload(case: Case) -> dict:
         applies = "no" if item in case.na else "conditional" if item in case.conditional else "yes"
         items.append({"id": item, "point": point(item), "category": RUBRIC[ORDER[point(item)]][1],
                       "name": NAMES[point(item)], "line": line(item), "applies": applies,
-                      "reason": case.na.get(item, "")})
+                      "reason": case.na.get(item, ""), "note": NOTES[point(item)]})
     return {"id": case.id, "briefing": case.briefing, "items": items, "legacyChecklist": case.legacy_checklist}
 
 

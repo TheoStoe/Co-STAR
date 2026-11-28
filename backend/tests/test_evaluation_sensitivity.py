@@ -23,8 +23,9 @@ def summary(variant):
 
 def test_rubric_matches_the_workbook():
     if not rubric.WORKBOOK.exists():
-        pytest.skip("evaluation_criteria/History_Taking_Source_Audit_Atomic.xlsx is not in this checkout")
+        pytest.skip(f"{rubric.WORKBOOK.name} is not in this checkout")
     assert rubric.read_workbook() == rubric.RUBRIC
+    assert rubric.read_notes() == rubric.NOTES
 
 
 def test_one_case_per_sample_patient_and_no_case_problems():
@@ -60,14 +61,24 @@ def test_suites_are_nested_and_quick_takes_out_every_point():
     assert all("quick" in v.suites for v in VARIANTS if v.kind == "rule")
 
 
+def test_points_with_parts_need_enough_parts():
+    assert BY_ID["s1-chest-pain-ryan/rule/vegetative-three-areas"].expected["H11"] == 1
+    assert BY_ID["s1-chest-pain-ryan/rule/vegetative-two-areas"].expected["H11"] == 0
+    assert suite.part_of("H18#work") == "work" and suite.parse("H18#work") == ("H18", "+")
+    for case in CASES:
+        removed = BY_ID[f"{case.id}/ablate/H18"]
+        assert not any(t.tags and suite.parse(t.tags[0])[0] == "H18" for t in removed.turns)
+
+
 def test_payload_lists_every_item_with_its_status():
     margaret = next(c for c in CASES if c.id.startswith("s5"))
     items = {i["id"]: i for i in suite.payload(margaret)["items"]}
-    assert "H20:penicillin" in items and "H20" not in items and "H13" not in items
-    assert items["H04"]["applies"] == "no" and items["H04"]["reason"]
-    assert items["V04"]["applies"] == "conditional" and items["H01"]["applies"] == "yes"
-    neck = items["H14:neck stiffness"]
-    assert neck["category"] == "History" and neck["line"] == "neck stiffness"
+    assert "H15" in items and "H09" not in items and "H10:neck stiffness" in items
+    assert items["H19"]["applies"] == "no" and items["H19"]["reason"]
+    assert items["H01"]["applies"] == "yes" and items["H01"]["note"] == rubric.NOTES["H01"]
+    neck = items["H10:neck stiffness"]
+    assert neck["category"] == "History" and neck["line"] == "neck stiffness" and neck["name"] == "[Red flag]"
+    assert len(items) == 36 and sum(i["applies"] == "yes" for i in items.values()) == 35
 
 
 # The transcripts
@@ -82,19 +93,19 @@ def test_transcripts_have_the_store_shape_and_rising_times():
 
 
 def test_summaries_only_mention_what_was_asked():
-    base, ablated = BY_ID["s1-chest-pain-ryan/base"], BY_ID["s1-chest-pain-ryan/ablate/H24:smoking"]
+    base, ablated = BY_ID["s1-chest-pain-ryan/base"], BY_ID["s1-chest-pain-ryan/ablate/H16:smoking"]
     assert summary(base) == next(t.text for t in base.case.turns if t.parts)
     assert "You smoke about ten a day." in summary(base)
     assert "smoke" not in summary(ablated) and "speed" in summary(ablated)
-    explored = BY_ID["s1-chest-pain-ryan/rule/B12-volunteered-and-explored"]
+    explored = BY_ID["s1-chest-pain-ryan/rule/volunteered-and-explored"]
     assert "You smoke about ten a day." in summary(explored)
 
 
 def test_interruption_cuts_the_opening_and_keeps_its_cues():
     for case in CASES:
-        v = BY_ID[f"{case.id}/ablate/E01"]
-        opening = next(t for t in v.turns if "E01=0" in t.tags)
-        assert opening.text.endswith("—") and "V05?" in opening.tags
+        v = BY_ID[f"{case.id}/ablate/N01"]
+        opening = next(t for t in v.turns if "N01=0" in t.tags)
+        assert opening.text.endswith("—")
         turns = v.transcript()
         i = next(k for k, t in enumerate(turns) if t["text"] == opening.text)
         assert turns[i + 1]["role"] == "doctor"
@@ -122,15 +133,15 @@ def test_majority_and_compare():
     assert metrics.majority([1, 0])[0] == metrics.TIE
     assert metrics.majority([None, None, 1]) == (None, 2 / 3)
     assert metrics.majority([]) == (metrics.MISSING, 0.0)
-    base = {"H01": 1, "H02": 1, "V04": 1}
-    expected = {"H01": 0, "H02": 1, "V04": 1}
-    clean = metrics.compare({"H01": 0, "H02": 1, "V04": 1}, base, expected, ["H01"])
+    base = {"H01": 1, "H02": 1, "V03": 1}
+    expected = {"H01": 0, "H02": 1, "V03": 1}
+    clean = metrics.compare({"H01": 0, "H02": 1, "V03": 1}, base, expected, ["H01"])
     assert clean["strict"] and clean["passed"]
-    one_moved = metrics.compare({"H01": 0, "H02": 0, "V04": 1}, base, expected, ["H01"])
+    one_moved = metrics.compare({"H01": 0, "H02": 0, "V03": 1}, base, expected, ["H01"])
     assert one_moved["passed"] and not one_moved["strict"] and one_moved["collateral"] == ["H02"]
-    two_moved = metrics.compare({"H01": 0, "H02": 0, "V04": 0}, base, expected, ["H01"])
+    two_moved = metrics.compare({"H01": 0, "H02": 0, "V03": 0}, base, expected, ["H01"])
     assert not two_moved["passed"]
-    not_noticed = metrics.compare({"H01": 1, "H02": 1, "V04": 1}, base, expected, ["H01"])
+    not_noticed = metrics.compare({"H01": 1, "H02": 1, "V03": 1}, base, expected, ["H01"])
     assert not not_noticed["hit"] and not not_noticed["passed"]
     nothing = metrics.compare({}, base, expected, ["H01"])
     assert nothing["targets"]["H01"]["got"] == metrics.MISSING and not nothing["passed"]
