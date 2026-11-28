@@ -199,3 +199,4 @@ Two close-talk streams (one per speaker, role known by device) remove the diariz
 
 ### Gaps
 - No hands-on test was possible; rankings combine vendor docs, one competitor-run benchmark and a June 2026 latency benchmark that predates the newest models. A 30-minute bake-off with recorded role-play audio (same phone, same room, non-native speakers) is the only way to settle which diarizer works best.
+- Hands-on result (28 Nov 2026): in our own test, Deepgram Nova-3 heard only one voice on the doctor phone, and it was about 3 times slower than Flux at ending a turn. We stay on Flux. See `nova3_speaker_labels_test.md`.

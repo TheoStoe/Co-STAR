@@ -11,7 +11,7 @@ CASE = get_case(DEFAULT_CASE_ID)
 
 def test_case_public_matches_the_app():
     p = CASE.public
-    assert list(p) == ["id", "name", "age", "initials", "caseType", "lengthMinutes", "chiefComplaint", "keyFacts", "playAs",
+    assert list(p) == ["id", "name", "age", "initials", "portraitPath", "painSpot", "caseType", "lengthMinutes", "chiefComplaint", "keyFacts", "playAs",
                        "background", "howToAct", "reasonForVisit", "painFacts", "painLocation", "profileTags", "liveCues"]
     swift = SAMPLE_DATA.read_text()
     thomas = swift[swift.index("static let thomas"):swift.index("// MARK: Simulation timing")]

@@ -5,7 +5,13 @@ struct PainBodyFigure: View {
     /// Pain spot centre and radius in viewBox units (centre of the chest).
     var spot = CGPoint(x: 100, y: 138)
     var spotRadius: CGFloat = 36
+    var showsSpot = true
+    /// True while the doctor's question about the location is the cue: the spot blinks to draw the eye.
+    var isSpotBlinking = false
     let accessibilityDescription: String
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isBlinkOn = true
 
     var body: some View {
         GeometryReader { proxy in
@@ -15,17 +21,33 @@ struct PainBodyFigure: View {
                     // systemGray3/2 stay visible on the grouped card in both modes; Gray6/5 nearly vanished in light mode.
                     .fill(LinearGradient(colors: [Color(.systemGray3), Color(.systemGray2)], startPoint: .top, endPoint: .bottom))
 
-                PainHeat(radius: spotRadius * scale)
-                    .position(x: spot.x * scale, y: spot.y * scale)
-                    .frame(width: proxy.size.width, height: proxy.size.height)
-                    .clipShape(BodyOutline())
+                Group {
+                    PainHeat(radius: spotRadius * scale)
+                        .position(x: spot.x * scale, y: spot.y * scale)
+                        .frame(width: proxy.size.width, height: proxy.size.height)
+                        .clipShape(BodyOutline())
 
-                Circle()
-                    .fill(.red)
-                    .stroke(Color(.systemBackground), lineWidth: 2 * scale)
-                    .frame(width: 9 * scale, height: 9 * scale)
-                    .position(x: spot.x * scale, y: spot.y * scale)
+                    Circle()
+                        .fill(.red)
+                        .stroke(Color(.systemBackground), lineWidth: 2 * scale)
+                        .frame(width: 9 * scale, height: 9 * scale)
+                        .position(x: spot.x * scale, y: spot.y * scale)
+                }
+                .opacity(showsSpot ? (isBlinkOn ? 1 : 0.15) : 0)
+                .scaleEffect(isSpotBlinking && isBlinkOn ? 1.35 : 1, anchor: UnitPoint(x: spot.x / BodyOutline.viewBox.width, y: spot.y / BodyOutline.viewBox.height))
             }
+        }
+        .task(id: isSpotBlinking) {
+            // Blinks until the next cue arrives; Reduce Motion keeps the spot still.
+            guard isSpotBlinking, !reduceMotion else {
+                withAnimation(.easeOut(duration: 0.2)) { isBlinkOn = true }
+                return
+            }
+            while !Task.isCancelled {
+                withAnimation(.easeInOut(duration: 0.35)) { isBlinkOn.toggle() }
+                try? await Task.sleep(for: .seconds(0.45))
+            }
+            isBlinkOn = true
         }
         .aspectRatio(BodyOutline.viewBox.width / BodyOutline.viewBox.height, contentMode: .fit)
         .accessibilityElement()
@@ -34,32 +56,18 @@ struct PainBodyFigure: View {
     }
 }
 
-/// Soft red radial glow that pulses slowly; static when Reduce Motion is on.
+/// Soft red radial glow; it stays still, the figure makes it blink on a location cue.
 private struct PainHeat: View {
     let radius: CGFloat
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     var body: some View {
-        let heat = Circle()
+        Circle()
             .fill(RadialGradient(stops: [
                 .init(color: .red.opacity(0.9), location: 0),
                 .init(color: .red.opacity(0.35), location: 0.45),
                 .init(color: .red.opacity(0), location: 1),
             ], center: .center, startRadius: 0, endRadius: radius))
             .frame(width: radius * 2, height: radius * 2)
-
-        if reduceMotion {
-            heat
-        } else {
-            heat.phaseAnimator([false, true]) { content, expanded in
-                content
-                    .scaleEffect(expanded ? 1.08 : 0.88)
-                    .opacity(expanded ? 1 : 0.8)
-            } animation: { _ in
-                .easeInOut(duration: 1.2)
-            }
-        }
     }
 }
 

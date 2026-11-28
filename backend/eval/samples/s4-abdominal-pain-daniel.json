@@ -1,0 +1,433 @@
+{
+  "id": "s4-abdominal-pain-daniel",
+  "title": "Belt-like upper abdominal pain",
+  "language": "en",
+  "source": {
+    "dataset": "zhengyun21/PMC-Patients",
+    "url": "https://huggingface.co/datasets/zhengyun21/PMC-Patients",
+    "patientUid": "4748507-1",
+    "pmid": "26904702",
+    "pmcid": "PMC4748507",
+    "filePath": "oa_comm/PMC004xxxxxx/PMC4748507.xml",
+    "article": "Successful Plasma Exchange for Acute Pancreatitis Complicated With Hypertriglyceridemia (J Investig Med High Impact Case Rep, 2015)",
+    "license": "Dataset PMC-Patients: CC BY-NC-SA 4.0. Original article in the PMC Open Access commercial-use subset (oa_comm), article licence CC BY. Only facts were taken over; the text is new.",
+    "kept": [
+      "33, male",
+      "severe abdominal pain radiating to the back since the previous day",
+      "painkillers at another hospital without relief",
+      "surgery for a non-functioning pituitary tumour 14 years ago, followed up at another hospital",
+      "appendectomy 10 years ago",
+      "hydrocortisone 10 mg daily, desmopressin 2 sprays daily",
+      "parents with hyperlipidaemia on lipid-lowering drugs",
+      "fever 38.1 °C (as feeling hot)",
+      "tachycardia (as heart racing)",
+      "no jaundice",
+      "epigastric tenderness"
+    ],
+    "adapted": [
+      "name, UK A&E setting"
+    ],
+    "added": [
+      "trigger: barbecue with fatty food",
+      "belt-like, better leaning forward",
+      "vomited twice, vomited this morning's hydrocortisone",
+      "own blood fats once high",
+      "alcohol, smoking",
+      "work, girlfriend",
+      "worry"
+    ]
+  },
+  "case": {
+    "name": "Daniel Shaw",
+    "age": 33,
+    "sex": "m",
+    "setting": "A&E",
+    "chiefComplaint": "Severe upper abdominal pain going through to the back",
+    "openingLine": "“My stomach's killing me, I can't stand it. And it goes right through to my back.”",
+    "briefing": "PATIENT BRIEFING: Daniel Shaw, 33, severe upper abdominal pain\n\nSituation\nYou are Daniel Shaw, 33. Your girlfriend drove you to A&E. You are in severe pain, sitting bent forward, and mainly want it to stop.\nOpening line: \"My stomach's killing me, I can't stand it. And it goes right through to my back.\"\n\nThe pain\n- Where: upper tummy, in the middle, like a belt round to the back.\n- Since: yesterday afternoon, after a barbecue with lots of fatty food.\n- Feels like: constant, not in waves. 9 out of 10.\n- Better: sitting bent forward. Worse: lying flat.\n- Nausea, vomited twice (last night and this morning). You say \"I've been sick\".\n- You feel hot, not measured. Only if asked: heart racing.\n- Bowels normal, skin and eyes not yellow, urine light.\n- Last night you already went to another hospital: a drip for the pain (you don't know what), no effect, then sent home.\n\nHealth\n- 14 years ago a benign tumour of the pituitary (\"the gland under the brain\"), operated on. Follow-up at another hospital.\n- Appendix out 10 years ago.\n- Your GP once said your blood fats were high; never treated.\n- Allergies: none.\n\nMedication\n- Hydrocortisone 10 mg a day (tablet), desmopressin nasal spray, two puffs a day.\n- Only if asked: you vomited this morning's hydrocortisone tablet straight back up. You did not take an extra dose.\n\nHabits\n- Non-smoker. Alcohol: three or four pints at the weekend, \"a few\" at the barbecue. No drugs.\n\nFamily and home\n- Parents: both have high blood fats, take tablets for it.\n- Software developer, office job. Lives with his girlfriend.\n\nPersonality\n- Severe pain, short answers, impatient, asks for painkillers.\n- Speaks colloquially: \"been sick\", \"the gland under the brain\", \"my stomach\" for the belly.\n- Worry: \"I just want it to stop.\" Only if asked: afraid it has to do with the old tumour.",
+    "checklist": [
+      "Location",
+      "Character",
+      "Severity",
+      "Onset",
+      "Radiation",
+      "Trigger",
+      "Relieving factors",
+      "Nausea, vomiting",
+      "Fever",
+      "Bowels, jaundice",
+      "Treatment so far",
+      "Conditions",
+      "Operations",
+      "Medication",
+      "Steroid today",
+      "Allergies",
+      "Alcohol",
+      "Smoking",
+      "Blood fats",
+      "Family",
+      "Work, home"
+    ]
+  },
+  "student": {
+    "name": "Mateo",
+    "year": "4th year, exchange student from Spain",
+    "partner": "partner",
+    "persona": "Exchange student with B2 English; a classmate plays the patient. Sticks closely to a learned exam structure, is polite, makes small grammar mistakes, does not always understand colloquial English and asks back, translates lay terms into medical terms for himself.",
+    "traits": [
+      "English B2",
+      "structured",
+      "polite",
+      "asks back"
+    ]
+  },
+  "session": {
+    "partner": "partner",
+    "lengthSeconds": 327,
+    "timing": "synthetic: speaking rate and pauses per persona"
+  },
+  "transcript": [
+    {
+      "id": 0,
+      "speaker": "doctor",
+      "seconds": 0,
+      "text": "Good afternoon. My name is Mateo, I am medical student from Spain, I am here on exchange. Everything you say is confidential. What is your name and your age, please?"
+    },
+    {
+      "id": 1,
+      "speaker": "patient",
+      "seconds": 15,
+      "text": "Shaw, Daniel. Thirty-three. Sorry, I can hardly sit still."
+    },
+    {
+      "id": 2,
+      "speaker": "doctor",
+      "seconds": 20,
+      "text": "No problem. What brings you here today?"
+    },
+    {
+      "id": 3,
+      "speaker": "patient",
+      "seconds": 24,
+      "text": "My stomach's killing me, I can't stand it. And it goes right through to my back."
+    },
+    {
+      "id": 4,
+      "speaker": "doctor",
+      "seconds": 32,
+      "text": "Goes through to the back? Sorry, you mean the pain is going to the back?"
+    },
+    {
+      "id": 5,
+      "speaker": "patient",
+      "seconds": 40,
+      "text": "Yeah. Round the back. Here."
+    },
+    {
+      "id": 6,
+      "speaker": "doctor",
+      "seconds": 44,
+      "text": "Ah, okay, to the back. Thank you. Since when you have the pain?"
+    },
+    {
+      "id": 7,
+      "speaker": "patient",
+      "seconds": 52,
+      "text": "Since yesterday afternoon."
+    },
+    {
+      "id": 8,
+      "speaker": "doctor",
+      "seconds": 56,
+      "text": "And where exactly is the pain in the abdomen?"
+    },
+    {
+      "id": 9,
+      "speaker": "patient",
+      "seconds": 61,
+      "text": "Top. In the middle. And then like a belt all the way round."
+    },
+    {
+      "id": 10,
+      "speaker": "doctor",
+      "seconds": 68,
+      "text": "How strong is the pain from zero to ten?"
+    },
+    {
+      "id": 11,
+      "speaker": "patient",
+      "seconds": 74,
+      "text": "Nine. At least."
+    },
+    {
+      "id": 12,
+      "speaker": "doctor",
+      "seconds": 77,
+      "text": "Is the pain all the time, or it comes in waves?"
+    },
+    {
+      "id": 13,
+      "speaker": "patient",
+      "seconds": 83,
+      "text": "All the time."
+    },
+    {
+      "id": 14,
+      "speaker": "doctor",
+      "seconds": 86,
+      "text": "Is there something that makes it better or worse?"
+    },
+    {
+      "id": 15,
+      "speaker": "patient",
+      "seconds": 91,
+      "text": "If I lean forward it's a bit better. Lying down is terrible."
+    },
+    {
+      "id": 16,
+      "speaker": "doctor",
+      "seconds": 99,
+      "text": "What did you do when the pain started?"
+    },
+    {
+      "id": 17,
+      "speaker": "patient",
+      "seconds": 104,
+      "text": "We were at a barbecue. I ate loads. Then it started."
+    },
+    {
+      "id": 18,
+      "speaker": "doctor",
+      "seconds": 111,
+      "text": "Do you have nausea? Or vomiting?"
+    },
+    {
+      "id": 19,
+      "speaker": "patient",
+      "seconds": 115,
+      "text": "Yeah. I've been sick twice. This morning as well."
+    },
+    {
+      "id": 20,
+      "speaker": "doctor",
+      "seconds": 121,
+      "text": "Sick? Sorry, you mean you feel ill?"
+    },
+    {
+      "id": 21,
+      "speaker": "patient",
+      "seconds": 125,
+      "text": "No, sick. Thrown up."
+    },
+    {
+      "id": 22,
+      "speaker": "doctor",
+      "seconds": 129,
+      "text": "Ah, vomited. Okay. Did you already take something for the pain?"
+    },
+    {
+      "id": 23,
+      "speaker": "patient",
+      "seconds": 136,
+      "text": "I went to another hospital last night. They gave me something, didn't do anything."
+    },
+    {
+      "id": 24,
+      "speaker": "doctor",
+      "seconds": 144,
+      "text": "Do you know which medicine?"
+    },
+    {
+      "id": 25,
+      "speaker": "patient",
+      "seconds": 148,
+      "text": "No idea. A drip."
+    },
+    {
+      "id": 26,
+      "speaker": "doctor",
+      "seconds": 151,
+      "text": "Okay. Do you have fever?"
+    },
+    {
+      "id": 27,
+      "speaker": "patient",
+      "seconds": 155,
+      "text": "I feel hot. Haven't measured it."
+    },
+    {
+      "id": 28,
+      "speaker": "doctor",
+      "seconds": 160,
+      "text": "Okay. Do you have any illnesses before?"
+    },
+    {
+      "id": 29,
+      "speaker": "patient",
+      "seconds": 164,
+      "text": "Fourteen years ago I had a tumour on the gland under the brain. They operated. It was benign."
+    },
+    {
+      "id": 30,
+      "speaker": "doctor",
+      "seconds": 173,
+      "text": "Sorry, which gland?"
+    },
+    {
+      "id": 31,
+      "speaker": "patient",
+      "seconds": 176,
+      "text": "The one under the brain. Pituitary, I think it's called."
+    },
+    {
+      "id": 32,
+      "speaker": "doctor",
+      "seconds": 181,
+      "text": "Ah, the pituitary, yes. Thank you. And other operations?"
+    },
+    {
+      "id": 33,
+      "speaker": "patient",
+      "seconds": 187,
+      "text": "Appendix. Ten years ago."
+    },
+    {
+      "id": 34,
+      "speaker": "doctor",
+      "seconds": 192,
+      "text": "Okay. Do you take regular medication?"
+    },
+    {
+      "id": 35,
+      "speaker": "patient",
+      "seconds": 196,
+      "text": "Hydrocortisone, ten milligrams a day. And a nasal spray, desmopressin, twice a day."
+    },
+    {
+      "id": 36,
+      "speaker": "doctor",
+      "seconds": 203,
+      "text": "Okay, hydrocortisone ten milligrams and desmopressin. Do you have allergies?"
+    },
+    {
+      "id": 37,
+      "speaker": "patient",
+      "seconds": 209,
+      "text": "No."
+    },
+    {
+      "id": 38,
+      "speaker": "doctor",
+      "seconds": 212,
+      "text": "Do you smoke, do you drink alcohol?"
+    },
+    {
+      "id": 39,
+      "speaker": "patient",
+      "seconds": 217,
+      "text": "Don't smoke. Alcohol, normal. A few pints at the barbecue."
+    },
+    {
+      "id": 40,
+      "speaker": "doctor",
+      "seconds": 224,
+      "text": "How much is normal?"
+    },
+    {
+      "id": 41,
+      "speaker": "patient",
+      "seconds": 227,
+      "text": "Weekends maybe three, four pints. Nothing in the week."
+    },
+    {
+      "id": 42,
+      "speaker": "doctor",
+      "seconds": 232,
+      "text": "Okay. Do you take drugs?"
+    },
+    {
+      "id": 43,
+      "speaker": "patient",
+      "seconds": 236,
+      "text": "No."
+    },
+    {
+      "id": 44,
+      "speaker": "doctor",
+      "seconds": 239,
+      "text": "Are there illnesses in your family?"
+    },
+    {
+      "id": 45,
+      "speaker": "patient",
+      "seconds": 242,
+      "text": "My parents both have high blood fats. They take tablets for it."
+    },
+    {
+      "id": 46,
+      "speaker": "doctor",
+      "seconds": 249,
+      "text": "High fats in the blood, okay, hyperlipidaemia. And you, did somebody check your blood fats one time?"
+    },
+    {
+      "id": 47,
+      "speaker": "patient",
+      "seconds": 258,
+      "text": "My GP said once they were high. Never took anything though."
+    },
+    {
+      "id": 48,
+      "speaker": "doctor",
+      "seconds": 264,
+      "text": "Okay. What is your job?"
+    },
+    {
+      "id": 49,
+      "speaker": "patient",
+      "seconds": 267,
+      "text": "Software developer. Office."
+    },
+    {
+      "id": 50,
+      "speaker": "doctor",
+      "seconds": 271,
+      "text": "Do you live alone?"
+    },
+    {
+      "id": 51,
+      "speaker": "patient",
+      "seconds": 274,
+      "text": "With my girlfriend. She's waiting outside."
+    },
+    {
+      "id": 52,
+      "speaker": "doctor",
+      "seconds": 279,
+      "text": "Okay. Mr Shaw, I make a summary. You have since yesterday evening very strong pain in the upper abdomen, it goes to the back, strength nine, with nausea and vomiting. You had operation on the pituitary and on the appendix, you take hydrocortisone and desmopressin, and in the family there are high blood fats. Is this correct?"
+    },
+    {
+      "id": 53,
+      "speaker": "patient",
+      "seconds": 306,
+      "text": "Since yesterday afternoon. But yeah. Can I please get something for the pain now?"
+    },
+    {
+      "id": 54,
+      "speaker": "doctor",
+      "seconds": 314,
+      "text": "Yes, I speak with the doctor immediately. Do you have any questions?"
+    },
+    {
+      "id": 55,
+      "speaker": "patient",
+      "seconds": 321,
+      "text": "No. I just want it to stop."
+    },
+    {
+      "id": 56,
+      "speaker": "doctor",
+      "seconds": 325,
+      "text": "Okay. Thank you."
+    }
+  ]
+}

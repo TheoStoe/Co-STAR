@@ -1,0 +1,432 @@
+{
+  "id": "s5-headache-margaret",
+  "title": "Sudden headache, drooping eyelid",
+  "language": "en",
+  "source": {
+    "dataset": "zhengyun21/PMC-Patients",
+    "url": "https://huggingface.co/datasets/zhengyun21/PMC-Patients",
+    "patientUid": "4753334-1",
+    "pmid": "26949557",
+    "pmcid": "PMC4753334",
+    "filePath": "oa_comm/PMC004xxxxxx/PMC4753334.xml",
+    "article": "Isolated Cranial Nerve-III Palsy Secondary to Perimesencephalic Subarachnoid Hemorrhage (Case Rep Neurol Med, 2016)",
+    "license": "Dataset PMC-Patients: CC BY-NC-SA 4.0. Original article in the PMC Open Access commercial-use subset (oa_comm), article licence CC BY. Only facts were taken over; the text is new.",
+    "kept": [
+      "63, female, right-handed",
+      "severe headache",
+      "difficulty opening the right eye",
+      "no eye pain",
+      "warfarin for portal vein thrombosis",
+      "INR 2.5",
+      "hypertension, hyperlipidaemia",
+      "double vision (from the limited eye movement)"
+    ],
+    "adapted": [
+      "name, UK A&E setting"
+    ],
+    "added": [
+      "sudden onset while lifting (fits a subarachnoid haemorrhage)",
+      "location, severity, nausea, neck",
+      "denied red flags",
+      "timing of the drooping lid",
+      "names of the blood pressure and cholesterol drugs",
+      "penicillin allergy",
+      "gallbladder operation",
+      "habits, family, home",
+      "worry"
+    ]
+  },
+  "case": {
+    "name": "Margaret Hayes",
+    "age": 63,
+    "sex": "f",
+    "setting": "A&E",
+    "chiefComplaint": "Sudden severe headache, drooping right eyelid",
+    "openingLine": "“I've got the most terrible headache, worse than I've ever had. And I can't open my right eye properly.”",
+    "briefing": "PATIENT BRIEFING: Margaret Hayes, 63, sudden headache\n\nSituation\nYou are Margaret Hayes, 63, born 12 March 1963. Your husband brought you to A&E and is waiting outside. You are lying on the trolley holding your hand over your right eye.\nOpening line: \"I've got the most terrible headache, worse than I've ever had. And I can't open my right eye properly.\"\n\nThe headache\n- Started: today around 3 pm, all of a sudden, when you lifted a bag of compost in the garden. \"Like someone hit me on the back of the head.\"\n- Where: first the back of the head, now everywhere.\n- How bad: 10 out of 10, the worst headache of your life.\n- Nausea, vomited once. Your neck is stiff.\n- No: fever, fall or blow to the head, passing out, fit, weakness, trouble speaking.\n- No real headaches before, no migraine.\n\nThe eye\n- About an hour after the start, the right eyelid began to droop. When you hold it up, you see double.\n- The eye itself does not hurt.\n\nHealth\n- High blood pressure, high cholesterol.\n- Two years ago a clot in the portal vein (the vein to the liver), on warfarin since.\n- Gallbladder removed 15 years ago.\n\nMedication\n- Warfarin as per your yellow book. INR last week at the GP: 2.5.\n- Ramipril 5 mg in the morning, atorvastatin 20 mg in the evening.\n- Allergy: penicillin, gives you a rash.\n\nHabits, systems\n- Non-smoker. A glass of wine at the weekend. No drugs.\n- Appetite, weight and sleep normal until today.\n\nFamily and home\n- Sister: migraine. Bleeds in the brain or aneurysms in the family: none known.\n- Retired, used to be a bookkeeper. Lives with her husband in a house with a garden. Right-handed.\n\nPersonality\n- Frightened, speaks quietly, does not understand medical terms and asks what they mean.\n- Worry, asks several times: \"Is it a stroke?\"",
+    "checklist": [
+      "Onset",
+      "Location",
+      "Severity",
+      "Trigger",
+      "Eyelid",
+      "Double vision",
+      "Nausea",
+      "Neck",
+      "Neurological deficits",
+      "Consciousness",
+      "Head injury",
+      "Past headaches",
+      "Conditions",
+      "Blood thinners",
+      "INR",
+      "Medication",
+      "Allergies",
+      "Habits",
+      "Family",
+      "Home",
+      "Worries"
+    ]
+  },
+  "student": {
+    "name": "Jonas",
+    "year": "5th year",
+    "partner": "ai",
+    "persona": "Final exams coming up. Very structured and quick, screens red flags systematically and covers a lot. Uses medical terms without explaining them, interrupts and hardly responds to feelings.",
+    "traits": [
+      "structured",
+      "fast",
+      "jargon",
+      "interrupts"
+    ]
+  },
+  "session": {
+    "partner": "ai",
+    "lengthSeconds": 224,
+    "timing": "synthetic: speaking rate and pauses per persona"
+  },
+  "transcript": [
+    {
+      "id": 0,
+      "speaker": "doctor",
+      "seconds": 0,
+      "text": "Hello, I'm Jonas, a fifth-year medical student, I'll be taking your history. Name and date of birth, please."
+    },
+    {
+      "id": 1,
+      "speaker": "patient",
+      "seconds": 7,
+      "text": "Margaret Hayes. Twelfth of March, nineteen sixty-three."
+    },
+    {
+      "id": 2,
+      "speaker": "doctor",
+      "seconds": 11,
+      "text": "What brings you in?"
+    },
+    {
+      "id": 3,
+      "speaker": "patient",
+      "seconds": 15,
+      "text": "I've got the most terrible headache, worse than I've ever had. And I can't open my right eye properly. I'm so frightened that it's —"
+    },
+    {
+      "id": 4,
+      "speaker": "doctor",
+      "seconds": 27,
+      "text": "Since when?"
+    },
+    {
+      "id": 5,
+      "speaker": "patient",
+      "seconds": 29,
+      "text": "Since this afternoon. About three o'clock."
+    },
+    {
+      "id": 6,
+      "speaker": "doctor",
+      "seconds": 33,
+      "text": "Sudden or gradual onset?"
+    },
+    {
+      "id": 7,
+      "speaker": "patient",
+      "seconds": 36,
+      "text": "All of a sudden. I was in the garden, I lifted a bag of compost, and then it was like someone hit me on the back of the head."
+    },
+    {
+      "id": 8,
+      "speaker": "doctor",
+      "seconds": 50,
+      "text": "So a thunderclap headache. Location?"
+    },
+    {
+      "id": 9,
+      "speaker": "patient",
+      "seconds": 53,
+      "text": "A what? At the back of my head. And now it's everywhere, really."
+    },
+    {
+      "id": 10,
+      "speaker": "doctor",
+      "seconds": 60,
+      "text": "Severity, zero to ten?"
+    },
+    {
+      "id": 11,
+      "speaker": "patient",
+      "seconds": 63,
+      "text": "Ten. I've never had anything like it."
+    },
+    {
+      "id": 12,
+      "speaker": "doctor",
+      "seconds": 67,
+      "text": "Nausea, vomiting?"
+    },
+    {
+      "id": 13,
+      "speaker": "patient",
+      "seconds": 69,
+      "text": "I feel sick. I was sick once."
+    },
+    {
+      "id": 14,
+      "speaker": "doctor",
+      "seconds": 73,
+      "text": "Meningism?"
+    },
+    {
+      "id": 15,
+      "speaker": "patient",
+      "seconds": 74,
+      "text": "Sorry?"
+    },
+    {
+      "id": 16,
+      "speaker": "doctor",
+      "seconds": 75,
+      "text": "Does your neck hurt when you bring your chin to your chest?"
+    },
+    {
+      "id": 17,
+      "speaker": "patient",
+      "seconds": 81,
+      "text": "Yes. It's very stiff."
+    },
+    {
+      "id": 18,
+      "speaker": "doctor",
+      "seconds": 83,
+      "text": "Okay. The ptosis on the right, since when?"
+    },
+    {
+      "id": 19,
+      "speaker": "patient",
+      "seconds": 87,
+      "text": "The what? My eye? That came about an hour later. The lid just droops."
+    },
+    {
+      "id": 20,
+      "speaker": "doctor",
+      "seconds": 94,
+      "text": "Diplopia?"
+    },
+    {
+      "id": 21,
+      "speaker": "patient",
+      "seconds": 96,
+      "text": "Pardon?"
+    },
+    {
+      "id": 22,
+      "speaker": "doctor",
+      "seconds": 97,
+      "text": "Double vision?"
+    },
+    {
+      "id": 23,
+      "speaker": "patient",
+      "seconds": 99,
+      "text": "When I hold the lid up I see everything double."
+    },
+    {
+      "id": 24,
+      "speaker": "doctor",
+      "seconds": 105,
+      "text": "Eye pain?"
+    },
+    {
+      "id": 25,
+      "speaker": "patient",
+      "seconds": 106,
+      "text": "No. The eye itself doesn't hurt."
+    },
+    {
+      "id": 26,
+      "speaker": "doctor",
+      "seconds": 110,
+      "text": "Loss of consciousness, seizures, weakness, speech problems?"
+    },
+    {
+      "id": 27,
+      "speaker": "patient",
+      "seconds": 113,
+      "text": "Um, no. I don't think so. No."
+    },
+    {
+      "id": 28,
+      "speaker": "doctor",
+      "seconds": 117,
+      "text": "Trauma? Did you fall, hit your head?"
+    },
+    {
+      "id": 29,
+      "speaker": "patient",
+      "seconds": 121,
+      "text": "No."
+    },
+    {
+      "id": 30,
+      "speaker": "doctor",
+      "seconds": 122,
+      "text": "Fever?"
+    },
+    {
+      "id": 31,
+      "speaker": "patient",
+      "seconds": 123,
+      "text": "No."
+    },
+    {
+      "id": 32,
+      "speaker": "doctor",
+      "seconds": 125,
+      "text": "Any headaches or migraine before?"
+    },
+    {
+      "id": 33,
+      "speaker": "patient",
+      "seconds": 128,
+      "text": "No, never anything like this."
+    },
+    {
+      "id": 34,
+      "speaker": "doctor",
+      "seconds": 131,
+      "text": "Past medical history?"
+    },
+    {
+      "id": 35,
+      "speaker": "patient",
+      "seconds": 134,
+      "text": "High blood pressure. And my cholesterol's too high. And two years ago I had a clot in the portal vein."
+    },
+    {
+      "id": 36,
+      "speaker": "doctor",
+      "seconds": 144,
+      "text": "Are you anticoagulated?"
+    },
+    {
+      "id": 37,
+      "speaker": "patient",
+      "seconds": 147,
+      "text": "Sorry?"
+    },
+    {
+      "id": 38,
+      "speaker": "doctor",
+      "seconds": 148,
+      "text": "Are you on blood thinners?"
+    },
+    {
+      "id": 39,
+      "speaker": "patient",
+      "seconds": 151,
+      "text": "Yes. Warfarin."
+    },
+    {
+      "id": 40,
+      "speaker": "doctor",
+      "seconds": 153,
+      "text": "Last INR?"
+    },
+    {
+      "id": 41,
+      "speaker": "patient",
+      "seconds": 155,
+      "text": "Last week at the GP. Two point five, I think."
+    },
+    {
+      "id": 42,
+      "speaker": "doctor",
+      "seconds": 161,
+      "text": "Other medication?"
+    },
+    {
+      "id": 43,
+      "speaker": "patient",
+      "seconds": 163,
+      "text": "Ramipril for my blood pressure. And atorvastatin."
+    },
+    {
+      "id": 44,
+      "speaker": "doctor",
+      "seconds": 167,
+      "text": "Allergies?"
+    },
+    {
+      "id": 45,
+      "speaker": "patient",
+      "seconds": 168,
+      "text": "Penicillin. I get a rash."
+    },
+    {
+      "id": 46,
+      "speaker": "doctor",
+      "seconds": 171,
+      "text": "Operations?"
+    },
+    {
+      "id": 47,
+      "speaker": "patient",
+      "seconds": 172,
+      "text": "My gallbladder. Fifteen years ago."
+    },
+    {
+      "id": 48,
+      "speaker": "doctor",
+      "seconds": 175,
+      "text": "Smoking, alcohol?"
+    },
+    {
+      "id": 49,
+      "speaker": "patient",
+      "seconds": 177,
+      "text": "I don't smoke. A glass of wine at the weekend."
+    },
+    {
+      "id": 50,
+      "speaker": "doctor",
+      "seconds": 182,
+      "text": "Family history: aneurysms, strokes, brain haemorrhages?"
+    },
+    {
+      "id": 51,
+      "speaker": "patient",
+      "seconds": 186,
+      "text": "Not that I know of. My sister gets migraines. Is it a stroke? I'm so frightened."
+    },
+    {
+      "id": 52,
+      "speaker": "doctor",
+      "seconds": 194,
+      "text": "The CT will tell us. Social situation?"
+    },
+    {
+      "id": 53,
+      "speaker": "patient",
+      "seconds": 198,
+      "text": "I live with my husband. He's waiting outside."
+    },
+    {
+      "id": 54,
+      "speaker": "doctor",
+      "seconds": 202,
+      "text": "Good. Quick summary: sixty-three-year-old woman with an acute thunderclap headache since 3 pm on lifting, meningism, nausea, right-sided ptosis with diplopia, on warfarin for portal vein thrombosis, INR two point five. I'll inform the registrar right away, you'll have a CT head shortly."
+    },
+    {
+      "id": 55,
+      "speaker": "patient",
+      "seconds": 217,
+      "text": "Okay. But what does that mean?"
+    },
+    {
+      "id": 56,
+      "speaker": "doctor",
+      "seconds": 221,
+      "text": "The doctor will explain in a moment. Please stay lying down."
+    }
+  ]
+}

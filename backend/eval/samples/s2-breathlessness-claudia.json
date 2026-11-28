@@ -1,0 +1,428 @@
+{
+  "id": "s2-breathlessness-claudia",
+  "title": "Increasing breathlessness",
+  "language": "en",
+  "source": {
+    "dataset": "harishnair04/mtsamples",
+    "url": "https://huggingface.co/datasets/harishnair04/mtsamples",
+    "row": 3203,
+    "sampleName": "Trouble breathing",
+    "specialty": "General Medicine",
+    "license": "Hugging Face tag apache-2.0, set by the uploader. The source site mtsamples.com grants no licence and calls the samples “for reference purpose only”. Only facts were taken over; the text is new.",
+    "kept": [
+      "37, female, German",
+      "breathlessness creeping up over a year",
+      "worse for 2 weeks, with a dry cough",
+      "limiting daily activity for 1 week",
+      "today breathless after a short distance, now at rest, cannot finish sentences",
+      "denies: orthopnoea, paroxysmal nocturnal dyspnoea, leg swelling, chest pain, weight change, fever, chills, palpitations, sick contacts",
+      "no IV drug use, no tattoos, no high-risk sexual behaviour",
+      "half a pack a day for 20 years, stopped 2 months ago",
+      "pulmonary embolism treated with thrombolysis in Germany, then warfarin for 6 months",
+      "recurrent venous thromboembolism, then IVC filter in Germany",
+      "psoriasis",
+      "no miscarriages",
+      "no recent travel, no occupational exposure",
+      "very active before, exercised regularly"
+    ],
+    "adapted": [
+      "years 1997/1999 → at 22 and 24 (so her age fits 2026)",
+      "lives in the US → lives in the UK (still German, first events treated in Germany)"
+    ],
+    "added": [
+      "name",
+      "work as a primary school teacher, two children",
+      "stairs to a second-floor flat",
+      "medication (steroid cream), no pill",
+      "allergies",
+      "family history",
+      "worry"
+    ]
+  },
+  "case": {
+    "name": "Claudia Seidl",
+    "age": 37,
+    "sex": "f",
+    "setting": "A&E",
+    "chiefComplaint": "Increasing breathlessness",
+    "openingLine": "“I've been getting more and more out of breath. For days. Today nothing worked.”",
+    "briefing": "PATIENT BRIEFING: Claudia Seidl, 37, increasing breathlessness\n\nSituation\nYou are Claudia Seidl, 37. You grew up in Germany and have lived in the UK for many years. Your husband brought you to A&E and is waiting outside. You are breathless even at rest and speak only in short phrases, stopping to catch your breath.\nOpening line: \"I've been getting more and more out of breath. For days. Today nothing worked.\"\n\nThe breathlessness\n- Crept up over about a year, at first only when running.\n- Much worse for two weeks, with a dry, tickly cough, no phlegm.\n- For a week it has limited daily life: you need a break on the stairs to your second-floor flat.\n- Today after only a few metres, now even at rest.\n- No: chest pain, breathlessness lying flat (lying flat is fine), waking at night short of breath, swollen legs, palpitations, fever, chills, weight change, coughing blood. Nobody around you is ill.\n\nHealth\n- At 22: pulmonary embolism (a clot in the lung) in Germany, treated with clot-busting drugs, then warfarin for six months.\n- At 24: another clot in the leg, then a filter put into the big vein (IVC filter), also in Germany. No blood thinners since.\n- Psoriasis.\n- Two pregnancies, two children (8 and 11), no miscarriages.\n- Operations: only the filter. Allergies: none.\n\nMedication\n- Steroid cream for the psoriasis when needed. No pill (advised against because of the clots). No herbal remedies.\n\nHabits\n- Smoking: half a pack a day for 20 years, stopped two months ago.\n- Alcohol: rarely a glass of wine. No drugs, never injected anything. No tattoos.\n\nSystems\n- Appetite and weight normal, sleep fine, bowels and water normal.\n\nFamily and home\n- Nothing known in the family.\n- Primary school teacher, no dust or chemicals at work. No recent travel.\n- Married, two children. Very sporty until a year ago, ran three times a week.\n\nPersonality\n- Cooperative, anxious, needs to catch her breath after a few words.\n- Worry: \"Is it another clot?\"",
+    "checklist": [
+      "Onset, course",
+      "Exercise tolerance",
+      "Cough",
+      "Chest pain",
+      "Associated symptoms",
+      "Past clots",
+      "Blood thinners",
+      "Conditions",
+      "Operations",
+      "Medication",
+      "Hormones",
+      "Allergies",
+      "Smoking",
+      "Alcohol, drugs",
+      "Pregnancies",
+      "Travel",
+      "Work, exposure",
+      "Systems review",
+      "Family",
+      "Worries"
+    ]
+  },
+  "student": {
+    "name": "Lena",
+    "year": "2nd year",
+    "partner": "partner",
+    "persona": "First history in the communication course; a classmate plays the patient. Friendly and nervous, works through a memorised list of closed questions, pauses a lot and often says “okay”. Lets the patient finish, but rarely picks up on hints.",
+    "traits": [
+      "nervous",
+      "question list",
+      "long pauses",
+      "lets patient finish"
+    ]
+  },
+  "session": {
+    "partner": "partner",
+    "lengthSeconds": 327,
+    "timing": "synthetic: speaking rate and pauses per persona"
+  },
+  "transcript": [
+    {
+      "id": 0,
+      "speaker": "doctor",
+      "seconds": 0,
+      "text": "Um, hello. Hi. I'm Lena, I'm a medical student. I'd like to ask you a few questions, is that okay?"
+    },
+    {
+      "id": 1,
+      "speaker": "patient",
+      "seconds": 11,
+      "text": "Yes. Sure."
+    },
+    {
+      "id": 2,
+      "speaker": "doctor",
+      "seconds": 16,
+      "text": "Okay. Um, what's your name and how old are you?"
+    },
+    {
+      "id": 3,
+      "speaker": "patient",
+      "seconds": 22,
+      "text": "Claudia Seidl. Thirty-seven."
+    },
+    {
+      "id": 4,
+      "speaker": "doctor",
+      "seconds": 26,
+      "text": "Thank you. What brings you in today?"
+    },
+    {
+      "id": 5,
+      "speaker": "patient",
+      "seconds": 32,
+      "text": "I've been getting more and more out of breath. For days. Today nothing worked."
+    },
+    {
+      "id": 6,
+      "speaker": "doctor",
+      "seconds": 43,
+      "text": "Okay. Since when exactly?"
+    },
+    {
+      "id": 7,
+      "speaker": "patient",
+      "seconds": 48,
+      "text": "Really bad for two weeks. But actually for a year. When I do sport."
+    },
+    {
+      "id": 8,
+      "speaker": "doctor",
+      "seconds": 62,
+      "text": "Okay. Um, do you have any chest pain?"
+    },
+    {
+      "id": 9,
+      "speaker": "patient",
+      "seconds": 68,
+      "text": "No."
+    },
+    {
+      "id": 10,
+      "speaker": "doctor",
+      "seconds": 72,
+      "text": "Cough?"
+    },
+    {
+      "id": 11,
+      "speaker": "patient",
+      "seconds": 75,
+      "text": "Yes. Two weeks. Dry."
+    },
+    {
+      "id": 12,
+      "speaker": "doctor",
+      "seconds": 79,
+      "text": "Are you coughing anything up?"
+    },
+    {
+      "id": 13,
+      "speaker": "patient",
+      "seconds": 84,
+      "text": "No. Dry."
+    },
+    {
+      "id": 14,
+      "speaker": "doctor",
+      "seconds": 88,
+      "text": "Oh, right, sorry. Um, do you have a fever?"
+    },
+    {
+      "id": 15,
+      "speaker": "patient",
+      "seconds": 94,
+      "text": "No."
+    },
+    {
+      "id": 16,
+      "speaker": "doctor",
+      "seconds": 99,
+      "text": "Okay. Do you have palpitations?"
+    },
+    {
+      "id": 17,
+      "speaker": "patient",
+      "seconds": 104,
+      "text": "No."
+    },
+    {
+      "id": 18,
+      "speaker": "doctor",
+      "seconds": 107,
+      "text": "Swollen legs?"
+    },
+    {
+      "id": 19,
+      "speaker": "patient",
+      "seconds": 110,
+      "text": "No."
+    },
+    {
+      "id": 20,
+      "speaker": "doctor",
+      "seconds": 113,
+      "text": "Can you lie flat at night?"
+    },
+    {
+      "id": 21,
+      "speaker": "patient",
+      "seconds": 117,
+      "text": "Yes. That's fine."
+    },
+    {
+      "id": 22,
+      "speaker": "doctor",
+      "seconds": 126,
+      "text": "Okay. Do you have any medical conditions?"
+    },
+    {
+      "id": 23,
+      "speaker": "patient",
+      "seconds": 131,
+      "text": "When I was twenty-two I had a pulmonary embolism. And two years later another clot. Then they put in a filter. In the big vein."
+    },
+    {
+      "id": 24,
+      "speaker": "doctor",
+      "seconds": 152,
+      "text": "Okay. Any other conditions?"
+    },
+    {
+      "id": 25,
+      "speaker": "patient",
+      "seconds": 155,
+      "text": "Psoriasis."
+    },
+    {
+      "id": 26,
+      "speaker": "doctor",
+      "seconds": 160,
+      "text": "Okay. Have you had any operations?"
+    },
+    {
+      "id": 27,
+      "speaker": "patient",
+      "seconds": 165,
+      "text": "Only the filter. Nothing else."
+    },
+    {
+      "id": 28,
+      "speaker": "doctor",
+      "seconds": 171,
+      "text": "Okay. Do you take any medication?"
+    },
+    {
+      "id": 29,
+      "speaker": "patient",
+      "seconds": 175,
+      "text": "Only a cream. For the skin."
+    },
+    {
+      "id": 30,
+      "speaker": "doctor",
+      "seconds": 181,
+      "text": "Okay. So no tablets?"
+    },
+    {
+      "id": 31,
+      "speaker": "patient",
+      "seconds": 184,
+      "text": "No."
+    },
+    {
+      "id": 32,
+      "speaker": "doctor",
+      "seconds": 187,
+      "text": "Do you have any allergies?"
+    },
+    {
+      "id": 33,
+      "speaker": "patient",
+      "seconds": 191,
+      "text": "None."
+    },
+    {
+      "id": 34,
+      "speaker": "doctor",
+      "seconds": 196,
+      "text": "Okay. Do you smoke?"
+    },
+    {
+      "id": 35,
+      "speaker": "patient",
+      "seconds": 200,
+      "text": "Stopped two months ago."
+    },
+    {
+      "id": 36,
+      "speaker": "doctor",
+      "seconds": 205,
+      "text": "Oh, great! And before, how much?"
+    },
+    {
+      "id": 37,
+      "speaker": "patient",
+      "seconds": 210,
+      "text": "Half a pack a day. For twenty years."
+    },
+    {
+      "id": 38,
+      "speaker": "doctor",
+      "seconds": 222,
+      "text": "Okay. And alcohol?"
+    },
+    {
+      "id": 39,
+      "speaker": "patient",
+      "seconds": 225,
+      "text": "Hardly. A glass of wine sometimes."
+    },
+    {
+      "id": 40,
+      "speaker": "doctor",
+      "seconds": 233,
+      "text": "Okay. Um, sorry, I just need to check something."
+    },
+    {
+      "id": 41,
+      "speaker": "doctor",
+      "seconds": 243,
+      "text": "Have you lost any weight?"
+    },
+    {
+      "id": 42,
+      "speaker": "patient",
+      "seconds": 248,
+      "text": "No."
+    },
+    {
+      "id": 43,
+      "speaker": "doctor",
+      "seconds": 252,
+      "text": "Okay. What do you do for work?"
+    },
+    {
+      "id": 44,
+      "speaker": "patient",
+      "seconds": 257,
+      "text": "I'm a teacher. Primary school."
+    },
+    {
+      "id": 45,
+      "speaker": "doctor",
+      "seconds": 264,
+      "text": "Okay. And are there any illnesses in your family?"
+    },
+    {
+      "id": 46,
+      "speaker": "patient",
+      "seconds": 271,
+      "text": "Not that I know."
+    },
+    {
+      "id": 47,
+      "speaker": "doctor",
+      "seconds": 276,
+      "text": "Okay. Um, have you travelled recently?"
+    },
+    {
+      "id": 48,
+      "speaker": "patient",
+      "seconds": 281,
+      "text": "No."
+    },
+    {
+      "id": 49,
+      "speaker": "doctor",
+      "seconds": 285,
+      "text": "Okay. Is anyone around you ill at the moment?"
+    },
+    {
+      "id": 50,
+      "speaker": "patient",
+      "seconds": 291,
+      "text": "No."
+    },
+    {
+      "id": 51,
+      "speaker": "doctor",
+      "seconds": 298,
+      "text": "Okay. Um, I think that's all from me. Do you have any questions?"
+    },
+    {
+      "id": 52,
+      "speaker": "patient",
+      "seconds": 306,
+      "text": "Is it another clot?"
+    },
+    {
+      "id": 53,
+      "speaker": "doctor",
+      "seconds": 312,
+      "text": "Um, I'm afraid I can't say yet. The doctor will have to examine you. Sorry."
+    },
+    {
+      "id": 54,
+      "speaker": "patient",
+      "seconds": 321,
+      "text": "Okay."
+    },
+    {
+      "id": 55,
+      "speaker": "doctor",
+      "seconds": 325,
+      "text": "Thank you very much, Mrs Seidl."
+    }
+  ]
+}

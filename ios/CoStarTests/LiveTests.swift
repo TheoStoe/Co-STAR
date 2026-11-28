@@ -218,3 +218,13 @@ private final class RecordingTransport: LiveTransport {
     func send(audio: Data) {}
     func close() {}
 }
+
+struct PainAreaTests {
+    @Test func cueLightsTheFactsItsAnswerNames() {
+        let thomas = SampleData.thomas
+        #expect(PainArea.areas(of: LiveCue(topic: "Pain duration", keyword: "2 weeks, stairs"), in: thomas) == [.since, .trigger])
+        #expect(PainArea.areas(of: LiveCue(topic: "Breathless?", keyword: "Breathless, only on stairs"), in: thomas) == [.trigger])
+        #expect(PainArea.areas(of: LiveCue(topic: "Where?", keyword: "Centre of chest"), in: thomas) == [.location])
+        #expect(PainArea.areas(of: LiveCue(topic: "Smoking", keyword: "A few times a week"), in: thomas).isEmpty)
+    }
+}

@@ -9,6 +9,8 @@ PUBLIC = {
     "name": "Thomas",
     "age": 58,
     "initials": "TB",
+    "portraitPath": f"/static/personas/{ID}-home-palette.jpg",
+    "painSpot": {"x": 100, "y": 138},
     "caseType": "History taking",
     "lengthMinutes": 10,
     "chiefComplaint": "Chest tightness",

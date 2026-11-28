@@ -23,6 +23,24 @@ struct RemoteServiceHTTPTests {
      "summary":"","strength":"","nextTime":"","changeSinceLast":0,"sources":[],"transcript":[]}
     """
 
+    @Test func personaListUsesBackendEndpoint() async throws {
+        let service = service(responses: [(200, "[\(RemoteDecodingTests.caseJSON)]")])
+        let cases = try await service.practiceCases()
+        #expect(cases.count == 1)
+        #expect(cases.first?.name == "Thomas")
+        let request = try #require(StubProtocol.requests.withLock { $0.first })
+        #expect(request.url?.path == "/v1/cases")
+    }
+
+    @Test func portraitUsesConfiguredBackendOrigin() throws {
+        let service = RemoteCoStarService(baseURL: URL(string: "http://192.168.1.20:8100")!, deviceID: "phone")
+        var patientCase = SampleData.thomas
+        patientCase.portraitPath = "/static/personas/thomas-58-chest-tightness.jpg"
+        #expect(service.portraitURL(for: patientCase)?.absoluteString ==
+                "http://192.168.1.20:8100/static/personas/thomas-58-chest-tightness.jpg")
+        #expect(service.portraitURL(for: SampleData.thomas) == nil)
+    }
+
     @Test func feedbackPollsWhileScoring() async throws {
         let service = service(responses: [(202, #"{"status":"scoring"}"#), (202, #"{"status":"scoring"}"#), (200, Self.feedbackJSON)])
         let feedback = try await service.feedback(for: "s1")

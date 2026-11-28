@@ -1,0 +1,7 @@
+Use case: lighting-weather
+Asset type: existing fictional patient painting, color refinement only.
+Image 1 is the edit target. Image 2 is a COLOR REFERENCE ONLY: the hand artwork used on the app Home screen.
+
+Make a restrained color-grade adjustment to Image 1 so it belongs beside Image 2. Reduce the strong mustard-yellow/ochre/sepia cast. Move the plaster background toward pale warm ivory, chalk, subtle stone-grey, and a hint of dusty blush. Lighten the overall paint slightly and soften contrast and saturation, following the faded fresco pigments of Image 2. Keep natural skin color and the existing clothing colors, just more muted and harmonious. It should still look like an aged Renaissance painting, with enough depth for the portrait to remain expressive, not washed out.
+
+Preserve the exact same person's identity, face, age, hair, clothing, pose, body proportions, image framing, full-body silhouette, existing brushwork, and interconnected irregular craquelure. Preserve cracks across the face and clothing. Change only the color treatment and gently softened tonal balance. Do not introduce any hands, objects, people, anatomical changes, new cracks, costumes, text, watermarks, borders, or frame. Do not change the composition or crop. The reference is not an image to copy into the painting.

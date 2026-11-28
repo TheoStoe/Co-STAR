@@ -43,6 +43,15 @@ struct RemoteCoStarService: CoStarService {
         try await get("v1/cases/next")
     }
 
+    func practiceCases() async throws -> [PatientCase] {
+        try await get("v1/cases")
+    }
+
+    func portraitURL(for patientCase: PatientCase) -> URL? {
+        guard let path = patientCase.portraitPath else { return nil }
+        return URL(string: path, relativeTo: baseURL)?.absoluteURL
+    }
+
     func debriefTopics(for sessionID: SessionID) async throws -> [DebriefTopic] {
         try await get("v1/sessions/\(sessionID)/debrief-topics")
     }

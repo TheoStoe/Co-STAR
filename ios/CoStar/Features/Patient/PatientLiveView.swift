@@ -7,6 +7,8 @@ struct PatientLiveView: View {
 
     @State private var tab: LiveTab = .pain
     @State private var isConfirmingEnd = false
+    /// Pain tab parts the doctor has asked about; they stay lit for the rest of the session.
+    @State private var askedAreas: Set<PainArea> = []
 
     private var tabPicker: some View {
         Picker("View", selection: $tab) {
@@ -27,7 +29,11 @@ struct PatientLiveView: View {
                 }
 
                 switch tab {
-                case .pain: PainTab(patientCase: patientCase)
+                case .pain: PainTab(
+                    patientCase: patientCase,
+                    askedAreas: askedAreas,
+                    currentAreas: session.live?.cue.map { PainArea.areas(of: $0, in: patientCase) } ?? []
+                )
                 case .profile: ProfileTab(patientCase: patientCase)
                 }
             }
@@ -56,6 +62,10 @@ struct PatientLiveView: View {
                 ElapsedTimeLine(seconds: session.elapsedSeconds)
             }
             .padding(.horizontal)
+        }
+        .onChange(of: session.live?.cue) { _, cue in
+            guard let cue else { return }
+            askedAreas.formUnion(PainArea.areas(of: cue, in: session.patientCase))
         }
         // A phone that reconnects takes the server's clock.
         .onChange(of: session.live?.liveSeconds) { _, seconds in
@@ -99,36 +109,66 @@ private extension View {
 }
 
 /// Body figure next to the three pain facts; stacked at accessibility text sizes.
+/// Facts stay a bit faint until the doctor asks about them, then light up. The pain spot blinks while "Where?" is the cue.
 private struct PainTab: View {
     let patientCase: PatientCase
+    var askedAreas: Set<PainArea> = []
+    /// The areas of the cue on screen now.
+    var currentAreas: Set<PainArea> = []
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(spacing: 12))
             : AnyLayout(HStackLayout(spacing: 12))
         layout {
-            PainBodyFigure(accessibilityDescription: patientCase.painLocation)
-                .frame(width: 132, height: 330)
+            PainBodyFigure(
+                spot: CGPoint(x: patientCase.painSpot?.x ?? 100, y: patientCase.painSpot?.y ?? 138),
+                showsSpot: patientCase.painSpot != nil || patientCase.id == SampleData.thomas.id,
+                isSpotBlinking: currentAreas.contains(.location),
+                accessibilityDescription: patientCase.painLocation
+            )
+                .frame(width: 116, height: 290)
                 .padding(.vertical, 10)
                 .padding(.horizontal, 14)
                 .liveCard(cornerRadius: 32)
 
             VStack(spacing: 10) {
                 ForEach(patientCase.painFacts) { fact in
+                    let area = PainArea(factLabel: fact.label)
+                    // A fact without a known area is always lit.
+                    let isLit = area.map(askedAreas.contains) ?? true
+                    // Only the facts of the cue on screen get the red border and tint.
+                    let isCurrent = area.map(currentAreas.contains) ?? false
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(fact.label)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                        Label {
+                            Text(fact.label)
+                        } icon: {
+                            Image(systemName: area?.symbol ?? "info.circle.fill")
+                                .foregroundStyle(isLit ? .red : .secondary)
+                                .symbolEffect(.bounce, value: isLit)
+                        }
+                        .font(.headline)
+                        .foregroundStyle(.primary.opacity(0.85))
                         Text(fact.value)
                             .font(.title.bold())
                             .monospacedDigit()
+                            .opacity(isLit ? 1 : 0.75)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 14)
                     .liveCard()
+                    .background(.red.opacity(isCurrent ? 0.14 : 0), in: .rect(cornerRadius: 22))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 22)
+                            .strokeBorder(.red.opacity(isCurrent ? 1 : 0), lineWidth: 4)
+                    }
+                    .scaleEffect(isLit || reduceMotion ? 1 : 0.97)
+                    .animation(reduceMotion ? nil : .spring(duration: 0.5, bounce: 0.4), value: isLit)
+                    .animation(.easeInOut(duration: 0.3), value: isCurrent)
                     .accessibilityElement(children: .combine)
                 }
             }
@@ -144,6 +184,9 @@ private struct ProfileTab: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            PatientPortraitView(patientCase: patientCase, width: 160, height: 200)
+                .frame(maxWidth: .infinity)
+
             VStack(alignment: .leading, spacing: 2) {
                 Text("Play as")
                     .font(.footnote)
@@ -172,7 +215,7 @@ private struct ProfileTab: View {
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .accessibilityAddTraits(.isHeader)
-                ForEach(patientCase.howToAct.filter { $0.trait != nil }) { cue in
+                ForEach(patientCase.howToAct) { cue in
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Text(cue.behaviour)
                             .font(.callout.weight(.semibold))
@@ -192,23 +235,45 @@ private struct ProfileTab: View {
     }
 }
 
-/// The screen's one strong element: an inverted card with the doctor's topic and the whispered answer keyword.
+/// The screen's one strong element: an inverted card with the doctor's topic, its icon and the whispered answer keyword.
 private struct CueCard: View {
     let cue: LiveCue?
     var isConnected = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @ScaledMetric(relativeTo: .largeTitle) private var keywordSize: CGFloat = 40
+    @ScaledMetric(relativeTo: .largeTitle) private var keywordSize: CGFloat = 36
+    @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 46
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label(cue?.topic ?? "Cues", systemImage: "ear")
-                .font(.subheadline.weight(.semibold))
-                .opacity(0.7)
-            Text(keyword)
-                .font(.system(size: keywordSize, weight: .heavy))
-                .lineLimit(3)
-                .minimumScaleFactor(0.6)
+        HStack(alignment: .center, spacing: 14) {
+            VStack(alignment: .leading, spacing: 8) {
+                Label(cue?.topic ?? "Cues", systemImage: "ear")
+                    .font(.title3.weight(.bold))
+                    .opacity(0.9)
+                Text(keyword)
+                    .font(.system(size: keywordSize, weight: .heavy))
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.6)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            let icon = cue.map { CueSymbol.name(for: $0.topic) } ?? "ear"
+            Group {
+                if CueSymbol.isEmoji(icon) {
+                    Text(icon)
+                        .font(.system(size: iconSize))
+                        .transition(.scale.combined(with: .opacity))
+                } else {
+                    Image(systemName: icon)
+                        .font(.system(size: iconSize, weight: .semibold))
+                        .contentTransition(.symbolEffect(.replace))
+                        .symbolEffect(.bounce, value: cue)
+                        // Gently pulses while waiting for the doctor's next question.
+                        .symbolEffect(.pulse, isActive: cue == nil)
+                }
+            }
+            .frame(width: iconSize * 1.2, height: iconSize * 1.2)
+            .accessibilityHidden(true)
         }
         .contentTransition(.opacity)
         .animation(reduceMotion ? nil : .smooth, value: cue)
@@ -253,6 +318,109 @@ private struct ElapsedTimeLine: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Live, elapsed time")
         .accessibilityValue(Duration.seconds(seconds).formatted(.units(allowed: [.minutes, .seconds], width: .wide)))
+    }
+}
+
+/// Picks an SF Symbol for a cue topic. Topics are catalog labels ("Medication") or free LLM labels ("Current medicines"),
+/// so the topic is matched by word parts; the first match wins.
+enum CueSymbol {
+    private static let rules: [(parts: [String], symbol: String)] = [
+        // SF Symbols has no cigarette, so smoking uses the emoji.
+        (["smok", "cigar"], "🚬"),
+        (["took anything", "medic", "tablet", "pill", "drug"], "pills.fill"),
+        (["heartburn"], "flame.fill"),
+        (["palpitation"], "waveform.path.ecg"),
+        (["breath", "lying", "cough", "lung"], "lungs.fill"),
+        (["why now", "reason"], "questionmark.bubble.fill"),
+        (["where", "location"], "scope"),
+        (["spread", "radiat"], "arrow.up.and.down.and.arrow.left.and.right"),
+        (["how bad", "severity", "pain now", "scale"], "gauge.with.dots.needle.67percent"),
+        (["since", "how long", "how often", "when", "start"], "clock.fill"),
+        (["trigger", "worse", "better", "stairs"], "figure.stairs"),
+        (["fitness", "sport", "exercise"], "figure.run"),
+        (["legs", "swell"], "figure.walk"),
+        (["pain", "feels"], "bolt.heart.fill"),
+        (["family", "father", "mother"], "figure.2.and.child.holdinghands"),
+        (["home", "live", "wife"], "house.fill"),
+        (["came with", "arriv"], "car.fill"),
+        (["job", "work", "occupation"], "briefcase.fill"),
+        (["stress"], "tornado"),
+        (["alcohol", "drink", "beer"], "wineglass.fill"),
+        (["caffeine", "coffee", "tea"], "cup.and.saucer.fill"),
+        (["condition", "illness", "blood pressure", "heart test"], "heart.text.square.fill"),
+        (["allerg"], "allergens.fill"),
+        (["operation", "hospital", "surgery"], "cross.case.fill"),
+        (["worr", "afraid", "concern"], "exclamationmark.bubble.fill"),
+        (["mood", "feeling low", "depress"], "cloud.rain.fill"),
+        (["name", "age", "birth"], "person.text.rectangle.fill"),
+        (["meal", "food", "eat", "diet"], "fork.knife"),
+        (["sick", "dizzy", "nausea"], "face.dashed"),
+        (["sleep"], "bed.double.fill"),
+        (["weight", "height"], "scalemass.fill"),
+        (["travel"], "airplane"),
+        (["own idea", "cause", "think"], "lightbulb.fill"),
+        (["general", "fever", "appetite"], "thermometer.medium"),
+        (["bowel", "urine"], "toilet.fill"),
+    ]
+
+    /// An SF Symbol name, or an emoji where SF Symbols has no fitting icon.
+    static func name(for topic: String) -> String {
+        rules.first { matches(topic, $0.parts) }?.symbol ?? "text.bubble.fill"
+    }
+
+    static func isEmoji(_ icon: String) -> Bool {
+        !icon.allSatisfy(\.isASCII)
+    }
+
+    /// True when a part starts a word of the topic, so "tea" matches "Tea, coffee" but not "Steady".
+    static func matches(_ topic: String, _ parts: [String]) -> Bool {
+        let words = " " + topic.lowercased().map { $0.isLetter ? $0 : " " }.map(String.init).joined()
+        return parts.contains { words.contains(" " + $0) }
+    }
+}
+
+/// The parts of the Pain tab that light up once the doctor asks about them.
+enum PainArea: Hashable {
+    case location, since, severity, trigger
+
+    /// The area a cue topic asks about, e.g. "Where?" → location; nil for topics outside the Pain tab.
+    init?(topic: String) {
+        func has(_ parts: String...) -> Bool { CueSymbol.matches(topic, parts) }
+        if has("where", "location", "spread", "radiat") { self = .location }
+        else if has("since", "how long", "how often", "when", "start", "duration") { self = .since }
+        else if has("how bad", "severity", "pain now", "scale") { self = .severity }
+        else if has("trigger", "worse", "better", "stairs") { self = .trigger }
+        else { return nil }
+    }
+
+    /// The areas a cue touches: the one its topic asks about, plus every fact whose value the answer names
+    /// ("2 weeks, stairs" → since and trigger).
+    static func areas(of cue: LiveCue, in patientCase: PatientCase) -> Set<PainArea> {
+        var areas = Set([PainArea(topic: cue.topic)].compactMap { $0 })
+        let answer = cue.keyword.lowercased()
+        for fact in patientCase.painFacts where answer.contains(fact.value.lowercased()) {
+            if let area = PainArea(factLabel: fact.label) { areas.insert(area) }
+        }
+        return areas
+    }
+
+    /// The area of a pain fact card by its label ("Since", "Pain", "Trigger").
+    init?(factLabel: String) {
+        switch factLabel.lowercased() {
+        case "since": self = .since
+        case "pain": self = .severity
+        case "trigger": self = .trigger
+        default: return nil
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .location: "scope"
+        case .since: "clock.fill"
+        case .severity: "gauge.with.dots.needle.67percent"
+        case .trigger: "figure.stairs"
+        }
     }
 }
 

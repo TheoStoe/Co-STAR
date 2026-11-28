@@ -6,6 +6,8 @@ protocol CoStarService: Sendable {
     func sessions() async throws -> [SessionSummary]
     /// The case to practise next.
     func practiceCase() async throws -> PatientCase
+    func practiceCases() async throws -> [PatientCase]
+    func portraitURL(for patientCase: PatientCase) -> URL?
     /// Throws `.timedOut` if scoring takes too long.
     func feedback(for sessionID: SessionID) async throws -> Feedback
     func debriefTopics(for sessionID: SessionID) async throws -> [DebriefTopic]
@@ -54,4 +56,12 @@ enum CoStarServiceError: Error, Equatable {
 
 extension EnvironmentValues {
     @Entry var coStarService: any CoStarService = SampleCoStarService()
+}
+
+extension CoStarService {
+    func practiceCases() async throws -> [PatientCase] {
+        [try await practiceCase()]
+    }
+
+    func portraitURL(for patientCase: PatientCase) -> URL? { nil }
 }

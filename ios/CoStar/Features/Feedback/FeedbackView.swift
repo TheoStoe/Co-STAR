@@ -122,12 +122,12 @@ struct FeedbackView: View {
         }
     }
 
-    /// Feedback carries no case reference, so the service picks the case to practise next.
+    /// Repeat the patient from this feedback instead of falling back to the default persona.
     private func practiseAgain() async {
         isStartingPractice = true
         defer { isStartingPractice = false }
-        guard let patientCase = try? await service.practiceCase() else { return }
-        router.practiseAgain(with: patientCase)
+        guard case .loaded(let feedback) = state else { return }
+        router.practiseAgain(with: feedback.patientCase)
     }
 
     private func shareText(for feedback: Feedback) -> String {
