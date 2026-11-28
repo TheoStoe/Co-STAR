@@ -125,7 +125,7 @@ private struct PainTab: View {
             : AnyLayout(HStackLayout(spacing: 12))
         layout {
             PainBodyFigure(isSpotBlinking: currentArea == .location, accessibilityDescription: patientCase.painLocation)
-                .frame(width: 132, height: 330)
+                .frame(width: 116, height: 290)
                 .padding(.vertical, 10)
                 .padding(.horizontal, 14)
                 .liveCard(cornerRadius: 32)
@@ -135,6 +135,8 @@ private struct PainTab: View {
                     let area = PainArea(factLabel: fact.label)
                     // A fact without a known area is always lit.
                     let isLit = area.map(askedAreas.contains) ?? true
+                    // Only the fact of the cue on screen gets the red border.
+                    let isCurrent = area != nil && area == currentArea
                     VStack(alignment: .leading, spacing: 4) {
                         Label {
                             Text(fact.label)
@@ -156,10 +158,11 @@ private struct PainTab: View {
                     .liveCard()
                     .overlay {
                         RoundedRectangle(cornerRadius: 22)
-                            .strokeBorder(.red.opacity(isLit ? 0.5 : 0), lineWidth: 2)
+                            .strokeBorder(.red.opacity(isCurrent ? 0.5 : 0), lineWidth: 2)
                     }
                     .scaleEffect(isLit || reduceMotion ? 1 : 0.97)
                     .animation(reduceMotion ? nil : .spring(duration: 0.5, bounce: 0.4), value: isLit)
+                    .animation(.easeInOut(duration: 0.3), value: isCurrent)
                     .accessibilityElement(children: .combine)
                 }
             }
@@ -229,7 +232,7 @@ private struct CueCard: View {
     var isConnected = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @ScaledMetric(relativeTo: .largeTitle) private var keywordSize: CGFloat = 40
+    @ScaledMetric(relativeTo: .largeTitle) private var keywordSize: CGFloat = 36
     @ScaledMetric(relativeTo: .largeTitle) private var iconSize: CGFloat = 46
 
     var body: some View {
@@ -260,7 +263,7 @@ private struct CueCard: View {
                         .symbolEffect(.pulse, isActive: cue == nil)
                 }
             }
-            .frame(width: iconSize * 1.4, height: iconSize * 1.4)
+            .frame(width: iconSize * 1.2, height: iconSize * 1.2)
             .accessibilityHidden(true)
         }
         .contentTransition(.opacity)
