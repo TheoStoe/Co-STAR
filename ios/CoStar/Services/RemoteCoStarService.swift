@@ -16,9 +16,12 @@ struct RemoteCoStarService: CoStarService {
         self.deviceID = deviceID
     }
 
-    /// Reads `backendURL` (also settable as the launch argument `-backendURL http://192.168.x.y:8100`) and keeps a device id.
+    /// Reads `backendURL` (the launch argument `-backendURL http://my-mac.local:8100` sets it and it is remembered) and keeps a device id.
     init(defaults: UserDefaults = .standard) {
-        let url = defaults.string(forKey: "backendURL").flatMap(URL.init(string:))
+        let address = defaults.string(forKey: "backendURL")
+        // A launch argument is gone on the next start from the home screen, so keep it.
+        if let address { defaults.set(address, forKey: "backendURL") }
+        let url = address.flatMap(URL.init(string:))
         if let id = defaults.string(forKey: "deviceID") {
             deviceID = id
         } else {
