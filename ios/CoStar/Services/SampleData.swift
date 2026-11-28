@@ -51,6 +51,8 @@ enum SampleData {
 
     static let cueInterval: Duration = .seconds(8)
     static let pairingDelay: Duration = .seconds(3)
+    /// Time between two simulated live transcript turns on the doctor phone.
+    static let turnInterval: Duration = .seconds(4)
     static let pairingCode = PairingCode(digits: "482913")
     /// Elapsed time the live artboards show (03:15); the app itself starts at 00:00. Use in previews.
     static let previewLiveElapsedSeconds = 195

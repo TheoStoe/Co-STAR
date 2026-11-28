@@ -50,7 +50,7 @@ struct FeedbackView: View {
     private var content: some View {
         switch state {
         case .loading:
-            ProgressView()
+            LogoPlanetLoader(size: 64)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .loaded(let feedback) where horizontalSizeClass == .regular:
             regularLayout(feedback)

@@ -251,6 +251,7 @@ class CueSession:
         log(f"TURN {idx}: {text}")
         self.room.store.add_turn(self.room.session_id, "live", idx, self.turns[-1]["role"], text,
                                  self.room.live_seconds(turn.started))
+        self.room.turn_changed(idx)
         self.spawn(self.run_turn(turn, final, snapshot, list(self.invented_facts), t0, eot_delay))
 
     def cue_echo(self, turn: Turn, text: str) -> bool:
@@ -452,6 +453,7 @@ class CueSession:
     def set_role(self, idx: int, role: str):
         self.turns[idx - self.turns[0]["index"]]["role"] = role
         self.room.store.set_turn_role(self.room.session_id, "live", idx, role)
+        self.room.turn_changed(idx)
 
     @staticmethod
     def spoken(in_briefing: bool) -> bool:

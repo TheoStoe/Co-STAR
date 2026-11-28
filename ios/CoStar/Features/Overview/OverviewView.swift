@@ -34,7 +34,7 @@ struct OverviewView: View {
                     }
                 }
             } else {
-                ProgressView()
+                LogoPlanetLoader(size: 64)
             }
         }
         .background {

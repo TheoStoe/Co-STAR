@@ -32,6 +32,8 @@ enum ServerMessage: Sendable, Equatable {
     case audioEnd(audioID: Int)
     case audioClear
     case speaking(active: Bool)
+    /// A live transcript turn for the doctor phone; the same id again replaces it (role set or corrected).
+    case turn(TranscriptTurn)
     case topic(id: String, isDone: Bool)
     case error(message: String)
 
@@ -57,6 +59,8 @@ enum ServerMessage: Sendable, Equatable {
                 return .audioClear
             case "speaking":
                 return .speaking(active: try decoder.decode(Speaking.self, from: data).active)
+            case "turn":
+                return .turn(try decoder.decode(TranscriptTurn.self, from: data))
             case "topic":
                 let m = try decoder.decode(Topic.self, from: data)
                 return .topic(id: m.id, isDone: m.isDone)

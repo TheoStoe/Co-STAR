@@ -15,6 +15,8 @@ final class LiveConnection {
     private(set) var isConnected = false
     private(set) var cue: LiveCue?
     private(set) var isAISpeaking = false
+    /// Doctor phone: the role-play so far, ordered by turn id.
+    private(set) var transcript: [TranscriptTurn] = []
     /// Latest done state per debrief topic id, from either phone or the listener.
     private(set) var topicStates: [String: Bool] = [:]
     /// Recording phone: no microphone access or no input; the session goes on without audio.
@@ -139,10 +141,22 @@ final class LiveConnection {
             audio?.clearPlayback()
         case .speaking(let active):
             isAISpeaking = active
+        case .turn(let turn):
+            insertOrReplace(turn)
         case .topic(let id, let isDone):
             topicStates[id] = isDone
         case .error(let message):
             print("Co-Star backend error: \(message)")
+        }
+    }
+
+    /// A known id is a role correction or a replay after reconnect; new ids nearly always come last.
+    private func insertOrReplace(_ turn: TranscriptTurn) {
+        if let index = transcript.firstIndex(where: { $0.id == turn.id }) {
+            if transcript[index] != turn { transcript[index] = turn }
+        } else {
+            let index = transcript.lastIndex(where: { $0.id < turn.id }).map { $0 + 1 } ?? 0
+            transcript.insert(turn, at: index)
         }
     }
 

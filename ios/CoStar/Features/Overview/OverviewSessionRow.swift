@@ -63,7 +63,7 @@ struct OverviewAllSessionsView: View {
         .readableWidth()
         .overlay {
             if sessions == nil {
-                ProgressView()
+                LogoPlanetLoader(size: 64)
             } else if sessions?.isEmpty == true {
                 ContentUnavailableView("No Sessions Yet", systemImage: "list.bullet", description: Text("Finished sessions appear here."))
             }

@@ -5,8 +5,12 @@ import UIKit
 struct DoctorLiveView: View {
     @Environment(AppRouter.self) private var router
     @Environment(PracticeSession.self) private var session
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     @State private var isConfirmingEnd = false
+    /// Open by default; a student who folds it away keeps it folded in later sessions.
+    @AppStorage("doctorTranscriptOpen") private var isTranscriptOpen = true
 
     /// Muted means no microphone frames are sent.
     private var isMuted: Binding<Bool> {
@@ -18,23 +22,49 @@ struct DoctorLiveView: View {
         session.partner == .partner || session.live?.isAISpeaking ?? true
     }
 
+    private var transcript: [TranscriptTurn] { session.live?.transcript ?? [] }
+
+    /// The avatar makes room only once there is something to read; before the first turn the screen stays as it was.
+    private var showsTranscript: Bool { isTranscriptOpen && !transcript.isEmpty }
+
+    private var avatarDiameter: CGFloat {
+        guard showsTranscript else { return 168 }
+        return horizontalSizeClass == .regular ? 120 : 72
+    }
+
     var body: some View {
         let patientCase = session.patientCase
         DoctorFittingScroll {
-            VStack(spacing: 22) {
-                Spacer(minLength: 24)
-                SpeakingAvatar(initials: patientCase.initials, name: patientCase.name, isSpeaking: isPatientSpeaking)
+            VStack(spacing: showsTranscript ? 14 : 22) {
+                Spacer(minLength: showsTranscript ? 8 : 24)
+                SpeakingAvatar(initials: patientCase.initials, name: patientCase.name, isSpeaking: isPatientSpeaking,
+                               diameter: avatarDiameter)
                 Text(patientCase.name)
-                    .font(.title.bold())
+                    .font(showsTranscript ? .title2.bold() : .title.bold())
                 if session.live?.isMicrophoneUnavailable == true {
                     MicrophoneUnavailableNote()
                 }
-                Spacer(minLength: 24)
+                if showsTranscript {
+                    LiveTranscriptPanel(turns: transcript, patientName: patientCase.name)
+                        // Ideal height is what the fit check uses; when it fits, the panel takes all space left.
+                        .frame(minHeight: 120, idealHeight: 160, maxHeight: .infinity)
+                        .layoutPriority(1)
+                        .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.97, anchor: .bottom)))
+                } else {
+                    Spacer(minLength: 24)
+                    if isTranscriptOpen {
+                        TranscriptPlaceholder()
+                            .transition(.opacity)
+                    }
+                }
+                TranscriptToggle(isOpen: $isTranscriptOpen)
                 LiveElapsedTime(seconds: session.elapsedSeconds, isOverTime: session.isOverTime)
                     .padding(.bottom, 8)
             }
             .padding(.horizontal)
             .readableWidth()
+            .animation(reduceMotion ? nil : .smooth(duration: 0.4), value: showsTranscript)
+            .animation(.easeInOut(duration: 0.2), value: isTranscriptOpen)
         }
         .toolbarTitleDisplayMode(.inline)
         .toolbar {
@@ -123,6 +153,8 @@ private struct SpeakingAvatar: View {
     let initials: String
     let name: String
     var isSpeaking = true
+    /// 168 on its own; smaller while the transcript is open.
+    var diameter: CGFloat = 168
 
     @ScaledMetric(relativeTo: .largeTitle) private var initialsSize = 54
 
@@ -139,7 +171,10 @@ private struct SpeakingAvatar: View {
                 .foregroundStyle(.secondary)
         }
         .frame(width: 168, height: 168)
-        .padding(40)
+        // Scaling the full-size avatar keeps the resize one smooth motion, initials and rings included.
+        .scaleEffect(diameter / 168)
+        .frame(width: diameter, height: diameter)
+        .padding(diameter * 40 / 168)
         .animation(.easeInOut, value: isSpeaking)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(isSpeaking ? "\(name) is speaking" : name)
@@ -186,4 +221,18 @@ private struct LiveElapsedTime: View {
         DoctorLiveView()
     }
     .previewEnvironment(elapsedSeconds: SampleData.previewLiveElapsedSeconds)
+}
+
+#Preview("Live Transcript") {
+    @Previewable @State var session = PracticeSession(role: .doctor, partner: .ai, patientCase: SampleData.thomas)
+    NavigationStack {
+        DoctorLiveView()
+    }
+    .environment(AppRouter())
+    .environment(session)
+    // The sample backend sends a transcript turn every few seconds once live; start_live only, no microphone in previews.
+    .task {
+        try? await session.create(using: SampleCoStarService(turnInterval: .seconds(2)))
+        session.live?.startLive()
+    }
 }

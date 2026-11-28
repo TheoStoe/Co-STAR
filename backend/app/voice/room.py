@@ -19,6 +19,16 @@ def _ts(iso: str | None) -> float | None:
     return (t if t.tzinfo else t.replace(tzinfo=timezone.utc)).timestamp()
 
 
+def live_transcript(turns: list[dict]) -> list[dict]:
+    """Stored live turns as TranscriptTurn, with rest.transcript's rule: no role -> the other role than the turn before (doctor first)."""
+    out, previous = [], None
+    for t in turns:
+        speaker = t["role"] or ("patient" if previous == "doctor" else "doctor")
+        out.append({"id": t["index"], "speaker": speaker, "seconds": int(t["atSeconds"] or 0), "text": t["text"]})
+        previous = speaker
+    return out
+
+
 class Phone:
     def __init__(self, ws):
         self.ws = ws
@@ -51,6 +61,7 @@ class Room:
         self.make = pipelines or {"partner": CueSession, "ai": AiPatient, "debrief": DebriefListener}
         self.next_id = 1
         self.lock = asyncio.Lock()  # phase changes one at a time
+        self.turn_lock = asyncio.Lock()  # turn messages read the store and send in order, so a newer role always lands last
         self.tasks: set[asyncio.Task] = set()
 
     def spawn(self, coro) -> asyncio.Task:
@@ -108,6 +119,8 @@ class Room:
                 pass
         log(f"[{self.session_id}] {role} connected{' (replaced old socket)' if old else ''}")
         await self.send_state()
+        if role == "doctor":
+            await self.send_turns()  # a doctor phone that reconnects during live gets the transcript so far
 
     async def leave(self, role: str, ws):
         phone = self.phones.get(role)
@@ -118,6 +131,21 @@ class Room:
         if role == self.recorder and self.pipeline:
             await self.pipeline.pause()
         await self.send_state()
+
+    # ---- live transcript for the doctor phone ----
+
+    def turn_changed(self, index: int):
+        """A pipeline stored a live turn or set its role. Sync like the store calls it follows; the send runs as a task."""
+        self.spawn(self.send_turns(index))
+
+    async def send_turns(self, since: int = 0):
+        """Live turns from `since` on as `turn` messages; later turns go too, since a role can change their fallback speaker."""
+        async with self.turn_lock:
+            if self.phase != "live" or not self.has("doctor"):
+                return
+            for t in live_transcript(self.store.get_turns(self.session_id, "live")):
+                if t["id"] >= since:
+                    await self.send("doctor", {"type": "turn", **t})
 
     # ---- messages ----
 

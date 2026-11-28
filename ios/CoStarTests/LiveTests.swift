@@ -29,6 +29,12 @@ struct ServerMessageTests {
         #expect(ServerMessage.parse(#"{"type":"error","message":"Deepgram down"}"#) == .error(message: "Deepgram down"))
     }
 
+    @Test func turn() {
+        #expect(ServerMessage.parse(#"{"type":"turn","id":4,"speaker":"patient","seconds":73,"text":"Here, in the middle."}"#)
+            == .turn(TranscriptTurn(id: 4, speaker: .patient, seconds: 73, text: "Here, in the middle.")))
+        #expect(ServerMessage.parse(#"{"type":"turn","id":4,"speaker":"nurse","seconds":73,"text":"?"}"#) == nil)
+    }
+
     @Test(arguments: [#"{"type":"future_thing"}"#, "not json", #"{"type":"state","phase":"paused","peerJoined":true}"#, #"{"phase":"live"}"#])
     func unknownOrMalformedIsIgnored(text: String) {
         #expect(ServerMessage.parse(text) == nil)
@@ -121,6 +127,20 @@ struct LiveConnectionTests {
         #expect(live.isAISpeaking)
     }
 
+    @Test func transcriptTurnsAreOrderedAndReplacedByID() {
+        let (live, _) = connection(role: .doctor)
+        live.handle(.text(#"{"type":"turn","id":0,"speaker":"doctor","seconds":1,"text":"Good morning."}"#))
+        live.handle(.text(#"{"type":"turn","id":2,"speaker":"doctor","seconds":5,"text":"How can I help?"}"#))
+        live.handle(.text(#"{"type":"turn","id":1,"speaker":"patient","seconds":3,"text":"Morning."}"#))
+        #expect(live.transcript.map(\.id) == [0, 1, 2])
+        // A role correction, then the replay after a reconnect: same ids, no duplicates.
+        live.handle(.text(#"{"type":"turn","id":2,"speaker":"patient","seconds":5,"text":"How can I help?"}"#))
+        live.handle(.disconnected)
+        live.handle(.text(#"{"type":"turn","id":0,"speaker":"doctor","seconds":1,"text":"Good morning."}"#))
+        #expect(live.transcript.map(\.id) == [0, 1, 2])
+        #expect(live.transcript[2].speaker == .patient)
+    }
+
     @Test func phaseRequestIsSentOnceAndRepeatedOnlyAfterReconnect() {
         let (live, transport) = connection(role: .doctor)
         live.apply(.state(phase: .live, peerJoined: true, liveSeconds: 0))
@@ -189,12 +209,15 @@ struct LiveConnectionTests {
     }
 
     @Test func sampleTransportSimulatesPartnerAndPhases() async throws {
-        let service = SampleCoStarService(cueInterval: .milliseconds(10), pairingDelay: .milliseconds(10))
+        let service = SampleCoStarService(cueInterval: .milliseconds(10), pairingDelay: .milliseconds(10),
+                                          turnInterval: .milliseconds(10))
         let live = LiveConnection(role: .doctor, partner: .partner, transport: service.liveTransport(for: "s", role: .doctor))
         live.connect()
         try await waitUntil { live.peerJoined }
         live.startLive()
         try await waitUntil { live.phase == .live }
+        try await waitUntil { live.transcript.count >= 2 }
+        #expect(live.transcript.map(\.id) == SampleData.thomasTranscript.prefix(live.transcript.count).map(\.id))
         live.endLive()
         try await waitUntil { live.phase == .debrief }
         live.close()

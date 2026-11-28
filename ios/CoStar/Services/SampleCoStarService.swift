@@ -4,6 +4,7 @@ import Foundation
 struct SampleCoStarService: CoStarService {
     var cueInterval: Duration = SampleData.cueInterval
     var pairingDelay: Duration = SampleData.pairingDelay
+    var turnInterval: Duration = SampleData.turnInterval
 
     func overview() async throws -> Overview {
         SampleData.overview

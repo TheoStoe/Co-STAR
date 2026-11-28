@@ -308,6 +308,7 @@ class AiPatient:
         idx = self.turns[-1]["index"] + 1 if self.turns else 0
         self.turns.append({"index": idx, "role": role, "text": text})
         self.room.store.add_turn(self.room.session_id, "live", idx, role, text, self.room.live_seconds(started))
+        self.room.turn_changed(idx)
 
     # ---- the answer ----
 

@@ -36,7 +36,7 @@ struct PairShowCodeView: View {
                         }
                     }
                 } else {
-                    ProgressView()
+                    LogoPlanetLoader(size: 64)
                         .frame(height: 240)
                 }
 

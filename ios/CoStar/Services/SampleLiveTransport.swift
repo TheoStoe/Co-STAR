@@ -2,12 +2,14 @@ import Foundation
 import Synchronization
 
 /// Plays the backend's side of the WebSocket offline: the partner joins after a delay, phase requests are
-/// answered at once, the patient phone sees the (simulated) doctor phone start, and gets cues while live.
+/// answered at once, the patient phone sees the (simulated) doctor phone start, and gets cues while live;
+/// the doctor phone gets the sample transcript turn by turn while live.
 final class SampleLiveTransport: LiveTransport {
     private struct State {
         var continuation: AsyncStream<TransportEvent>.Continuation?
         var phase: SessionPhase = .waiting
         var peerJoined = false
+        var turnsTask: Task<Void, Never>?
     }
 
     private let role: Role
@@ -39,7 +41,10 @@ final class SampleLiveTransport: LiveTransport {
                     emit(["type": "cue", "id": id, "topic": cue.topic, "keyword": cue.keyword, "spoken": false])
                 }
             }
-            continuation.onTermination = { _ in task.cancel() }
+            continuation.onTermination = { [weak self] _ in
+                task.cancel()
+                self?.state.withLock { $0.turnsTask?.cancel() }
+            }
         }
     }
 
@@ -51,7 +56,10 @@ final class SampleLiveTransport: LiveTransport {
     func send(audio: Data) {}
 
     func close() {
-        state.withLock { $0.continuation?.finish() }
+        // Outside the lock: finishing runs onTermination, which takes the lock again.
+        let (continuation, turnsTask) = state.withLock { ($0.continuation, $0.turnsTask) }
+        turnsTask?.cancel()
+        continuation?.finish()
     }
 
     private func update(to phase: SessionPhase) {
@@ -61,6 +69,25 @@ final class SampleLiveTransport: LiveTransport {
             return true
         }
         if changed { sendState() }
+        if changed, phase == .live, role == .doctor { startTurns() }
+    }
+
+    /// The doctor phone's live transcript: the sample conversation, one turn per interval, stamped with the real live time.
+    private func startTurns() {
+        let interval = service.turnInterval
+        let task = Task { [weak self] in
+            let start = ContinuousClock.now
+            for turn in SampleData.thomasTranscript {
+                try? await Task.sleep(for: interval)
+                guard let self, !Task.isCancelled, self.state.withLock({ $0.phase == .live }) else { return }
+                let seconds = Int((ContinuousClock.now - start).components.seconds)
+                self.emit(["type": "turn", "id": turn.id, "speaker": turn.speaker.rawValue, "seconds": seconds, "text": turn.text])
+            }
+        }
+        state.withLock {
+            $0.turnsTask?.cancel()
+            $0.turnsTask = task
+        }
     }
 
     private func sendState() {

@@ -98,6 +98,7 @@ def test_finished_turn_is_stored_and_role_set():
             {"index": 1, "role": None, "text": "Hello doctor.", "atSeconds": 1.5}]
         s.set_role(1, "patient")
         assert store.get_turns("s1", "live")[1]["role"] == "patient"
+        assert room.changed_turns == [0, 1, 1]  # each stored turn, then the role of turn 1
     asyncio.run(main())
 
 
@@ -130,6 +131,7 @@ def test_ai_answers_and_stores_both_turns():
         assert doc.json("audio_end") == [{"type": "audio_end", "audioId": r.id}]
         assert [(t["role"], t["text"]) for t in store.get_turns("s1", "live")] == [
             ("doctor", "What brings you in today?"), ("patient", "Just a bit tired lately. Nothing serious.")]
+        assert room.changed_turns == [0, 1]
         # the mic hears the phone's speaker: ignored
         await ai.on_turn({"event": "EndOfTurn", "transcript": "nothing serious"}, 0.0)
         assert len(store.get_turns("s1", "live")) == 2

@@ -148,6 +148,50 @@ def test_live_seconds_counts_from_start_live():
     asyncio.run(main())
 
 
+def test_live_turns_go_to_the_doctor_phone():
+    async def main():
+        room, store, _ = make_room()
+        p, d = FakeWS(), FakeWS()
+        await room.join("patient", p)
+        await room.join("doctor", d)
+        store.add_turn("s1", "live", 0, "doctor", "Good morning.", 1.2)
+        room.turn_changed(0)  # before live: nothing to show yet
+        await settle()
+        assert not d.json("turn")
+
+        await room.on_text("doctor", {"type": "start_live"})
+        room.turn_changed(0)
+        await settle()
+        store.add_turn("s1", "live", 1, None, "Morning, doctor.", 3.8)
+        room.turn_changed(1)
+        await settle()
+        assert d.json("turn") == [
+            {"type": "turn", "id": 0, "speaker": "doctor", "seconds": 1, "text": "Good morning."},
+            {"type": "turn", "id": 1, "speaker": "patient", "seconds": 3, "text": "Morning, doctor."},  # fallback: after the doctor
+        ]
+        assert not p.json("turn")  # the transcript is for the doctor phone only
+
+        store.add_turn("s1", "live", 2, None, "How can I help?", 5.0)
+        store.set_turn_role("s1", "live", 1, "doctor")  # the classifier corrects turn 1
+        room.turn_changed(1)
+        await settle()
+        assert [(m["id"], m["speaker"]) for m in d.json("turn")[2:]] == [(1, "doctor"), (2, "patient")]  # 2 follows 1's new role
+
+        d2 = FakeWS()
+        await room.join("doctor", d2)  # reconnect during live: the transcript so far
+        assert [(m["id"], m["speaker"]) for m in d2.json("turn")] == [(0, "doctor"), (1, "doctor"), (2, "patient")]
+
+        await room.on_text("doctor", {"type": "end_live"})
+        store.add_turn("s1", "live", 3, "patient", "Late answer.", 9.0)
+        room.turn_changed(3)
+        await settle()
+        assert len(d2.json("turn")) == 3  # not after live
+        d3 = FakeWS()
+        await room.join("doctor", d3)
+        assert not d3.json("turn")
+    asyncio.run(main())
+
+
 @pytest.fixture
 def client(monkeypatch):
     store, scoring = FakeStore(), FakeScoring()

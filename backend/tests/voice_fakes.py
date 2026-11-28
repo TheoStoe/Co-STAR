@@ -144,6 +144,7 @@ class FakeRoom:
         self.ws = {r: FakeWS() for r in phones}
         self.next_id = 1
         self.ticked: list[tuple] = []
+        self.changed_turns: list[int] = []  # turn_changed calls: what the doctor phone's transcript is told
 
     def new_id(self):
         n, self.next_id = self.next_id, self.next_id + 1
@@ -165,6 +166,9 @@ class FakeRoom:
     async def broadcast(self, msg):
         for r in self.ws:
             await self.send(r, msg)
+
+    def turn_changed(self, index):
+        self.changed_turns.append(index)
 
     async def tick_topic(self, topic_id, done, source=None):
         self.ticked.append((topic_id, done))

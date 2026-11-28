@@ -98,6 +98,7 @@ Backend -> phone:
 | `{"type":"audio_end","audioId":7}` | | |
 | `{"type":"audio_clear"}` | doctor | Stop all AI patient audio now (the doctor started to speak). |
 | `{"type":"speaking","active":true}` | doctor | The AI patient is speaking or stopped. |
+| `{"type":"turn","id":4,"speaker":"patient","seconds":73,"text":"..."}` | doctor | A role-play turn for the live transcript, same shape as a `Feedback` transcript entry. Sent when a turn is stored and again with the same `id` when its role is set or corrected (the phone replaces it; later turns may follow, since their fallback speaker can change). A turn without a role yet takes the other speaker than the turn before (doctor first), as in `GET feedback`. Only in `live`; a doctor phone that (re)connects in `live` gets all turns so far. |
 | `{"type":"topic","id":"missed","isDone":true}` | all | A debrief topic was ticked (by the listener or by the other phone). |
 | `{"type":"error","message":"..."}` | all | Shown nowhere yet, logged by the app. |
 
