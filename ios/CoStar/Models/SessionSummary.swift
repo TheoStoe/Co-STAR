@@ -3,7 +3,7 @@ import Foundation
 typealias SessionID = String
 
 /// A past session row on the Overview.
-struct SessionSummary: Sendable, Hashable, Identifiable {
+struct SessionSummary: Sendable, Hashable, Identifiable, Codable {
     let id: SessionID
     let patientName: String
     let patientAge: Int

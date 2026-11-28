@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient Hints</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font: 18px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         background: #f6f7f9; color: #1d1f23; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  header h1 { font-size: 20px; margin: 0 auto 0 0; font-weight: 600; }
+  button { font: inherit; padding: 8px 22px; border-radius: 8px; border: 1px solid #b8bec8; background: #fff; cursor: pointer; }
+  button.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  #status { font-size: 14px; padding: 3px 10px; border-radius: 999px; background: #e3e6ea; color: #444; }
+  #status.listening { background: #d6f5dd; color: #116329; }
+  #status.bad { background: #fde2e1; color: #a40e26; }
+  #error { display: none; background: #d1242f; color: #fff; padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; }
+  #error.show { display: flex; gap: 12px; align-items: center; }
+  #error span { flex: 1; }
+  #error button { padding: 2px 10px; background: transparent; color: #fff; border-color: #fff; }
+  main { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 16px; height: calc(100vh - 380px); min-height: 430px; }
+  section { background: #fff; border: 1px solid #dde1e6; border-radius: 10px; padding: 14px 16px; overflow: auto; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #6a717c; margin: 0 0 8px; font-weight: 600; }
+  #briefing { white-space: pre-wrap; margin: 0; font: inherit; }
+  #prompt { font-size: 30px; font-weight: 600; color: #1f6feb; margin: 4px 0 16px; }
+  #prompt:empty { display: none; }
+  label.toggle { display: flex; align-items: center; gap: 6px; font-size: 15px; cursor: pointer; user-select: none; }
+  label.toggle input { width: 18px; height: 18px; margin: 0; }
+  #hintTag { display: inline-block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+             padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+  #hintTag:empty { display: none; }
+  #hintTag.spoken { background: #1f6feb; color: #fff; }
+  #hintTag.screen { background: #fff; color: #1d1f23; box-shadow: inset 0 0 0 2px #1d1f23; }
+  /* Read at a glance from one metre: one big, black, bold text. */
+  #hint { padding: 8px 12px; border-radius: 8px; color: #000; }
+  #hint.flash { animation: flash 1.2s ease-out; }
+  @keyframes flash { from { background: #ffe36e; } to { background: transparent; } }
+  .hline { margin: 0 0 16px; }
+  .hline:last-child { margin-bottom: 0; }
+  /* Two questions in one turn: one block per question, a rule between them, in spoken order. */
+  #hint.multi .hvalue { font-size: clamp(26px, 2.6vw, 40px); }  /* several questions must fit without scrolling */
+  #hint.multi .hline { margin-bottom: 8px; }
+  .hblock + .hblock { margin-top: 14px; padding-top: 14px; border-top: 3px solid #1d1f23; }
+  .hpart { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+           padding: 1px 8px; border-radius: 999px; margin-bottom: 4px; box-shadow: inset 0 0 0 2px #1d1f23; }
+  .hlabel { display: block; font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #3d4450; }
+  .hvalue { display: block; font-size: clamp(32px, 3.5vw, 54px); font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+  #older { list-style: none; padding: 0; margin: 18px 0 0; font-size: 16px; color: #3d4450; }
+  #older li { padding: 4px 0; border-top: 1px solid #eef0f2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #transcript div { padding: 3px 0; }
+  #transcript .role { display: inline-block; min-width: 4.6em; font-size: 14px; font-weight: 600; color: #6a717c; }
+  #transcript .doctor .role { color: #1f6feb; }
+  #transcript .patient .role { color: #8250df; }
+  #transcript .partial { color: #9aa0a8; }
+  #lat { margin-top: 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 4px 8px; border-bottom: 1px solid #eef0f2; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; white-space: normal; min-width: 10em; }
+  th { font-size: 13px; color: #6a717c; font-weight: 600; white-space: normal; vertical-align: bottom; }  /* headers wrap so narrow windows keep the hint column */
+  th:nth-child(2), td:nth-child(2) { text-align: left; }
+  tr.median td { font-weight: 700; border-top: 2px solid #c9ced6; }
+  tr.median-path td { font-weight: 700; }
+  #lat p { font-size: 13px; color: #6a717c; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Patient hints</h1>
+  <label class="toggle"><input type="checkbox" id="speakBriefing"> Speak briefing hints too</label>
+  <label class="toggle" title="Send a sure catalog hint as soon as the question is heard, before Flux ends the turn"><input type="checkbox" id="fastHints"> Fast hints</label>
+  <label class="toggle" title="Hints outside the catalog come from Cerebras Qwen 3.8 27B (about 0.3 s). Off: Claude Haiku (about 0.9 s)"><input type="checkbox" id="cerebrasLlm" checked> Cerebras LLM</label>
+  <span id="status">idle</span>
+  <button id="start" class="primary">Start</button>
+  <button id="stop" disabled>Stop</button>
+</header>
+<div id="error"><span id="errorText"></span><button id="errorClose">×</button></div>
+<main>
+  <section><h2>Patient briefing</h2><pre id="briefing">Press Start to load the briefing.</pre></section>
+  <section><h2>Hint</h2><span id="hintTag"></span><div id="hint"></div><ul id="older"></ul></section>
+  <section id="tsec"><h2>Transcript</h2><div id="prompt"></div><div id="transcript"></div></section>
+</main>
+<section id="lat">
+  <h2>Latency (ms, last 10 turns with a hint, newest first)</h2>
+  <table>
+    <thead><tr><th>Hint</th><th>Path</th><th>After speech end</th><th>Flux end-of-turn delay</th><th>Classifier</th>
+      <th>First LLM token</th><th>Hint text sent</th><th>First TTS byte</th><th>Playback start</th><th>Output latency</th></tr></thead>
+    <tbody id="latRows"></tbody>
+  </table>
+  <p>"After speech end" is what the doctor feels: from the last spoken word of the turn to the cue starting to play
+    (Flux delay + playback start). All other times count from the moment the server got the end-of-turn event
+    from Flux, except the Flux delay, which is how long Flux needed after the last word. Every question sentence
+    (ending in "?") is classified as soon as it appears in Flux's interim transcript; a rest without "?" at the
+    (early) end of turn. Path "catalog": the classifier matched prepared questions, so the stored answers and
+    stored audio went out at the end of the turn; two questions in one turn give one combined hint (both shown,
+    audio back to back; "(2 hints)" when fast hints split them). Path "catalog early": "Fast hints" was on and a
+    sure match went out before Flux confirmed the end of the turn, so the times are negative. Path "llm": Haiku
+    wrote the hint and Aura-2 spoke it live. One row per turn with the times of its first spoken hint; screen-only
+    hints have no row. "Speak briefing hints too" also speaks facts the briefing has. Output latency is what the
+    audio system reports for the speaker path; it is shown separately and not included in playback start.</p>
+</section>
+<script src="/static/app.js"></script>
+</body>
+</html>

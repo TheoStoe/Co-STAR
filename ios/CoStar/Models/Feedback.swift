@@ -1,8 +1,10 @@
 import Foundation
 
 /// Scored feedback for one session. Strings are display-ready, quotes included.
-struct Feedback: Sendable, Hashable {
+struct Feedback: Sendable, Hashable, Codable {
     let sessionID: SessionID
+    /// The case of this session, for the patient card at the top.
+    let patientCase: PatientCase
     let checklist: [ChecklistItem]
     let communication: [CommunicationRating]
     let summary: String
@@ -11,6 +13,8 @@ struct Feedback: Sendable, Hashable {
     /// Total points compared with the previous session ("+2 since last").
     let changeSinceLast: Int
     let sources: [ScoringSource]
+    /// The role-play, turn by turn.
+    let transcript: [TranscriptTurn]
 
     var historyScore: Int { Scoring.historyScore(for: checklist) }
     var communicationScore: Int { communication.reduce(0) { $0 + $1.score } }
@@ -34,7 +38,7 @@ enum Scoring {
 }
 
 /// One AMBOSS history checklist item adapted to the case.
-struct ChecklistItem: Sendable, Hashable, Identifiable {
+struct ChecklistItem: Sendable, Hashable, Identifiable, Codable {
     let name: String
     let status: ChecklistStatus
     /// What the patient said, e.g. "“A few times a week”".
@@ -54,7 +58,7 @@ struct ChecklistItem: Sendable, Hashable, Identifiable {
     }
 }
 
-enum ChecklistStatus: String, Sendable, Hashable, CaseIterable {
+enum ChecklistStatus: String, Sendable, Hashable, CaseIterable, Codable {
     case ok
     case missed
     /// Skipped for a fair reason; excluded from the history score.
@@ -69,7 +73,7 @@ enum ChecklistStatus: String, Sendable, Hashable, CaseIterable {
     }
 }
 
-struct CommunicationRating: Sendable, Hashable, Identifiable {
+struct CommunicationRating: Sendable, Hashable, Identifiable, Codable {
     let category: ScoreCategory
     let score: Int
     let good: String
@@ -80,9 +84,18 @@ struct CommunicationRating: Sendable, Hashable, Identifiable {
 }
 
 /// "Based on" entry in the scoring info popover.
-struct ScoringSource: Sendable, Hashable, Identifiable {
+struct ScoringSource: Sendable, Hashable, Identifiable, Codable {
     let area: String
     let basis: String
 
     var id: String { area }
+}
+
+/// One spoken turn of the role-play.
+struct TranscriptTurn: Sendable, Hashable, Identifiable, Codable {
+    let id: Int
+    let speaker: Role
+    /// Seconds since the role-play started.
+    let seconds: Int
+    let text: String
 }

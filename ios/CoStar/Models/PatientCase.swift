@@ -1,7 +1,7 @@
 import Foundation
 
 /// A practice case: everything both students see about the patient. Strings are display-ready, quotes included.
-struct PatientCase: Sendable, Hashable, Identifiable {
+struct PatientCase: Sendable, Hashable, Identifiable, Codable {
     let id: String
     let name: String
     let age: Int
@@ -29,7 +29,7 @@ struct PatientCase: Sendable, Hashable, Identifiable {
 }
 
 /// A labelled value, e.g. "Why now" → "Wife made you come" or "Pain" → "7/10".
-struct CaseFact: Sendable, Hashable, Identifiable {
+struct CaseFact: Sendable, Hashable, Identifiable, Codable {
     let label: String
     let value: String
 
@@ -37,7 +37,7 @@ struct CaseFact: Sendable, Hashable, Identifiable {
 }
 
 /// One "how to act" instruction, optionally tied to a Big Five trait.
-struct ActingCue: Sendable, Hashable, Identifiable {
+struct ActingCue: Sendable, Hashable, Identifiable, Codable {
     let behaviour: String
     let trait: BigFiveTrait?
     let level: TraitLevel?
@@ -54,7 +54,7 @@ struct ActingCue: Sendable, Hashable, Identifiable {
     }
 }
 
-enum BigFiveTrait: String, Sendable, Hashable, CaseIterable {
+enum BigFiveTrait: String, Sendable, Hashable, CaseIterable, Codable {
     case openness
     case conscientiousness
     case extraversion
@@ -64,7 +64,7 @@ enum BigFiveTrait: String, Sendable, Hashable, CaseIterable {
     var displayName: String { rawValue.capitalized }
 }
 
-enum TraitLevel: String, Sendable, Hashable, CaseIterable {
+enum TraitLevel: String, Sendable, Hashable, CaseIterable, Codable {
     case low
     case medium
     case high

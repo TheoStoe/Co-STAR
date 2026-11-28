@@ -1,0 +1,143 @@
+import Foundation
+import Observation
+
+/// The live link of one practice session, from pairing until feedback: server state for the views, sends, and audio routing.
+@Observable @MainActor
+final class LiveConnection {
+    let role: Role
+    let partner: PartnerKind
+
+    private(set) var phase: SessionPhase = .waiting
+    private(set) var peerJoined = false
+    /// Seconds since `start_live` according to the server, for a phone that reconnects.
+    private(set) var liveSeconds = 0
+    /// False until the first state message and while reconnecting.
+    private(set) var isConnected = false
+    private(set) var cue: LiveCue?
+    private(set) var isAISpeaking = false
+    /// Latest done state per debrief topic id, from either phone or the listener.
+    private(set) var topicStates: [String: Bool] = [:]
+    /// Doctor phone: no microphone access or no input; the session goes on without audio.
+    private(set) var isMicrophoneUnavailable = false
+
+    /// Doctor phone: whether microphone frames are sent (Mute in live, the listening control in the debrief).
+    var isMicrophoneOn = true {
+        didSet { audio?.isSendingMicrophone = isMicrophoneOn }
+    }
+    /// Patient phone: the role brief's AirPods toggle; off means cues on screen only.
+    var whispersCues = true
+
+    private let transport: any LiveTransport
+    @ObservationIgnored private var audio: LiveAudio?
+    @ObservationIgnored private var eventsTask: Task<Void, Never>?
+    /// The furthest phase this phone asked for; re-sent while the server is behind (e.g. lost during a reconnect).
+    @ObservationIgnored private var requestedPhase: SessionPhase = .waiting
+    /// The audio id whose binary frames are arriving, and whether they are played.
+    @ObservationIgnored private var openAudio: (id: Int, isPlayed: Bool, hasStarted: Bool)?
+
+    init(role: Role, partner: PartnerKind, transport: any LiveTransport, audio: LiveAudio? = nil) {
+        self.role = role
+        self.partner = partner
+        self.transport = transport
+        self.audio = audio
+    }
+
+    func connect() {
+        guard eventsTask == nil else { return }
+        let events = transport.events()
+        eventsTask = Task { [weak self] in
+            for await event in events {
+                self?.handle(event)
+            }
+        }
+    }
+
+    /// Sends what is queued, stops audio and ends the socket.
+    func close() {
+        transport.close()
+        audio?.stop()
+        audio = nil
+    }
+
+    // MARK: Sending
+
+    func startLive() { request(.live) }
+    func endLive() { request(.debrief) }
+    func endDebrief() { request(.finished) }
+
+    func setTopic(_ id: String, isDone: Bool) {
+        topicStates[id] = isDone
+        transport.send(.topic(id: id, isDone: isDone))
+    }
+
+    /// Doctor phone: asks for the microphone and streams it; the session goes on without audio if it is denied.
+    func startMicrophone() async {
+        guard role == .doctor, let audio else { return }
+        let transport = transport
+        let granted = await audio.startMicrophone { frame in transport.send(audio: frame) }
+        isMicrophoneUnavailable = !granted
+        audio.isSendingMicrophone = isMicrophoneOn
+    }
+
+    private func request(_ phase: SessionPhase) {
+        guard phase > requestedPhase else { return }
+        requestedPhase = phase
+        if let message = ClientMessage(requesting: phase) {
+            transport.send(message)
+        }
+    }
+
+    // MARK: Receiving
+
+    func handle(_ event: TransportEvent) {
+        switch event {
+        case .text(let text):
+            guard let message = ServerMessage.parse(text) else { return }
+            apply(message)
+        case .audio(let data):
+            playFrame(data)
+        case .disconnected:
+            isConnected = false
+            openAudio = nil
+        }
+    }
+
+    func apply(_ message: ServerMessage) {
+        switch message {
+        case .state(let phase, let peerJoined, let liveSeconds):
+            isConnected = true
+            self.phase = phase
+            self.peerJoined = peerJoined
+            self.liveSeconds = liveSeconds
+            if phase < requestedPhase, let message = ClientMessage(requesting: requestedPhase) {
+                transport.send(message)
+            }
+        case .cue(_, let cue, _):
+            self.cue = cue
+        case .audioStart(let id, let kind, let sampleRate):
+            let isPlayed = audio != nil && (kind == .patientVoice || whispersCues)
+            openAudio = (id, isPlayed, false)
+            if isPlayed { audio?.beginPlayback(sampleRate: sampleRate) }
+        case .audioEnd(let id):
+            if openAudio?.id == id { openAudio = nil }
+        case .audioClear:
+            openAudio = nil
+            audio?.clearPlayback()
+        case .speaking(let active):
+            isAISpeaking = active
+        case .topic(let id, let isDone):
+            topicStates[id] = isDone
+        case .error(let message):
+            print("Co-Star backend error: \(message)")
+        }
+    }
+
+    private func playFrame(_ data: Data) {
+        guard let open = openAudio, open.isPlayed, let audio else { return }
+        audio.play(pcm16: data)
+        if !open.hasStarted {
+            openAudio?.hasStarted = true
+            transport.send(.playbackStarted(audioID: open.id))
+        }
+    }
+}

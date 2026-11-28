@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+websockets
+anthropic
+python-dotenv
+truststore
+openai

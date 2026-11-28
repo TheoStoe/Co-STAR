@@ -153,6 +153,7 @@ enum SampleData {
     static func feedback(for sessionID: SessionID) -> Feedback {
         Feedback(
             sessionID: sessionID,
+            patientCase: thomas,
             checklist: [
                 ChecklistItem("Location", .ok),
                 ChecklistItem("Character", .ok),
@@ -190,7 +191,35 @@ enum SampleData {
             sources: [
                 ScoringSource(area: "History", basis: "AMBOSS history checklist"),
                 ScoringSource(area: "Communication", basis: "OSCE global rating, Heidelberg"),
-            ]
+            ],
+            transcript: thomasTranscript
         )
     }
+
+    /// Matches the Thomas feedback: open start, no radiation or "why now", smoking taken at face value.
+    static let thomasTranscript: [TranscriptTurn] = [
+        TranscriptTurn(id: 1, speaker: .doctor, seconds: 2, text: "Hello, I'm the doctor today. What brings you in?"),
+        TranscriptTurn(id: 2, speaker: .patient, seconds: 6, text: "Just a bit tired lately."),
+        TranscriptTurn(id: 3, speaker: .doctor, seconds: 10, text: "Tell me more about that."),
+        TranscriptTurn(id: 4, speaker: .patient, seconds: 13, text: "Well, there's this tightness in my chest. On the stairs, mostly."),
+        TranscriptTurn(id: 5, speaker: .doctor, seconds: 20, text: "Where exactly do you feel it?"),
+        TranscriptTurn(id: 6, speaker: .patient, seconds: 23, text: "Here, in the middle."),
+        TranscriptTurn(id: 7, speaker: .doctor, seconds: 27, text: "How bad is it, from zero to ten?"),
+        TranscriptTurn(id: 8, speaker: .patient, seconds: 31, text: "Maybe a seven. It goes away when I stop."),
+        TranscriptTurn(id: 9, speaker: .doctor, seconds: 37, text: "Since when do you have it?"),
+        TranscriptTurn(id: 10, speaker: .patient, seconds: 40, text: "Two weeks or so. My wife says I should—"),
+        TranscriptTurn(id: 11, speaker: .doctor, seconds: 43, text: "Do you have any other conditions?"),
+        TranscriptTurn(id: 12, speaker: .patient, seconds: 47, text: "High blood pressure. I have tablets for it."),
+        TranscriptTurn(id: 13, speaker: .doctor, seconds: 52, text: "Do you take them every day?"),
+        TranscriptTurn(id: 14, speaker: .patient, seconds: 55, text: "Sometimes I forget."),
+        TranscriptTurn(id: 15, speaker: .doctor, seconds: 61, text: "Do you smoke?"),
+        TranscriptTurn(id: 16, speaker: .patient, seconds: 64, text: "A few times a week."),
+        TranscriptTurn(id: 17, speaker: .doctor, seconds: 68, text: "Okay. Any dyspnoea?"),
+        TranscriptTurn(id: 18, speaker: .patient, seconds: 72, text: "Any what?"),
+        TranscriptTurn(id: 19, speaker: .doctor, seconds: 75, text: "Sorry, let's move on. Does anyone in your family have heart problems?"),
+        TranscriptTurn(id: 20, speaker: .patient, seconds: 80, text: "My father had a heart attack."),
+        TranscriptTurn(id: 21, speaker: .doctor, seconds: 85, text: "Who do you live with?"),
+        TranscriptTurn(id: 22, speaker: .patient, seconds: 88, text: "With my wife. She made me come, actually."),
+        TranscriptTurn(id: 23, speaker: .doctor, seconds: 92, text: "Okay. Thank you, that's all for now."),
+    ]
 }

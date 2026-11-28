@@ -44,24 +44,20 @@ struct OverviewView: View {
 
     private func loaded(_ content: OverviewContent) -> some View {
         List {
-            Section {
-                OverviewProgressSummary(overview: content.overview, period: $period)
+            OverviewProgressSummary(overview: content.overview, period: $period)
+                .listRowSeparator(.hidden)
+            ListSectionLabel(title: "Sessions") {
+                // A route, not navigationDestination(isPresented:), which swallowed the rows' value links.
+                Button("See All") { router.push(.allSessions) }
+                    .font(.subheadline)
+                    .buttonStyle(.borderless)
             }
-            Section {
-                ForEach(content.sessions.prefix(3)) { session in
-                    OverviewSessionLink(session: session)
-                }
-            } header: {
-                HStack {
-                    Text("Sessions")
-                    Spacer()
-                    // A route, not navigationDestination(isPresented:), which swallowed the rows' value links.
-                    Button("See All") { router.push(.allSessions) }
-                        .font(.subheadline)
-                }
+            ForEach(content.sessions.prefix(3)) { session in
+                OverviewSessionLink(session: session)
             }
         }
-        .listStyle(.insetGrouped)
+        // Content sits directly on the white page; rows keep hairline separators.
+        .listStyle(.plain)
         .safeAreaBar(edge: .bottom) {
             OverviewStartBar(patientCase: content.patientCase)
         }
@@ -87,7 +83,7 @@ private struct OverviewContent {
     let patientCase: PatientCase
 }
 
-/// Score, period picker, heatmap and category chips form one card.
+/// Score, period picker, heatmap and category chips form one block.
 private struct OverviewProgressSummary: View {
     let overview: Overview
     @Binding var period: PeriodKind

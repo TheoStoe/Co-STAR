@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Score ring + summary, then Strength + Next Time: content cards on the grouped background, never glass.
+/// Score ring + summary, then Strength + Next Time: Liquid Glass cards by product decision (hig-notes §2).
 struct FeedbackSummaryCards: View {
     let feedback: Feedback
 
@@ -9,32 +9,35 @@ struct FeedbackSummaryCards: View {
     var body: some View {
         // Side-by-side cards stack vertically at accessibility text sizes.
         let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
-        VStack(spacing: 10) {
-            layout {
-                FeedbackCard {
-                    VStack(spacing: 8) {
-                        FeedbackScoreGauge(score: feedback.totalScore, maxScore: feedback.maxScore)
-                        FeedbackDeltaLabel(change: feedback.changeSinceLast)
+        // Container spacing below the 10 pt gaps keeps the four cards separate instead of merging.
+        GlassEffectContainer(spacing: 0) {
+            VStack(spacing: 10) {
+                layout {
+                    FeedbackCard {
+                        VStack(spacing: 8) {
+                            FeedbackScoreGauge(score: feedback.totalScore, maxScore: feedback.maxScore)
+                            FeedbackDeltaLabel(change: feedback.changeSinceLast)
+                        }
+                        .frame(maxWidth: .infinity)
                     }
-                    .frame(maxWidth: .infinity)
+                    FeedbackCard {
+                        Text(feedback.summary)
+                            .font(.subheadline)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                    }
                 }
-                FeedbackCard {
-                    Text(feedback.summary)
-                        .font(.subheadline)
-                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                layout {
+                    FeedbackHighlightCard(title: "Strength", text: feedback.strength, systemImage: "hand.thumbsup", isProminent: false)
+                    FeedbackHighlightCard(title: "Next Time", text: feedback.nextTime, systemImage: "arrow.forward", isProminent: true)
                 }
+                .fixedSize(horizontal: false, vertical: true)
             }
-            .fixedSize(horizontal: false, vertical: true)
-            layout {
-                FeedbackHighlightCard(title: "Strength", text: feedback.strength, systemImage: "hand.thumbsup", isProminent: false)
-                FeedbackHighlightCard(title: "Next Time", text: feedback.nextTime, systemImage: "arrow.forward", isProminent: true)
-            }
-            .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
 
-/// Rounded content card; the prominent variant inverts to the primary color.
+/// Rounded glass card; the prominent variant is tinted with the primary color.
 private struct FeedbackCard<Content: View>: View {
     var isProminent = false
     @ViewBuilder let content: Content
@@ -43,9 +46,7 @@ private struct FeedbackCard<Content: View>: View {
         content
             .padding(14)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .foregroundStyle(isProminent ? AnyShapeStyle(.background) : AnyShapeStyle(.primary))
-            .background(isProminent ? AnyShapeStyle(.primary) : AnyShapeStyle(Color(.secondarySystemGroupedBackground)),
-                        in: .rect(cornerRadius: 22))
+            .glassCard(prominent: isProminent, cornerRadius: 22)
     }
 }
 
@@ -142,5 +143,4 @@ private struct FeedbackDeltaLabel: View {
         FeedbackSummaryCards(feedback: SampleData.thomasFeedback)
             .padding()
     }
-    .background(Color(.systemGroupedBackground))
 }

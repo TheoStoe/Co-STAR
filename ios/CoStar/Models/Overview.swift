@@ -1,7 +1,7 @@
 import Foundation
 
 /// Data for the Overview screen (session rows come separately from `CoStarService.sessions()`).
-struct Overview: Sendable, Hashable {
+struct Overview: Sendable, Hashable, Codable {
     let lastScore: Int
     let maxScore: Int
     let streakDays: Int
@@ -14,7 +14,7 @@ struct Overview: Sendable, Hashable {
     }
 }
 
-enum PeriodKind: String, Sendable, Hashable, CaseIterable, Identifiable {
+enum PeriodKind: String, Sendable, Hashable, CaseIterable, Identifiable, Codable {
     case twoWeeks
     case sixMonths
 
@@ -29,7 +29,7 @@ enum PeriodKind: String, Sendable, Hashable, CaseIterable, Identifiable {
 }
 
 /// Score change per category over a period; the deltas sum to the badge next to the last score.
-struct ScorePeriod: Sendable, Hashable, Identifiable {
+struct ScorePeriod: Sendable, Hashable, Identifiable, Codable {
     let kind: PeriodKind
     let deltas: [CategoryDelta]
 
@@ -40,7 +40,7 @@ struct ScorePeriod: Sendable, Hashable, Identifiable {
     }
 }
 
-struct CategoryDelta: Sendable, Hashable, Identifiable {
+struct CategoryDelta: Sendable, Hashable, Identifiable, Codable {
     let category: ScoreCategory
     let from: Int
     let to: Int
@@ -50,7 +50,7 @@ struct CategoryDelta: Sendable, Hashable, Identifiable {
     var change: Int { to - from }
 }
 
-struct DailyPractice: Sendable, Hashable, Identifiable {
+struct DailyPractice: Sendable, Hashable, Identifiable, Codable {
     let date: Date
     let sessions: Int
 

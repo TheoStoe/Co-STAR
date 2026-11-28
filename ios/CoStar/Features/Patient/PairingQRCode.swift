@@ -7,7 +7,7 @@ struct PairingQRCode: View {
 
     var body: some View {
         Group {
-            if let image = Self.image(for: "costar://join?code=\(code.digits)") {
+            if let image = Self.image(for: code.qrContent) {
                 Image(uiImage: image)
                     .interpolation(.none)
                     .resizable()

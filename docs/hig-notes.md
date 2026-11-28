@@ -28,6 +28,7 @@ Anything marked **UNVERIFIED** is behaviour I could not confirm in the SDK or th
 
 **When to use glass:** navigation bars and toolbars (automatic), the floating bottom action bar, and the live-session control buttons (mute, end, mic).
 **When not to use glass:** fact cards, summary, strength and next-time cards, chips, heatmap, list rows, the QR card and the cue card.
+- Exception (product decision, 2026-11-28): the Feedback patient card and the four summary cards (score, summary, Strength, Next Time) use regular glass via `glassCard(prominent:)`; Next Time is tinted with the primary colour.
 - Regular glass is the default. Clear glass is only for controls over visually rich media such as the camera viewfinder; the HIG suggests a 35 % dark dim layer when the content behind is bright.
 - Only tint glass to emphasise the primary action. Tint the background, not the label, and never tint several controls. *(Color › Liquid Glass color)*
 

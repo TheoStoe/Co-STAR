@@ -1,0 +1,6 @@
+.env
+.venv/
+logs/
+test_audio/
+__pycache__/
+audio_cache/

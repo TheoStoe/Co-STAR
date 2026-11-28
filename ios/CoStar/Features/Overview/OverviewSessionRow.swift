@@ -69,7 +69,7 @@ struct OverviewAllSessionsView: View {
         List(sessions ?? []) { session in
             OverviewSessionLink(session: session)
         }
-        .listStyle(.insetGrouped)
+        .listStyle(.plain)
         .overlay {
             if sessions == nil {
                 ProgressView()

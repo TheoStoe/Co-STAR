@@ -11,23 +11,19 @@ struct RoleBriefView: View {
     var body: some View {
         let patientCase = session.patientCase
         List {
-            Section {
-                RoleBriefHeader(patientCase: patientCase)
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
+            RoleBriefHeader(patientCase: patientCase)
+                .listRowSeparator(.hidden)
+            ListSectionLabel("Background")
+            ForEach(patientCase.background) { fact in
+                LabeledContent(fact.label, value: fact.value)
             }
-            Section("Background") {
-                ForEach(patientCase.background) { fact in
-                    LabeledContent(fact.label, value: fact.value)
-                }
-            }
-            Section("How to Act") {
-                ForEach(patientCase.howToAct) { cue in
-                    ActingCueRow(cue: cue)
-                }
+            ListSectionLabel("How to Act")
+            ForEach(patientCase.howToAct) { cue in
+                ActingCueRow(cue: cue)
             }
         }
-        .listStyle(.insetGrouped)
+        // One white page with hairline rows, like the other session screens.
+        .listStyle(.plain)
         .navigationTitle("Your Role")
         .toolbarTitleDisplayMode(.inline)
         .toolbar {

@@ -1,7 +1,7 @@
 import Foundation
 
 /// The five scored categories: history (AMBOSS checklist) plus four communication ratings (OSCE global rating).
-enum ScoreCategory: String, Sendable, Hashable, CaseIterable, Identifiable {
+enum ScoreCategory: String, Sendable, Hashable, CaseIterable, Identifiable, Codable {
     case history
     case empathy
     case structure

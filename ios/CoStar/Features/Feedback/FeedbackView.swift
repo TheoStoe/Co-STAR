@@ -10,6 +10,7 @@ struct FeedbackView: View {
     @State private var state: LoadState = .loading
     @State private var expanded: ScoreCategory?
     @State private var showsScoringInfo = false
+    @State private var showsTranscript = false
     @State private var isStartingPractice = false
 
     private enum LoadState {
@@ -30,6 +31,11 @@ struct FeedbackView: View {
                     FeedbackScoringInfoSheet(sources: feedback.sources)
                 }
             }
+            .sheet(isPresented: $showsTranscript) {
+                if case .loaded(let feedback) = state {
+                    FeedbackTranscriptSheet(patientCase: feedback.patientCase, transcript: feedback.transcript)
+                }
+            }
             .task(id: sessionID) { await load() }
     }
 
@@ -41,18 +47,22 @@ struct FeedbackView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .loaded(let feedback):
             List {
-                Section {
-                    FeedbackSummaryCards(feedback: feedback)
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
+                FeedbackPatientCard(patientCase: feedback.patientCase) {
+                    showsTranscript = true
                 }
-                Section {
-                    ForEach(ScoreCategory.allCases) { category in
-                        FeedbackCategoryRow(category: category, feedback: feedback, isExpanded: expansion(for: category))
-                    }
+                .listRowSeparator(.hidden)
+                FeedbackSummaryCards(feedback: feedback)
+                    .padding(.bottom, 10)
+                    .listRowSeparator(.hidden)
+                ForEach(ScoreCategory.allCases) { category in
+                    FeedbackCategoryRow(category: category, feedback: feedback, isExpanded: expansion(for: category))
+                        .listRowSeparator(.hidden)
                 }
             }
-            .listSectionSpacing(.compact)
+            // White page: glass summary cards, categories are separator-free rows.
+            .listStyle(.plain)
+            // Room between the last category and the Practise Again bar.
+            .contentMargins(.bottom, 32, for: .scrollContent)
         case .missing:
             ContentUnavailableView("No Feedback", systemImage: "doc.text.magnifyingglass",
                                    description: Text("This session has no scored feedback."))

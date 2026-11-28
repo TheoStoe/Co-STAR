@@ -1,7 +1,7 @@
 import Foundation
 
 /// The part the student plays in a practice session.
-enum Role: String, Sendable, Hashable, CaseIterable {
+enum Role: String, Sendable, Hashable, CaseIterable, Codable {
     case patient
     case doctor
 
@@ -14,7 +14,7 @@ enum Role: String, Sendable, Hashable, CaseIterable {
 }
 
 /// Who plays the patient when the student is the doctor.
-enum PartnerKind: String, Sendable, Hashable, CaseIterable {
+enum PartnerKind: String, Sendable, Hashable, CaseIterable, Codable {
     case ai
     case partner
 

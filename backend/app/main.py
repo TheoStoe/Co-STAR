@@ -1,0 +1,30 @@
+"""The FastAPI app: REST routes (core) and the WebSocket router (voice)."""
+import logging
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+from app import rest
+
+log = logging.getLogger("costar")
+
+app = FastAPI(title="Co-Star backend")
+app.include_router(rest.router)
+
+try:
+    from app.voice import router as voice_router
+except ModuleNotFoundError as e:
+    if e.name not in ("app.voice", "app.cases"):  # a missing pip package inside voice is a real error
+        raise
+    log.warning("app.voice is not there yet (%s): starting without the WebSocket", e.name)
+else:
+    app.include_router(voice_router)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(request: Request, exc: RequestValidationError):
+    # API.md: every error is {"detail": "..."}; FastAPI would send a list here.
+    first = exc.errors()[0]
+    where = ".".join(str(p) for p in first.get("loc", ()) if p != "body")
+    return JSONResponse({"detail": f"{where}: {first.get('msg', 'invalid')}"}, status_code=422)
