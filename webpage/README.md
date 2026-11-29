@@ -25,7 +25,7 @@ npm run preview
 
 ## Content and assets
 
-- `src/App.tsx`: page sections, three-step practice explanation, five screenshot tabs, and accessible screenshot viewer.
+- `src/App.tsx`: page sections, three-step practice explanation, coaching timing panel, clinical source cards, five screenshot tabs, and accessible screenshot viewer.
 - `src/styles.css`: responsive layout, colours, typography, and reduced-motion behaviour.
 - `public/images/logo.svg`: the real Co-Star logo supplied with the Averios project.
 - `public/images/team.webp`: team-supplied hackaTUM group photo, compressed locally without cropping or changing its appearance.
@@ -65,3 +65,11 @@ Devpost: https://devpost.com/software/rats?ref_content=user-portfolio&ref_featur
 A small native disclosure below the footer contains Simon Graeber's name, postal address, and email, copied from `~/IdeaProjects/SIU/frontend/src/pages/ImprintPage.tsx`. It works with keyboard navigation and needs no animation or extra dialog.
 
 The hero shows the patient role brief; the gallery covers progress, personas, the role brief, pairing, and feedback. Screenshot viewer counts follow the gallery length.
+
+## Pitch alignment
+
+Content was reviewed against the four-page team-supplied `Liquid Glass Slide.pdf` on 29 November 2026. The page now explains Coached Student Training in Anamnesis through Role-play, human-first AI-assisted training, prepared versus off-script AirPods cues, and the case/evaluation foundations. It continues to describe students playing both roles rather than advertise an autonomous AI patient.
+
+The coaching panel labels 0.25 s prepared-cue and 0.6 s generated-cue values as prototype timings from the pitch, after turn end, and separately notes approximately 0.5 s of turn-detection silence. These are not presented as guaranteed end-to-end latency. The pitch's 30× cost comparison was omitted because it does not provide a cost calculation or comparison assumptions.
+
+Clinical source links were taken from the PDF and checked against the project source documentation: MTSamples (three adapted cases), PMC-Patients (two), DEGAM S1 / AWMF 053-065 (2024), AMBOSS Anamnese (2026), and Nikendei & Jünger / Heidelberg OSCE (2006). The original demo case remains distinct from those five adapted cases. The role-play research link is Taylor et al. (2018), DOI 10.4103/1357-6283.239040; it informs the approach and does not establish clinical validation of Co-Star. Case adaptation and attribution details remain in `backend/eval/README.md`.

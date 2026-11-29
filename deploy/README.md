@@ -52,7 +52,7 @@ From a clean committed checkout with webpage dependencies installed:
 ./deploy/deploy.sh
 ```
 
-This builds the webpage, copies tracked backend source plus the Swift test fixture, switches the release symlink, restarts the service, and rolls back the symlink if backend health fails. Credentials, database, certificates, and data directories are preserved. Existing live sessions end on service restart. The script intentionally does not update dependencies or database schemas. Install changed dependencies separately after reviewing compatibility; the lock file captures the initial installed environment.
+This builds the webpage, copies tracked backend source, the Swift test fixture and rubric audit workbook, runs backend tests on the staged release, then switches the release symlink, restarts the service, and rolls back the symlink if backend health fails. Credentials, database, certificates, and data directories are preserved. Existing live sessions end on service restart. The script intentionally does not update dependencies or database schemas. Install changed dependencies separately after reviewing compatibility; the lock file captures the initial installed environment.
 
 For a fresh VM, install nginx, python3-venv, certbot, python3-certbot-nginx and rsync. Create the `costar` service user and server directories, install the service and HTTP config from this folder, create the restricted environment file, install locked dependencies into `/opt/costar/venv`, then issue the certificate. Do not copy a developer database or `.env` into a release archive.
 

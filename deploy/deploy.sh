@@ -10,7 +10,7 @@ target="${1:-root@2.31.149.178}"
 release="$(git rev-parse --short HEAD)-$(date -u +%Y%m%dT%H%M%SZ)"
 npm --prefix webpage run build
 ssh "$target" "install -d -m 755 /opt/costar/releases/$release"
-git archive HEAD backend ios/CoStar/Services/SampleData.swift | ssh "$target" "tar -x -C /opt/costar/releases/$release"
+git archive HEAD backend ios/CoStar/Services/SampleData.swift evaluation_criteria | ssh "$target" "tar -x -C /opt/costar/releases/$release"
 rsync -az webpage/dist/ "$target:/opt/costar/releases/$release/webpage/"
 ssh "$target" bash -s -- "$release" <<'REMOTE'
 set -euo pipefail
@@ -19,13 +19,14 @@ root="/opt/costar/releases/$release"
 ln -s /etc/costar/backend.env "$root/backend/.env"
 ln -s /var/lib/costar/audio_cache "$root/backend/audio_cache"
 ln -s /var/lib/costar/logs "$root/backend/logs"
+(cd "$root/backend" && /opt/costar/venv/bin/python -m pytest -q)
 previous="$(readlink -f /opt/costar/current)"
 ln -s "$root" /opt/costar/current.next
 mv -Tf /opt/costar/current.next /opt/costar/current
 systemctl restart costar-backend
 healthy=0
 for attempt in 1 2 3 4 5; do
-    if curl -fsS http://127.0.0.1:8100/health >/dev/null; then healthy=1; break; fi
+    if curl -fsS http://127.0.0.1:8100/health >/dev/null 2>&1; then healthy=1; break; fi
     sleep 1
 done
 if [ "$healthy" != 1 ]; then

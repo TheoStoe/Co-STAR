@@ -1,10 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Headphones, Menu, MessageCircle, ScanLine, Users, X, ZoomIn } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Headphones, Menu, MessageCircle, ScanLine, Users, X, ZoomIn } from 'lucide-react'
 import type { ReactNode } from 'react'
 const asset = (file: string) => `${import.meta.env.BASE_URL}images/${file}`
 const sourceUrl = 'https://github.com/TheoStoe/Co-STAR'
 const devpostUrl = 'https://devpost.com/software/rats?ref_content=user-portfolio&ref_feature=in_progress'
+const references = {
+  roleplay: 'https://doi.org/10.4103/1357-6283.239040',
+  mtsamples: 'https://mtsamples.com/',
+  pmcPatients: 'https://huggingface.co/datasets/zhengyun21/PMC-Patients',
+  degam: 'https://register.awmf.org/assets/guidelines/053-065l_S1_Anamnestisches-Erstgespraech-in-der-hausaerztlichen-Praxis-Gespr%C3%A4chsfuehrung-unbekannten-Patientin-Patienten__2025-01_1.pdf',
+  amboss: 'https://www.amboss.com/de/wissen/anamnese',
+  heidelberg: 'https://www.egms.de/static/en/journals/zma/2006-23/zma000266.shtml',
+}
 const team = [
   { name: 'Simon Graeber', linkedin: 'https://www.linkedin.com/in/simongraeber/' },
   { name: 'Theo Stoecker', linkedin: 'https://www.linkedin.com/in/theodor-stoecker/' },
@@ -17,7 +25,7 @@ const screens = [
     image: 'overview.webp',
     alt: 'Co-Star Overview screen with a practice heatmap, last score, category improvements, and recent sessions.',
     title: <>See how far<br />you’ve come.</>,
-    description: 'One conversation is a start. A habit is where things change. Keep your practice, your feedback, and your next step in one place.',
+    description: 'Build a habit of history-taking practice. Revisit your sessions, reflect on feedback, and see how your communication develops over time.',
     features: ['Practice history and daily activity', 'Scores across history and communication', 'Two-week and six-month progress views'],
     note: 'Your next conversation starts here.',
   },
@@ -26,7 +34,7 @@ const screens = [
     image: 'personas.webp',
     alt: 'Co-Star persona picker with six fictional patients, each shown in a framed Renaissance-style painted portrait.',
     title: <>A person.<br />Not just a case.</>,
-    description: 'Choose a patient, then get to know their story, symptoms, and personality. Each painted portrait is a reminder to see the person behind the case.',
+    description: 'Choose a case, then get to know the patient’s symptoms, background, and personality. The painted portraits keep the person at the centre of the clinical story.',
     features: ['Six selectable patient personas', 'A story and acting guidance for each role', 'Your choice remembered for next time'],
     note: 'See the person behind the symptoms.',
   },
@@ -35,8 +43,8 @@ const screens = [
     image: 'role-brief.webp',
     alt: 'Co-Star patient role brief for Claudia Seidl, showing her symptoms, background, acting guidance, and Ready button.',
     title: <>Know the story.<br />Play the person.</>,
-    description: 'The patient reads the case before starting: symptoms, medical history, and how to respond. The doctor takes the history through conversation, without seeing the patient’s brief.',
-    features: ['Symptoms and background for the patient role', 'Guidance on how the patient speaks and feels', 'Optional live audio cues through AirPods'],
+    description: 'The student playing the patient reads the case brief and wears AirPods for quiet coaching. The doctor learns the history through conversation, without seeing the patient’s brief.',
+    features: ['Symptoms and background for the patient role', 'Guidance on how the patient speaks and feels', 'Quiet AI-generated and prepared audio cues'],
     note: 'Read your brief, tap Ready, and begin together.',
   },
   {
@@ -53,7 +61,7 @@ const screens = [
     image: 'feedback.webp',
     alt: 'Co-Star Feedback screen showing a session score, strengths, advice for next time, and communication categories.',
     title: <>Know what worked.<br />Know what’s next.</>,
-    description: 'Finish with a shared debrief and feedback on both history taking and communication. Take one clear improvement into your next conversation.',
+    description: 'Debrief together, then review what you asked and how you communicated. Clinical checklists and OSCE assessment frameworks inform the feedback, so you can take a clear next step into practice.',
     features: ['History-taking checklist and communication scores', 'Strengths and a concrete next step', 'Session transcript to revisit the conversation'],
     note: 'Progress you can put into practice.',
   },
@@ -108,6 +116,66 @@ function HeroArtwork({ onOpen }: { onOpen: () => void }) {
         <div className="art-signature">A little practice.<br /><em>A more human doctor.</em></div>
       </div>
     </Reveal>
+  )
+}
+function CoachingSection() {
+  return (
+    <section className="coaching-section container" id="coaching" aria-labelledby="coaching-title">
+      <Reveal className="section-heading">
+        <h2 id="coaching-title">A quiet cue.<br /><em>A natural conversation.</em></h2>
+        <p>AI supports the student playing the patient. Likely questions and answer audio are prepared ahead of time, so a useful cue can arrive without breaking character.</p>
+      </Reveal>
+      <Reveal className="cue-panel">
+        <div className="cue-intro">
+          <Headphones size={28} strokeWidth={1.4} aria-hidden="true" />
+          <h3>Listen. Match. Coach.</h3>
+          <p>The conversation is transcribed live. As a question takes shape, Co-Star matches it to a prepared answer or creates a new cue for an unexpected question.</p>
+        </div>
+        <div className="cue-routes">
+          <div className="cue-route">
+            <div><h3>Prepared question</h3><p>Match the question. Play the cached clip.</p></div>
+            <p className="cue-timing"><strong>0.25<span> s</span></strong><span>after turn end</span></p>
+          </div>
+          <div className="cue-route">
+            <div><h3>Off-script question</h3><p>Cerebras writes a new cue. Live voice speaks it.</p></div>
+            <p className="cue-timing"><strong>0.6<span> s</span></strong><span>after turn end</span></p>
+          </div>
+          <p className="cue-benchmark">Prototype timings from our hackaTUM presentation, measured after the turn ends. Turn detection allows roughly 0.5 s of silence.</p>
+        </div>
+      </Reveal>
+    </section>
+  )
+}
+function EvidenceSection() {
+  return (
+    <section className="evidence-section container" id="clinical-foundation" aria-labelledby="evidence-title">
+      <Reveal className="section-heading">
+        <h2 id="evidence-title">Clinical stories.<br /><em>A clear foundation.</em></h2>
+        <p>Practice starts with a believable patient. Our case material and evaluation design draw on clinical examples, GP guidance, and medical communication assessment.</p>
+      </Reveal>
+      <div className="evidence-grid">
+        <Reveal className="evidence-card" lift>
+          <h3>Cases grounded in clinical material.</h3>
+          <p>Alongside the original demo case, five adapted practice cases draw on published clinical material. Stories and identities are rewritten for student role-play.</p>
+          <div className="reference-list">
+            <a href={references.mtsamples} target="_blank" rel="noreferrer"><span><strong>MTSamples</strong><span>Three source-based practice cases</span></span><ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href={references.pmcPatients} target="_blank" rel="noreferrer"><span><strong>PMC-Patients</strong><span>Two cases adapted from patient summaries</span></span><ArrowUpRight size={17} aria-hidden="true" /></a>
+          </div>
+        </Reveal>
+        <Reveal className="evidence-card" delay={0.07} lift>
+          <h3>Feedback with a framework.</h3>
+          <p>Our evaluation design brings together history-taking structure, patient-centred conversation, and communication assessment.</p>
+          <div className="reference-list">
+            <a href={references.degam} target="_blank" rel="noreferrer"><span><strong>DEGAM</strong><span>German GP guideline · 2024 · AWMF 053-065</span></span><ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href={references.amboss} target="_blank" rel="noreferrer"><span><strong>AMBOSS</strong><span>History-taking checklist · 2026</span></span><ArrowUpRight size={17} aria-hidden="true" /></a>
+            <a href={references.heidelberg} target="_blank" rel="noreferrer"><span><strong>Heidelberg OSCE</strong><span>Medical assessment framework · 2006</span></span><ArrowUpRight size={17} aria-hidden="true" /></a>
+          </div>
+        </Reveal>
+      </div>
+      <Reveal className="roleplay-research">
+        <p>More practice, with the people around you. Student role-play keeps repeated training accessible, with research such as <a href={references.roleplay} target="_blank" rel="noreferrer">Taylor et al. (2018) <ArrowUpRight size={13} aria-hidden="true" /></a> informing the approach.</p>
+      </Reveal>
+    </section>
   )
 }
 function TeamSection() {
@@ -239,7 +307,7 @@ export default function App() {
         <section className="hero container" aria-labelledby="hero-title">
           <motion.div className="hero-copy" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reducedMotion ? 0 : 0.09 } } }}>
             <motion.h1 variants={heroItem} id="hero-title">Good medicine<br />starts with<br /><em>a conversation.</em></motion.h1>
-            <motion.p variants={heroItem} className="hero-description">Practise the human side of medicine.<br className="desktop-break" /> With a practice partner, turn what you know into conversations that care.</motion.p>
+            <motion.p variants={heroItem} className="hero-description">AI-assisted history-taking practice.<br className="desktop-break" /> Two students, one consultation: learn together with quiet coaching and structured feedback.</motion.p>
             <motion.div variants={heroItem} className="hero-actions">
               <a className="button button-primary" href="#inside-app">Explore the app <ArrowRight size={18} /></a>
               <a className="text-link" href="#how-it-works">How it works <ArrowDown size={15} /></a>
@@ -249,9 +317,9 @@ export default function App() {
           <HeroArtwork onOpen={() => setViewer(2)} />
         </section>
         <div className="container principles" aria-label="Practice your way">
-          <Reveal lift><Users size={19} strokeWidth={1.4} /><span>Learn <strong>together</strong></span></Reveal>
-          <Reveal delay={0.07} lift><ScanLine size={19} strokeWidth={1.4} /><span>Step into <strong>your role</strong></span></Reveal>
-          <Reveal delay={0.14} lift><Headphones size={19} strokeWidth={1.4} /><span>Stay present with <strong>live cues</strong></span></Reveal>
+          <Reveal lift><Users size={19} strokeWidth={1.4} /><span>Human <strong>first</strong></span></Reveal>
+          <Reveal delay={0.07} lift><Headphones size={19} strokeWidth={1.4} /><span>Quiet <strong>AI coaching</strong></span></Reveal>
+          <Reveal delay={0.14} lift><BookOpen size={19} strokeWidth={1.4} /><span>Grounded in <strong>clinical practice</strong></span></Reveal>
         </div>
         <section className="workflow container section-space" id="how-it-works" aria-labelledby="workflow-title">
           <Reveal className="section-heading">
@@ -261,7 +329,7 @@ export default function App() {
           <div className="workflow-steps">
             {[
               { number: '01', icon: <ScanLine size={22} strokeWidth={1.5} />, title: 'Choose a patient. Take a role.', copy: 'Pick a patient persona. One student plays the patient and reads the case brief; the other joins as the doctor using a QR code or six-digit code.' },
-              { number: '02', icon: <MessageCircle size={22} strokeWidth={1.5} />, title: 'Ask, listen, and respond.', copy: 'The doctor asks about symptoms and medical history. The patient answers in character, with optional live AirPods cues.' },
+              { number: '02', icon: <MessageCircle size={22} strokeWidth={1.5} />, title: 'Ask, listen, and respond.', copy: 'The doctor asks about symptoms and medical history. The patient answers in character, supported by quiet AirPods cues. Both students stay in the conversation.' },
               { number: '03', icon: <ArrowUpRight size={23} strokeWidth={1.5} />, title: 'Debrief. See your feedback.', copy: 'After the conversation, reflect together. Review your history-taking and communication scores, strengths, and advice for next time. Your overview tracks progress across sessions.' },
             ].map((step, index) => (
               <Reveal className="workflow-step" key={step.number} delay={index * 0.09} lift>
@@ -272,6 +340,7 @@ export default function App() {
             ))}
           </div>
         </section>
+        <CoachingSection />
         <section className="app-section section-space" id="inside-app" aria-labelledby="app-title">
           <div className="container">
             <Reveal className="app-section-heading">
@@ -330,6 +399,7 @@ export default function App() {
             </div>
           </div>
         </section>
+        <EvidenceSection />
         <section className="project-section container" id="project" aria-labelledby="project-title">
           <Reveal className="project-mark">
             <img src={asset('logo.svg')} alt="" width="64" height="64" loading="lazy" />
@@ -338,7 +408,7 @@ export default function App() {
           </Reveal>
           <Reveal className="project-copy" delay={0.08}>
             <h2 id="project-title">Built at<br /><em>hackaTUM 2026.</em></h2>
-            <p>We developed Co-Star for hackaTUM 2026 to explore a simple idea: medical students need space to practise conversations, not just memorise answers.</p>
+            <p>Co-Star means Coached Student Training in Anamnesis through Role-play. We developed it for hackaTUM 2026 to give medical students more opportunities to practise the human side of medicine.</p>
             <a href={devpostUrl} target="_blank" rel="noreferrer" className="button button-primary">See our project on Devpost <ArrowUpRight size={18} /></a>
           </Reveal>
         </section>
