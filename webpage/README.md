@@ -28,6 +28,7 @@ npm run preview
 - `src/App.tsx`: page sections, three-step practice explanation, coaching timing panel, clinical source cards, five screenshot tabs, and accessible screenshot viewer.
 - `src/styles.css`: responsive layout, colours, typography, and reduced-motion behaviour.
 - `public/images/logo.svg`: the real Co-Star logo supplied with the Averios project.
+- `public/images/demo-poster.webp`: locally hosted preview image for the supplied Co-Star YouTube demo.
 - `public/images/team.webp`: team-supplied hackaTUM group photo, compressed locally without cropping or changing its appearance.
 - `public/images/hands.webp`: the supplied hand artwork, also used in the iOS app.
 - `public/images/{overview,personas,role-brief,pairing,feedback}.webp`: real screenshots captured from the existing iPhone 17 Pro simulator on iOS 26.2. They show the app's seeded demonstration case, not real patient records. Screenshots are resized and losslessly compressed for web delivery; the interface is unmodified.
@@ -40,7 +41,7 @@ The page describes partner practice, patient case briefs, optional live AirPods 
 - Browser checks at widths from 320 to 1920 pixels.
 - All five screenshot tabs, arrow/Home/End keyboard navigation, modal next/previous and Escape, mobile navigation, and local image loading.
 
-No API keys, cookies, analytics, external fonts, or backend connection are required to view the webpage.
+The initial webpage requires no API keys, analytics, external fonts, backend connection, or third-party requests. The YouTube player is created only after the visitor presses Play.
 
 
 ## Design and motion
@@ -73,3 +74,9 @@ Content was reviewed against the four-page team-supplied `Liquid Glass Slide.pdf
 The coaching panel labels 0.25 s prepared-cue and 0.6 s generated-cue values as prototype timings from the pitch, after turn end, and separately notes approximately 0.5 s of turn-detection silence. These are not presented as guaranteed end-to-end latency. The pitch's 30× cost comparison was omitted because it does not provide a cost calculation or comparison assumptions.
 
 Clinical source links were taken from the PDF and checked against the project source documentation: MTSamples (three adapted cases), PMC-Patients (two), DEGAM S1 / AWMF 053-065 (2024), AMBOSS Anamnese (2026), and Nikendei & Jünger / Heidelberg OSCE (2006). The original demo case remains distinct from those five adapted cases. The role-play research link is Taylor et al. (2018), DOI 10.4103/1357-6283.239040; it informs the approach and does not establish clinical validation of Co-Star. Case adaptation and attribution details remain in `backend/eval/README.md`.
+
+## Click-to-load demo video
+
+The supplied demo is https://youtu.be/RHhIDyL3_A8. SIU's `frontend/src/pages/HomePage.tsx` provided the privacy-enhanced embed reference. This site also defers creation of the iframe until an explicit click on Play (or Enter/Space on its button). Before that interaction, only a local WebP poster is loaded: no iframe, remote thumbnail, player API, preconnect, or YouTube request is made. Consent is not persisted, so reloading returns to the disconnected poster.
+
+On Play the player uses `youtube-nocookie.com`, requests autoplay following the visitor's action, and retains normal YouTube controls and fullscreen support. Focus moves to the player for keyboard users. A short notice links YouTube's terms and Google's privacy policy; a direct YouTube link remains available as a fallback. Privacy-enhanced mode does not mean playback makes no third-party connections after activation.

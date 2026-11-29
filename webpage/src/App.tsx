@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Headphones, Menu, MessageCircle, ScanLine, Users, X, ZoomIn } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronLeft, ChevronRight, Headphones, Menu, MessageCircle, Play, ScanLine, Users, X, ZoomIn } from 'lucide-react'
 import type { ReactNode } from 'react'
 const asset = (file: string) => `${import.meta.env.BASE_URL}images/${file}`
+const demoVideoId = 'RHhIDyL3_A8'
+const demoVideoUrl = `https://youtu.be/${demoVideoId}`
 const sourceUrl = 'https://github.com/TheoStoe/Co-STAR'
 const devpostUrl = 'https://devpost.com/software/rats?ref_content=user-portfolio&ref_feature=in_progress'
 const references = {
@@ -116,6 +118,44 @@ function HeroArtwork({ onOpen }: { onOpen: () => void }) {
         <div className="art-signature">A little practice.<br /><em>A more human doctor.</em></div>
       </div>
     </Reveal>
+  )
+}
+function DemoSection() {
+  const [playing, setPlaying] = useState(false)
+  const player = useRef<HTMLIFrameElement>(null)
+  useEffect(() => {
+    if (playing) player.current?.focus()
+  }, [playing])
+  return (
+    <section className="demo-section container" id="demo" aria-labelledby="demo-title">
+      <Reveal className="section-heading">
+        <h2 id="demo-title">See Co-Star<br /><em>in action.</em></h2>
+        <p>Watch our app demo and see how a practice conversation comes together.</p>
+      </Reveal>
+      <Reveal className="demo-card">
+        <div className="demo-frame">
+          {playing ? (
+            <iframe
+              ref={player}
+              src={`https://www.youtube-nocookie.com/embed/${demoVideoId}?autoplay=1&rel=0&playsinline=1`}
+              title="Co-Star app demo on YouTube"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          ) : (
+            <button className="demo-play" type="button" onClick={() => setPlaying(true)} aria-label="Play Co-Star demo" aria-describedby="demo-privacy">
+              <img src={asset('demo-poster.webp')} alt="" width="1280" height="720" loading="lazy" />
+              <span className="demo-play-control"><span className="demo-play-icon"><Play size={25} fill="currentColor" aria-hidden="true" /></span><span>Play demo</span></span>
+            </button>
+          )}
+        </div>
+        <div className="demo-caption">
+          <p id="demo-privacy">YouTube loads only when you press Play. Playback connects to YouTube. <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Privacy</a> · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noreferrer">Terms</a></p>
+          <a className="demo-external" href={demoVideoUrl} target="_blank" rel="noreferrer">Watch on YouTube <ArrowUpRight size={14} aria-hidden="true" /></a>
+        </div>
+      </Reveal>
+    </section>
   )
 }
 function CoachingSection() {
@@ -310,7 +350,7 @@ export default function App() {
             <motion.p variants={heroItem} className="hero-description">AI-assisted history-taking practice.<br className="desktop-break" /> Two students, one consultation: learn together with quiet coaching and structured feedback.</motion.p>
             <motion.div variants={heroItem} className="hero-actions">
               <a className="button button-primary" href="#inside-app">Explore the app <ArrowRight size={18} /></a>
-              <a className="text-link" href="#how-it-works">How it works <ArrowDown size={15} /></a>
+              <a className="text-link" href="#demo">Watch the demo <ArrowDown size={15} /></a>
             </motion.div>
             <motion.a variants={heroItem} className="hero-footnote" href={devpostUrl} target="_blank" rel="noreferrer"><span className="tiny-line" /> Developed for hackaTUM 2026 <ArrowUpRight size={12} /></motion.a>
           </motion.div>
@@ -321,6 +361,7 @@ export default function App() {
           <Reveal delay={0.07} lift><Headphones size={19} strokeWidth={1.4} /><span>Quiet <strong>AI coaching</strong></span></Reveal>
           <Reveal delay={0.14} lift><BookOpen size={19} strokeWidth={1.4} /><span>Grounded in <strong>clinical practice</strong></span></Reveal>
         </div>
+        <DemoSection />
         <section className="workflow container section-space" id="how-it-works" aria-labelledby="workflow-title">
           <Reveal className="section-heading">
             <h2 id="workflow-title">How practice<br /><em>works.</em></h2>
