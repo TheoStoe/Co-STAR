@@ -93,6 +93,7 @@ Backend -> phone:
 |---|---|---|
 | `{"type":"state","phase":"waiting","peerJoined":false,"liveSeconds":0}` | all | Sent on connect and on every change. `peerJoined`: the other phone is connected (always true in an AI session). `liveSeconds`: seconds since `start_live`, for a phone that reconnects. |
 | `{"type":"cue","id":3,"topic":"Smoking","keyword":"A few times a week","spoken":true}` | patient | A live cue. `keyword` has at most 5 words. `spoken` false: screen only, no audio follows. |
+| `{"type":"role_score","score":74}` | patient | Partner sessions: how well the patient student plays the role so far, 0 (red) to 100 (green). Sent after each patient turn; the value is the average of all ratings so far, so it moves slowly. A patient phone that reconnects in `live` gets the latest value. |
 | `{"type":"audio_start","audioId":7,"kind":"cue"|"patient_voice","sampleRate":24000}` | see below | Then binary frames (24 kHz, mono, 16-bit PCM), then `audio_end`. |
 | binary frame | | Audio of the open `audioId`. |
 | `{"type":"audio_end","audioId":7}` | | |

@@ -14,6 +14,8 @@ final class LiveConnection {
     /// False until the first state message and while reconnecting.
     private(set) var isConnected = false
     private(set) var cue: LiveCue?
+    /// Patient phone: the role-play score from the server, 0 to 100; nil until the first patient turn was rated.
+    private(set) var roleScore: Int?
     private(set) var isAISpeaking = false
     /// Doctor phone: the role-play so far, ordered by turn id.
     private(set) var transcript: [TranscriptTurn] = []
@@ -130,6 +132,8 @@ final class LiveConnection {
             isResyncing = false
         case .cue(_, let cue, _):
             self.cue = cue
+        case .roleScore(let score):
+            roleScore = score
         case .audioStart(let id, let kind, let sampleRate):
             let isPlayed = audio != nil && (kind == .patientVoice || whispersCues)
             openAudio = (id, isPlayed, false)

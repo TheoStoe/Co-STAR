@@ -60,6 +60,7 @@ class Room:
         self.pipeline = None  # CueSession / AiPatient in live, DebriefListener in debrief
         self.make = pipelines or {"partner": CueSession, "ai": AiPatient, "debrief": DebriefListener}
         self.next_id = 1
+        self.role_score: int | None = None  # partner sessions: how well the patient student plays the role, 0-100
         self.lock = asyncio.Lock()  # phase changes one at a time
         self.turn_lock = asyncio.Lock()  # turn messages read the store and send in order, so a newer role always lands last
         self.tasks: set[asyncio.Task] = set()
@@ -119,6 +120,8 @@ class Room:
                 pass
         log(f"[{self.session_id}] {role} connected{' (replaced old socket)' if old else ''}")
         await self.send_state()
+        if role == "patient" and self.role_score is not None and self.phase == "live":
+            await self.send(role, {"type": "role_score", "score": self.role_score})  # a patient phone that reconnects
         if role == "doctor":
             await self.send_turns()  # a doctor phone that reconnects during live gets the transcript so far
 
@@ -131,6 +134,10 @@ class Room:
         if role == self.recorder and self.pipeline:
             await self.pipeline.pause()
         await self.send_state()
+
+    async def set_role_score(self, score: int):
+        self.role_score = score
+        await self.send("patient", {"type": "role_score", "score": score})
 
     # ---- live transcript for the doctor phone ----
 

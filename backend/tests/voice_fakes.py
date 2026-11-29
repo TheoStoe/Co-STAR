@@ -170,6 +170,9 @@ class FakeRoom:
     def turn_changed(self, index):
         self.changed_turns.append(index)
 
+    async def set_role_score(self, score):
+        await self.send("patient", {"type": "role_score", "score": score})
+
     async def tick_topic(self, topic_id, done, source=None):
         self.ticked.append((topic_id, done))
         self.store.set_topic_done(self.session_id, topic_id, done)

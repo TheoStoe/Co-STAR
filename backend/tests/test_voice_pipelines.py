@@ -1,7 +1,7 @@
 """Voice: what the live cue session, the AI patient and the debrief listener send and store (fakes, no network)."""
 import asyncio
 
-from app.voice import ai_patient, cues
+from app.voice import ai_patient, cues, role_score
 from app.voice.cues import CueSession, Part, Turn
 from app.voice.debrief import DebriefListener
 from voice_fakes import FakeRoom, FakeStore
@@ -100,6 +100,35 @@ def test_finished_turn_is_stored_and_role_set():
         assert store.get_turns("s1", "live")[1]["role"] == "patient"
         assert room.changed_turns == [0, 1, 1]  # each stored turn, then the role of turn 1
     asyncio.run(main())
+
+
+def test_role_score_is_the_average_of_all_ratings(monkeypatch):
+    async def main():
+        room = FakeRoom(FakeStore())
+        s = CueSession(room)
+        s.turns = [{"index": 0, "role": "doctor", "text": "Where is the pain?"}, {"index": 1, "role": "patient", "text": "Here."},
+                   {"index": 2, "role": "doctor", "text": "Since when?"}, {"index": 3, "role": "patient", "text": "Two weeks."}]
+        s.invented_facts.append("Paracetamol, only when bad")
+        ratings, seen = iter([80, 50, None]), []
+
+        async def fake_rate(client, case, turns, cues_given):
+            seen.append(([t["index"] for t in turns], cues_given))
+            return next(ratings)
+        monkeypatch.setattr(role_score, "rate", fake_rate)
+        await s.rate_role_play(1)
+        await s.rate_role_play(3)
+        await s.rate_role_play(3)  # an answer without a number leaves the scale alone
+        assert room.ws["patient"].json("role_score") == [{"type": "role_score", "score": 80}, {"type": "role_score", "score": 65}]
+        assert not room.ws["doctor"].sent
+        assert seen[0] == ([0, 1], ["Paracetamol, only when bad"])  # the transcript up to the rated turn, cues without the catalog
+    asyncio.run(main())
+
+
+def test_role_score_parsing():
+    assert role_score.parse_score("SCORE: 74") == 74
+    assert role_score.parse_score("74") == 74
+    assert role_score.parse_score("SCORE: 250") is None
+    assert role_score.parse_score("no idea") is None
 
 
 def make_ai(reply_sentences):

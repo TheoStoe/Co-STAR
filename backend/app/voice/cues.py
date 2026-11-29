@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 import anthropic
 import openai
 
-from app.voice import catalog, hints
+from app.voice import catalog, hints, role_score
 from app.voice.common import LOG_FILE, SAMPLE_RATE_OUT, err_text, is_echo, key, log, ms_after, norm, since_ms
 from app.voice.stt import Flux
 from app.voice.tts import Owner, Tts
@@ -153,6 +153,7 @@ class CueSession:
         self.hints: dict[int, Cue] = {}
         self.cur: Turn | None = None  # turn in progress, until its EndOfTurn
         self.last_cue: tuple[str, float] | None = None  # (text, perf_counter) of the last cue sent
+        self.role_scores: dict[int, int] = {}  # patient turn index -> rating of the acting up to that turn
 
     def spawn(self, coro) -> asyncio.Task:
         task = asyncio.create_task(coro)
@@ -382,6 +383,8 @@ class CueSession:
                              for p in final):
                 text = None  # classifier is sure nobody asked the patient anything: the LLM only labels the role
             self.set_role(idx, role)
+            if role == "patient":
+                self.spawn(self.rate_role_play(idx))  # own task: the cue path never waits for it
             if text and not self.spoken(res.in_briefing):  # role brief fact: key words on screen only, no audio
                 turn.notes.append(text)
                 turn.sent_count += 1
@@ -454,6 +457,21 @@ class CueSession:
         self.turns[idx - self.turns[0]["index"]]["role"] = role
         self.room.store.set_turn_role(self.room.session_id, "live", idx, role)
         self.room.turn_changed(idx)
+
+    async def rate_role_play(self, idx: int):
+        """Rates the patient's acting up to turn idx and sends the average of all ratings, so the scale moves slowly."""
+        turns = [dict(t) for t in self.turns if t["index"] <= idx]
+        cues_given = self.invented_facts[len(self.case.prepared_facts):]
+        try:
+            score = await role_score.rate(self.llm, self.case, turns, cues_given)
+        except Exception as e:
+            return log(f"role score failed (turn {idx}): {err_text(e)}")  # the scale just keeps its value
+        if score is None:
+            return
+        self.role_scores[idx] = score
+        average = round(sum(self.role_scores.values()) / len(self.role_scores))
+        log(f"turn {idx} role score {score}, average {average}")
+        await self.room.set_role_score(average)
 
     @staticmethod
     def spoken(in_briefing: bool) -> bool:

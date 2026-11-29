@@ -28,7 +28,8 @@ struct PatientLiveView: View {
         let painTab = PainTab(
             patientCase: patientCase,
             askedAreas: askedAreas,
-            currentAreas: session.live?.cue.map { PainArea.areas(of: $0, in: patientCase) } ?? []
+            currentAreas: session.live?.cue.map { PainArea.areas(of: $0, in: patientCase) } ?? [],
+            roleScore: session.live?.roleScore
         )
         ScrollView {
             if showsColumns {
@@ -132,13 +133,15 @@ private extension View {
     }
 }
 
-/// Body figure next to the three pain facts; stacked at accessibility text sizes.
+/// Body figure next to two pain facts and the role-play scale; stacked at accessibility text sizes.
 /// Facts stay a bit faint until the doctor asks about them, then light up. The pain spot blinks while "Where?" is the cue.
 private struct PainTab: View {
     let patientCase: PatientCase
     var askedAreas: Set<PainArea> = []
     /// The areas of the cue on screen now.
     var currentAreas: Set<PainArea> = []
+    /// The server's role-play score, 0 to 100; nil until the first patient turn was rated.
+    var roleScore: Int?
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -160,7 +163,8 @@ private struct PainTab: View {
                 .liveCard(cornerRadius: 32)
 
             VStack(spacing: 10) {
-                ForEach(patientCase.painFacts) { fact in
+                // The scale takes the third card's place, so only the first two facts are shown.
+                ForEach(patientCase.painFacts.prefix(2)) { fact in
                     let area = PainArea(factLabel: fact.label)
                     // A fact without a known area is always lit.
                     let isLit = area.map(askedAreas.contains) ?? true
@@ -195,10 +199,56 @@ private struct PainTab: View {
                     .animation(.easeInOut(duration: 0.3), value: isCurrent)
                     .accessibilityElement(children: .combine)
                 }
+                RolePlayScale(score: roleScore)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 14)
+                    .liveCard()
             }
         }
         // Lets the fact cards stretch to the figure's height.
         .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// How well the patient student plays the role: a marker on a bar from red (0) to green (100).
+/// The server sends the average of all ratings, so the marker moves slowly.
+private struct RolePlayScale: View {
+    let score: Int?
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private let barHeight: CGFloat = 14
+    private let markerSize: CGFloat = 26
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Role-Play", systemImage: "theatermasks.fill")
+                .font(.headline)
+                .foregroundStyle(.primary.opacity(0.85))
+            Capsule()
+                .fill(LinearGradient(colors: [.red, .orange, .yellow, .green], startPoint: .leading, endPoint: .trailing))
+                .frame(height: barHeight)
+                // Dimmed until the first rating arrives.
+                .opacity(score == nil ? 0.35 : 1)
+                .frame(height: markerSize)
+                .overlay {
+                    GeometryReader { proxy in
+                        if let score {
+                            Circle()
+                                .fill(.white)
+                                .strokeBorder(.primary.opacity(0.85), lineWidth: 4)
+                                .shadow(color: .black.opacity(0.2), radius: 2, y: 1)
+                                .frame(width: markerSize, height: markerSize)
+                                .offset(x: (proxy.size.width - markerSize) * CGFloat(score) / 100)
+                                .transition(.scale.combined(with: .opacity))
+                        }
+                    }
+                }
+                .animation(reduceMotion ? nil : .smooth(duration: 0.8), value: score)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Role-play score")
+        .accessibilityValue(score.map { "\($0) percent" } ?? "No score yet")
     }
 }
 

@@ -19,6 +19,8 @@ struct ServerMessageTests {
                 == .audioStart(audioID: 7, kind: .patientVoice, sampleRate: 24_000))
         #expect(ServerMessage.parse(#"{"type":"audio_start","audioId":8,"kind":"cue","sampleRate":24000}"#)
                 == .audioStart(audioID: 8, kind: .cue, sampleRate: 24_000))
+        #expect(ServerMessage.parse(#"{"type":"role_score","score":74}"#) == .roleScore(74))
+        #expect(ServerMessage.parse(#"{"type":"role_score","score":140}"#) == .roleScore(100))
         #expect(ServerMessage.parse(#"{"type":"audio_end","audioId":7}"#) == .audioEnd(audioID: 7))
         #expect(ServerMessage.parse(#"{"type":"audio_clear"}"#) == .audioClear)
     }
@@ -122,6 +124,9 @@ struct LiveConnectionTests {
         live.apply(.cue(id: 1, cue: LiveCue(topic: "Smoking", keyword: "Sometimes"), spoken: true))
         live.apply(.topic(id: "missed", isDone: true))
         live.apply(.speaking(active: true))
+        #expect(live.roleScore == nil)
+        live.apply(.roleScore(74))
+        #expect(live.roleScore == 74)
         #expect(live.cue == LiveCue(topic: "Smoking", keyword: "Sometimes"))
         #expect(live.topicStates == ["missed": true])
         #expect(live.isAISpeaking)

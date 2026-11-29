@@ -28,6 +28,8 @@ enum AudioKind: String, Sendable, Hashable, Codable {
 enum ServerMessage: Sendable, Equatable {
     case state(phase: SessionPhase, peerJoined: Bool, liveSeconds: Int)
     case cue(id: Int, cue: LiveCue, spoken: Bool)
+    /// Patient phone: how well the patient student plays the role so far, 0 (red) to 100 (green).
+    case roleScore(Int)
     case audioStart(audioID: Int, kind: AudioKind, sampleRate: Double)
     case audioEnd(audioID: Int)
     case audioClear
@@ -50,6 +52,8 @@ enum ServerMessage: Sendable, Equatable {
             case "cue":
                 let m = try decoder.decode(Cue.self, from: data)
                 return .cue(id: m.id, cue: LiveCue(topic: m.topic, keyword: m.keyword), spoken: m.spoken ?? true)
+            case "role_score":
+                return .roleScore(min(100, max(0, try decoder.decode(RoleScore.self, from: data).score)))
             case "audio_start":
                 let m = try decoder.decode(AudioStart.self, from: data)
                 return .audioStart(audioID: m.audioId, kind: m.kind, sampleRate: m.sampleRate ?? 24_000)
@@ -77,6 +81,7 @@ enum ServerMessage: Sendable, Equatable {
     private struct Envelope: Decodable { let type: String }
     private struct State: Decodable { let phase: SessionPhase; let peerJoined: Bool; let liveSeconds: Int? }
     private struct Cue: Decodable { let id: Int; let topic: String; let keyword: String; let spoken: Bool? }
+    private struct RoleScore: Decodable { let score: Int }
     private struct AudioStart: Decodable { let audioId: Int; let kind: AudioKind; let sampleRate: Double? }
     private struct AudioEnd: Decodable { let audioId: Int }
     private struct Speaking: Decodable { let active: Bool }
